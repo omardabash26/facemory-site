@@ -8,7 +8,6 @@
 <link rel="alternate" hreflang="ar" href="index.html">
 <link rel="alternate" hreflang="en" href="en.html">
 <title>Facemory · The smart photo-delivery platform for photographers & studios</title>
-<link rel="preload" as="image" href="img/dashboard.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -693,6 +692,287 @@ img,video,svg{max-width:100%}
 @keyframes fscanP{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @media (prefers-reduced-motion:reduce){.fscan{animation:none}}
 
+/* ===================== UI MOCKS (HTML/CSS recreations) ===================== */
+.mkfit{position:relative;width:100%;height:100%;overflow:hidden}
+.mkstage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--k,1));transform-origin:center;font-family:Cairo,system-ui,sans-serif;color:#1b1f2e;line-height:1.4;text-align:start}
+.mkstage *{box-sizing:border-box}
+.mkstage[dir=ltr]{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em}
+.mkstage img{display:block}
+.mk-ph{background-size:cover;background-position:center;background-color:#d8dbe6}
+/* window */
+.mk-win{background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 60px -28px rgba(10,20,70,.45),0 0 0 1px rgba(20,30,80,.07)}
+.mk-bar{height:34px;flex:none;background:#f4f5f9;border-bottom:1px solid #eceef4;display:flex;align-items:center;gap:7px;padding:0 14px}
+.mk-bar>i{width:10px;height:10px;border-radius:50%;background:#ff6159}.mk-bar>i:nth-child(2){background:#ffbd2e}.mk-bar>i:nth-child(3){background:#28c941}
+.mk-url{margin:0 auto;transform:translateX(-20px);background:#fff;border:1px solid #e6e8ef;border-radius:7px;padding:3px 16px;font-size:11px;color:#6b7185;display:flex;align-items:center;gap:6px}
+.mk-url::before{content:"";width:8px;height:9px;border:1.6px solid #9aa0b4;border-radius:2px 2px 1px 1px}
+/* studio app */
+.mk-app{flex:1;display:grid;grid-template-columns:186px 1fr;min-height:0}
+.mk-side{background:#fafbfd;border-inline-end:1px solid #eef0f5;padding:16px 12px;display:flex;flex-direction:column;gap:14px}
+.mk-brand{display:flex;align-items:center;gap:7px;font-weight:800;font-size:13px;letter-spacing:.4px;color:#1b1f2e}
+.mk-brand svg{color:#2B50EC}.mk-brand small{font-size:8px;color:#8a90a6;letter-spacing:1.4px;font-weight:600}
+.mk-user{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600}
+.mk-av{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#2B50EC,#7c3aed);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+.mk-nav{display:grid;gap:2px}
+.mk-nav span{display:flex;align-items:center;gap:9px;font-size:12px;color:#5d6377;padding:7px 9px;border-radius:8px}
+.mk-nav span i{width:14px;height:14px;border-radius:4px;border:1.6px solid currentColor;opacity:.7}
+.mk-nav span.on{background:#fff;color:#1b1f2e;font-weight:700;box-shadow:0 2px 8px rgba(20,30,80,.08)}
+.mk-nav span.on i{border-color:#2B50EC;background:#eef1fe;opacity:1}
+.mk-store{margin-top:auto;background:#fff;border:1px solid #eef0f5;border-radius:10px;padding:10px;font-size:10.5px;color:#6b7185;display:grid;gap:6px}
+.mk-store b{color:#1b1f2e;font-size:11px}
+.mk-bar2{height:5px;border-radius:9px;background:#eceef4;overflow:hidden}.mk-bar2 i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#2B50EC,#7c3aed)}
+.mk-main{padding:20px 22px;display:flex;flex-direction:column;gap:14px;min-width:0;background:#fff}
+.mk-head{display:flex;align-items:flex-end;justify-content:space-between}
+.mk-head h4{font-size:22px;font-weight:800;margin:0;letter-spacing:-.4px}
+.mk-head p{font-size:11.5px;color:#7a8096;margin:2px 0 0}
+.mk-btn{background:#2B50EC;color:#fff;border-radius:8px;padding:8px 13px;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;box-shadow:0 6px 14px -6px rgba(43,80,236,.7)}
+.mk-btn.ghost{background:#fff;color:#1b1f2e;border:1px solid #e3e6ee;box-shadow:none}
+.mk-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mk-kpi{border:1px solid #eef0f5;border-radius:11px;padding:10px 12px;display:grid;gap:2px}
+.mk-kpi small{font-size:10.5px;color:#7a8096}.mk-kpi b{font-size:20px;font-weight:800;letter-spacing:-.4px}
+.mk-kpi em{font-style:normal;font-size:10px;font-weight:700;color:#12a150;background:#e7f7ee;border-radius:99px;padding:1px 7px;justify-self:start}
+.mk-events{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mk-ev{border:1px solid #eef0f5;border-radius:12px;overflow:hidden;background:#fff}
+.mk-cov{height:96px;position:relative}
+.mk-tag{position:absolute;top:8px;inset-inline-start:8px;background:rgba(255,255,255,.92);border-radius:99px;font-size:9.5px;font-weight:700;padding:2px 8px;display:flex;align-items:center;gap:5px}
+.mk-tag.live::before{content:"";width:6px;height:6px;border-radius:50%;background:#16a34a;animation:mkPulse 1.6s infinite}
+.mk-evb{padding:9px 11px 11px}.mk-evb b{font-size:12.5px;display:block}.mk-evb small{font-size:10.5px;color:#7a8096}
+.mk-evs{display:flex;gap:10px;margin-top:7px;font-size:10px;color:#5d6377}
+.mk-evs span{display:flex;align-items:center;gap:4px}.mk-evs span::before{content:"";width:6px;height:6px;border-radius:2px;background:#c9cfe0}
+.mk-idx{margin-top:7px;display:grid;gap:3px;font-size:9.5px;color:#2B50EC;font-weight:700}
+.mk-idx .mk-bar2 i{animation:mkGrow 3.2s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes mkPulse{0%{box-shadow:0 0 0 0 rgba(22,163,74,.55)}100%{box-shadow:0 0 0 7px rgba(22,163,74,0)}}
+@keyframes mkGrow{0%{width:18%}70%,100%{width:86%}}
+/* stepper / forms */
+.mk-steps{display:flex;align-items:center;gap:8px;font-size:11px;color:#8a90a6}
+.mk-steps span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.mk-steps span b{width:18px;height:18px;border-radius:50%;border:1.5px solid #d6dae6;display:grid;place-items:center;font-size:9.5px;color:#8a90a6}
+.mk-steps span.on{color:#1b1f2e;font-weight:700}.mk-steps span.on b{background:#1b1f2e;border-color:#1b1f2e;color:#fff}
+.mk-steps span.ok b{background:#16a34a;border-color:#16a34a;color:#fff}
+.mk-steps hr{flex:1;border:0;height:1.5px;background:#e3e6ee;margin:0}
+.mk-card{border:1px solid #eef0f5;border-radius:14px;padding:16px;background:#fff;box-shadow:0 8px 24px -18px rgba(20,30,80,.25)}
+.mk-card h5{font-size:14px;margin:0;font-weight:800}.mk-card>p{font-size:11px;color:#7a8096;margin:2px 0 0}
+.mk-fld{display:grid;gap:5px;font-size:10.5px;font-weight:700;color:#3a3f52}
+.mk-in{height:32px;border:1.5px solid #e3e6ee;border-radius:8px;padding:0 10px;display:flex;align-items:center;font-size:11.5px;font-weight:500;color:#1b1f2e;background:#fff}
+.mk-in.focus{border-color:#2B50EC;box-shadow:0 0 0 3px rgba(43,80,236,.14)}
+.mk-type{display:inline-block;overflow:hidden;white-space:nowrap;border-inline-end:1.5px solid #2B50EC;animation:mkType 4s steps(12) infinite,mkCaret .8s step-end infinite}
+@keyframes mkType{0%{width:0}55%,90%{width:12ch}100%{width:12ch}}
+@keyframes mkCaret{50%{border-color:transparent}}
+.mk-seg{display:flex;background:#f1f3f8;border-radius:9px;padding:3px;position:relative}
+.mk-seg span{flex:1;text-align:center;font-size:11px;font-weight:700;padding:6px 0;border-radius:7px;color:#6b7185;position:relative;z-index:1}
+.mk-seg span.on{background:#1b1f2e;color:#fff}
+.mk-chips{display:flex;gap:6px;flex-wrap:wrap}
+.mk-chips span{font-size:10px;padding:3px 9px;border-radius:99px;background:#f1f3f8;color:#5d6377;font-weight:600}
+.mk-chips span.on{background:#1b1f2e;color:#fff}
+/* phone */
+.mk-phone{width:232px;height:476px;border-radius:38px;background:#0e1220;padding:8px;box-shadow:0 30px 50px -22px rgba(10,20,70,.55),inset 0 0 0 1.5px #2a2f45;position:relative;flex:none}
+.mk-scr{width:100%;height:100%;border-radius:31px;overflow:hidden;position:relative;background:#fff;display:flex;flex-direction:column}
+.mk-notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:74px;height:21px;border-radius:12px;background:#0e1220;z-index:5}
+.mk-sb{height:34px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:4px 20px 0;font-size:10px;font-weight:700;direction:ltr}
+.mk-sb i{width:34px;height:8px;border-radius:2px;background:linear-gradient(90deg,currentColor 60%,transparent 0);opacity:.85}
+.mk-dark{background:#11152a;color:#fff}
+.mk-cover{position:relative;flex:1;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:18px 16px 20px;text-align:center}
+.mk-cover::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,25,.05) 30%,rgba(8,10,25,.82))}
+.mk-cover>*{position:relative}
+.mk-cover small{font-size:9px;letter-spacing:2px;opacity:.8}
+.mk-cover h6{font-size:24px;font-weight:800;margin:4px 0 2px;line-height:1.15}
+.mk-cover p{font-size:9.5px;opacity:.8;margin:0}
+.mk-pill{margin-top:12px;background:#fff;color:#11152a;border-radius:99px;padding:9px;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px}
+.mk-pill.blue{background:#2B50EC;color:#fff}
+.mk-g{padding:14px 14px 0;display:flex;flex-direction:column;gap:10px;flex:1;text-align:center}
+.mk-ic{width:46px;height:46px;border-radius:50%;margin:4px auto 0;background:#eef1fe;color:#2B50EC;display:grid;place-items:center;box-shadow:0 0 0 7px #f6f7fe}
+.mk-g h6{font-size:17px;font-weight:800;margin:6px 0 0}
+.mk-g>p{font-size:10px;color:#6b7185;margin:0;line-height:1.6}
+.mk-li{display:flex;gap:8px;align-items:flex-start;text-align:start;background:#f6f7fb;border-radius:10px;padding:8px 10px;font-size:9.5px;color:#3a3f52;line-height:1.55}
+.mk-li i{flex:none;width:14px;height:14px;border-radius:4px;background:#dfe4fb;margin-top:1px}
+.mk-ok{display:flex;gap:8px;align-items:flex-start;text-align:start;border:1.5px solid #bfe7cf;background:#f1fbf5;border-radius:10px;padding:8px 10px;font-size:9.5px;font-weight:600;line-height:1.55}
+.mk-ok i{flex:none;width:15px;height:15px;border-radius:50%;background:#2B50EC;display:grid;place-items:center;margin-top:1px}
+.mk-ok i::after{content:"";width:6px;height:3px;border:solid #fff;border-width:0 0 1.6px 1.6px;transform:rotate(-45deg) translate(1px,-1px)}
+.mk-cta{margin-top:auto;margin-bottom:14px;background:#11152a;color:#fff;border-radius:12px;padding:10px;font-size:11px;font-weight:800}
+.mk-home{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:80px;height:4px;border-radius:9px;background:#11152a;opacity:.85;z-index:5}
+.mk-dark .mk-home,.mk-scan .mk-home{background:#fff}
+/* face scan */
+.mk-scan{background:radial-gradient(120% 80% at 50% 30%,#1d2550,#0b0f22);color:#fff}
+.mk-oval{position:relative;width:150px;height:196px;margin:26px auto 0;border-radius:50%;background:radial-gradient(70% 60% at 50% 45%,rgba(120,150,255,.18),transparent 70%)}
+.mk-oval svg.face{position:absolute;inset:0;width:100%;height:100%;color:rgba(190,205,255,.85)}
+.mk-oval::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,255,255,.18)}
+.mk-oval::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2.5px solid transparent;border-top-color:#5b7cff;border-right-color:#5b7cff;animation:mkSpin 2.2s linear infinite}
+.mk-sline{position:absolute;left:8%;right:8%;height:2px;top:10%;background:linear-gradient(90deg,transparent,#7ea0ff,transparent);box-shadow:0 0 14px 3px rgba(91,124,255,.65);animation:mkScan 2.4s ease-in-out infinite}
+.mk-dots{position:absolute;inset:0}
+.mk-dots i{position:absolute;width:4px;height:4px;border-radius:50%;background:#9db4ff;box-shadow:0 0 6px #9db4ff;animation:mkBlink 2.4s infinite}
+@keyframes mkSpin{to{transform:rotate(360deg)}}
+@keyframes mkScan{0%,100%{top:12%}50%{top:84%}}
+@keyframes mkBlink{0%,100%{opacity:.25}50%{opacity:1}}
+.mk-hint{margin:18px auto 0;font-size:12px;font-weight:700;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);padding:6px 14px;border-radius:99px;width:max-content}
+.mk-pbar{margin:12px auto 0;width:62%;height:5px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}
+.mk-pbar i{display:block;height:100%;background:#5b7cff;border-radius:9px;animation:mkGrow 2.4s ease-in-out infinite}
+.mk-radar{position:relative;width:120px;height:120px;margin:70px auto 0;display:grid;place-items:center}
+.mk-radar::before,.mk-radar::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(124,152,255,.6);animation:mkRing 2.2s ease-out infinite}
+.mk-radar::after{animation-delay:1.1s}
+.mk-radar span{width:74px;height:74px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#2B50EC;box-shadow:0 0 0 8px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.4)}
+@keyframes mkRing{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.mk-scan h6{text-align:center;font-size:17px;font-weight:800;margin:26px 0 4px}
+.mk-scan p{text-align:center;font-size:10px;opacity:.65;margin:0}
+/* results */
+.mk-res{background:#11152a;color:#fff;padding:6px 14px 14px;text-align:center}
+.mk-res .avs{display:flex;justify-content:center;margin:2px 0 8px}
+.mk-res .avs i{width:26px;height:26px;border-radius:50%;border:2px solid #11152a;margin-inline-start:-7px;background-size:cover;background-position:center}
+.mk-res h6{font-size:18px;font-weight:800;margin:0}
+.mk-res p{font-size:9.5px;opacity:.7;margin:3px 0 0}
+.mk-badges{display:flex;justify-content:center;gap:5px;margin-top:8px}
+.mk-badges span{font-size:8.5px;border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:2px 7px;opacity:.85}
+.mk-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 10px 0;flex:1;align-content:start;background:#f6f7fb}
+.mk-grid i{aspect-ratio:1/1.05;border-radius:9px;background-size:cover;position:relative}
+.mk-grid i::after{content:"";position:absolute;top:5px;inset-inline-start:5px;width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.85)}
+.mk-dlbar{background:#f6f7fb;padding:8px 12px 18px}
+/* QR */
+.mk-qr{background:#fff;border-radius:14px;padding:12px;box-shadow:0 10px 26px -14px rgba(20,30,80,.35),0 0 0 1px #eef0f5;display:grid;place-items:center}
+.mk-qr svg{display:block;width:100%;height:100%}
+.mk-link{display:flex;align-items:center;gap:8px;background:#f1f3f8;border-radius:9px;padding:7px 10px;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#1b1f2e;direction:ltr}
+.mk-copy{margin-inline-start:auto;font-family:"Inter",system-ui,sans-serif;font-size:10px;font-weight:700;color:#2B50EC;position:relative}
+.mk-copy::after{content:attr(data-ok);white-space:nowrap;position:absolute;inset:0;color:#16a34a;background:#f1f3f8;opacity:0;animation:mkCopied 3.5s infinite}
+@keyframes mkCopied{0%,55%{opacity:0}60%,90%{opacity:1}100%{opacity:0}}
+.mk-bcard{display:grid;grid-template-columns:1.25fr 1fr;border-radius:10px;overflow:hidden;box-shadow:0 18px 36px -18px rgba(10,20,70,.5),0 0 0 1px rgba(0,0,0,.05);background:#fff}
+.mk-bcard .c{position:relative;color:#fff;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;min-height:100%}
+.mk-bcard .c::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,30,.15),rgba(10,12,30,.78))}
+.mk-bcard .c>*{position:relative}
+.mk-bcard .c small{font-size:7px;letter-spacing:1.6px;opacity:.85}
+.mk-bcard .c b{font-size:15px;line-height:1.2}
+.mk-bcard .c em{font-style:normal;font-size:11px;opacity:.9;font-family:Cairo,sans-serif}
+.mk-bcard .mk-q{display:grid;place-items:center;padding:10px;background:#fff}
+/* upload */
+.mk-drop{border:1.8px dashed #c9d0e6;border-radius:12px;background:#fafbff;padding:14px;display:grid;place-items:center;gap:6px;text-align:center;font-size:11px;color:#6b7185}
+.mk-drop b{color:#1b1f2e;font-size:12.5px}
+.mk-up{width:36px;height:36px;border-radius:50%;background:#eef1fe;color:#2B50EC;display:grid;place-items:center;animation:mkBob 2s ease-in-out infinite}
+@keyframes mkBob{50%{transform:translateY(-4px)}}
+.mk-files{display:grid;gap:7px}
+.mk-file{display:grid;grid-template-columns:30px 1fr auto;gap:9px;align-items:center;font-size:11px}
+.mk-file .t{width:30px;height:30px;border-radius:7px;background-size:cover;background-position:center}
+.mk-file b{display:block;font-size:11px;font-weight:600}.mk-file small{font-size:9.5px;color:#16a34a;font-weight:600}
+.mk-file .st{width:16px;height:16px;border-radius:50%;border:1.6px solid #16a34a;position:relative}
+.mk-file .st::after{content:"";position:absolute;left:4px;top:3px;width:5px;height:3px;border:solid #16a34a;border-width:0 0 1.6px 1.6px;transform:rotate(-45deg)}
+.mk-file .st.spin{border-color:#d6dae6;border-top-color:#2B50EC;animation:mkSpin .9s linear infinite}.mk-file .st.spin::after{display:none}
+.mk-file .pb{grid-column:2/3;height:3px;border-radius:9px;background:#eceef4;overflow:hidden;margin-top:3px}.mk-file .pb i{display:block;height:100%;background:#2B50EC;animation:mkGrow 2.6s ease-in-out infinite}
+/* analytics */
+.mk-chart{display:flex;align-items:flex-end;gap:7px;height:130px;padding-top:6px;border-bottom:1px solid #eef0f5}
+.mk-chart i{flex:1;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#5b7cff,#2B50EC);transform-origin:bottom;animation:mkBar 3.6s cubic-bezier(.2,.7,.2,1) infinite}
+.mk-chart i:nth-child(odd){background:linear-gradient(180deg,#a5b6ff,#6f8bff)}
+@keyframes mkBar{0%{transform:scaleY(.15)}35%,100%{transform:scaleY(1)}}
+.mk-xl{display:flex;justify-content:space-between;font-size:9px;color:#9aa0b4;margin-top:5px}
+.mk-donut{width:104px;height:104px;border-radius:50%;background:conic-gradient(#2B50EC 0 96%,#eceef4 0);display:grid;place-items:center;margin:4px auto 0}
+.mk-donut span{width:76px;height:76px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font-weight:800;font-size:19px;line-height:1.1}
+.mk-donut small{display:block;font-size:9px;color:#7a8096;font-weight:600}
+.mk-row{display:flex;justify-content:space-between;align-items:center;font-size:11px;padding:7px 0;border-bottom:1px solid #f1f3f8}.mk-row:last-child{border:0}
+.mk-row b{font-weight:700}
+/* swatches & theme preview */
+.mk-sw{display:flex;gap:9px;align-items:center}
+.mk-sw i{width:26px;height:26px;border-radius:50%;position:relative}
+.mk-sw i.on::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #1b1f2e;animation:mkRingHop 8s steps(1) infinite}
+.mk-hex{font-family:ui-monospace,Menlo,monospace;font-size:11px;border:1px solid #e3e6ee;border-radius:7px;padding:4px 9px;color:#3a3f52}
+.mk-theme{animation:mkTheme 8s steps(1) infinite}
+@keyframes mkTheme{0%{--mkc:#2B50EC}25%{--mkc:#6b4f3a}50%{--mkc:#3f6b4e}75%{--mkc:#7c3aed}}
+.mk-acc{background:var(--mkc,#2B50EC);transition:background .6s}
+@property --mkc{syntax:'<color>';inherits:true;initial-value:#2B50EC}
+/* misc */
+.mk-photo{border-radius:12px;background-size:cover;background-position:center;box-shadow:0 14px 30px -16px rgba(10,20,70,.5)}
+.mk-share{display:flex;gap:10px;justify-content:center}
+.mk-share span{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;box-shadow:0 8px 16px -8px rgba(0,0,0,.4)}
+.mk-tgl{width:34px;height:20px;border-radius:99px;background:#2B50EC;position:relative;flex:none}.mk-tgl::after{content:"";position:absolute;top:2px;inset-inline-end:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.mk-tgl.off{background:#d6dae6}.mk-tgl.off::after{inset-inline-end:auto;inset-inline-start:2px}
+.mk-lang{animation:mkLang 6s steps(1) infinite}
+@keyframes mkLang{0%{--l:0}50%{--l:1}}
+@property --l{syntax:'<number>';inherits:true;initial-value:0}
+.mk-seg .thumb{position:absolute;top:3px;bottom:3px;width:calc(50% - 3px);border-radius:7px;background:#1b1f2e;inset-inline-start:calc(3px + var(--l)*(50% - 3px));transition:inset-inline-start .45s cubic-bezier(.2,.7,.2,1)}
+.mk-seg.anim span{transition:color .45s}
+.mk-seg.anim span:nth-of-type(1){color:color-mix(in srgb,#fff calc((1 - var(--l))*100%),#6b7185)}
+.mk-seg.anim span:nth-of-type(2){color:color-mix(in srgb,#fff calc(var(--l)*100%),#6b7185)}
+.mk-sw2{opacity:calc(1 - var(--l));transition:opacity .45s}.mk-sw3{opacity:var(--l);transition:opacity .45s}
+@media (prefers-reduced-motion:reduce){.mkstage *,.mkstage *::before,.mkstage *::after{animation:none!important}}
+.mk-caret{display:inline-block;width:1.5px;height:14px;background:#2B50EC;margin-inline-start:2px;vertical-align:middle;animation:mkCaret 1s step-end infinite}
+.mk-prev{display:grid;justify-items:center;gap:8px}
+.mk-prev .mk-phone{transform:scale(.9);transform-origin:top center;margin-bottom:-48px}
+.mk-plab{font-size:10.5px;font-weight:700;color:#7a8096;background:#f1f3f8;border-radius:99px;padding:3px 10px}
+.mk-ai{display:flex;gap:8px;align-items:center;font-size:10.5px;font-weight:600;color:#2B50EC;background:#eef1fe;border-radius:9px;padding:8px 10px}
+.mk-okb{font-size:11px;font-weight:700;color:#12a150;background:#e7f7ee;border-radius:99px;padding:4px 12px;display:inline-flex;align-items:center;gap:6px}
+.mk-okb::before{content:"";width:7px;height:7px;border-radius:50%;background:#16a34a;animation:mkPulse 1.6s infinite}
+.mk-phones{display:flex;gap:24px;justify-content:center;align-items:center;height:100%}
+.mk-viewtop{text-align:center;font-size:10px;font-weight:700;opacity:.7;padding:2px 0 8px}
+.mk-big{flex:1;margin:0 10px;border-radius:14px}
+.mk-acts{display:flex;justify-content:space-around;padding:12px 8px 4px}
+.mk-acts span{display:grid;justify-items:center;gap:4px;font-size:9px}
+.mk-acts span svg{width:38px;height:38px;padding:10px;border-radius:50%;background:rgba(255,255,255,.12)}
+.mk-acts span.wa svg{background:#25D366}
+.mk-acts small{font-size:9px;opacity:.85}
+.mk-credit{text-align:center;font-size:8.5px;opacity:.5;margin:2px 0 18px}
+.mk-logo{width:44px;height:44px;border-radius:12px;background:#11152a;color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;font-family:Georgia,serif;flex:none;box-shadow:inset 0 0 0 3px #11152a,inset 0 0 0 5px #fff}
+.mk-sw{position:relative}
+.mk-swring{position:absolute;top:-4px;inset-inline-start:-4px;width:34px;height:34px;border-radius:50%;border:2px solid #1b1f2e;animation:mkHop 8s steps(1) infinite}
+@keyframes mkHop{0%{translate:0}25%{translate:calc(var(--hd,1)*35px)}50%{translate:calc(var(--hd,1)*70px)}75%{translate:calc(var(--hd,1)*105px)}}
+html[dir=rtl] .mk-swring{--hd:-1}
+.mk-hexv::after{content:"#2B50EC";animation:mkHex 8s steps(1) infinite}
+@keyframes mkHex{0%{content:"#2B50EC"}25%{content:"#8A5A3C"}50%{content:"#2F7D5B"}75%{content:"#7C3AED"}}
+@keyframes mkTheme{0%{--mkc:#2B50EC}25%{--mkc:#8a5a3c}50%{--mkc:#2f7d5b}75%{--mkc:#7c3aed}}
+.mk-mini{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 18px 36px -18px rgba(10,20,70,.45),0 0 0 1px #eef0f5;display:grid;gap:8px;padding-bottom:12px}
+.mk-mini>div{height:96px;position:relative;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:10px 12px}
+.mk-mini>div::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 20%,rgba(8,10,25,.75))}
+.mk-mini>div>*{position:relative}.mk-mini small{font-size:7.5px;letter-spacing:1.6px;opacity:.85}.mk-mini b{font-size:15px}
+.mk-mbtn{margin:2px 12px 0;color:#fff;border-radius:99px;padding:7px;font-size:11px;font-weight:800;text-align:center}
+.mk-mline{height:6px;border-radius:9px;background:#eceef4;margin:0 12px}.mk-mline.s{width:55%}
+.mk-lp{position:absolute;inset:0;display:grid;gap:5px;align-content:center;background:#f6f7fb;border-radius:11px;padding:12px 14px}
+.mk-lp b{font-size:15px}.mk-lp span{font-size:10.5px;color:#6b7185}.mk-lp i{font-style:normal;justify-self:start;background:#11152a;color:#fff;border-radius:99px;font-size:10px;font-weight:700;padding:4px 14px;margin-top:3px}
+.mk-lp[dir=ltr]{font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+.mk-opt{display:flex;align-items:center;gap:10px;border:1.5px solid #e3e6ee;border-radius:11px;padding:9px 11px}
+.mk-opt>i{width:16px;height:16px;border-radius:50%;border:1.6px solid #c9cfe0;flex:none}
+.mk-opt.on{border-color:#2B50EC;background:#f5f7ff}.mk-opt.on>i{border:5px solid #2B50EC}
+.mk-opt span{flex:1;display:grid}.mk-opt b{font-size:11.5px}.mk-opt small{font-size:9.5px;color:#7a8096;text-align:start}
+.mk-opt em{font-style:normal;font-size:9px;font-weight:700;background:#11152a;color:#fff;border-radius:99px;padding:2px 8px}
+.mk-tb{display:flex;align-items:center;gap:6px;font-size:10px;margin-bottom:9px}
+.mk-tb b{flex:1;font-size:11px}.mk-tb span{border:1px solid #e3e6ee;border-radius:7px;padding:3px 8px;font-weight:600}.mk-tb span.r{color:#dc2626;border-color:#fbd5d5}
+.mk-mg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mk-mg i{aspect-ratio:1.25;border-radius:8px;position:relative}
+.mk-mg i.sel{outline:2.5px solid #2B50EC;outline-offset:1px}
+.mk-mg i.sel::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:14px;height:14px;border-radius:50%;background:#2B50EC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/9px no-repeat}
+.mk-mg i.hid::before{content:"";position:absolute;inset:0;border-radius:8px;background:rgba(17,21,42,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 3l18 18M10.6 6.1A9.9 9.9 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-3 3.5M6.5 7.6C4.3 9.2 3 12 3 12s4 6 9 6a8.6 8.6 0 0 0 4-1'/%3E%3C/svg%3E") center/20px no-repeat}
+.mk-ta{min-height:64px;border:1.5px solid #2B50EC;box-shadow:0 0 0 3px rgba(43,80,236,.12);border-radius:9px;padding:8px 10px;font-size:11px;font-weight:500;line-height:1.65;color:#1b1f2e}
+.mk-tent{width:250px;display:grid;grid-template-columns:1fr 112px;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 22px 40px -20px rgba(10,20,70,.55),0 0 0 1px rgba(0,0,0,.05)}
+.mk-tent>div:first-child{position:relative;min-height:170px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:12px}
+.mk-tent>div:first-child::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(8,10,25,.8))}
+.mk-tent>div:first-child>*{position:relative}.mk-tent small{font-size:7px;letter-spacing:1.6px;opacity:.85}.mk-tent b{font-size:14px;line-height:1.2}
+.mk-tent .mk-q{display:grid;place-items:center;align-content:center;gap:8px;padding:10px;text-align:center}
+.mk-tent .mk-q span{font-size:9px;font-weight:700;color:#1b1f2e;line-height:1.4}
+.mk-scan.mk-sm{border-radius:14px;height:130px;position:relative;overflow:hidden}
+.mk-sm .mk-oval{width:72px;height:96px;margin:17px auto 0}
+.mk-sm .mk-oval::before,.mk-sm .mk-oval::after{inset:-4px}
+.mk-chk{display:grid;gap:7px;font-size:10.5px;font-weight:600}
+.mk-chk span{display:flex;align-items:center;gap:7px}
+.mk-chk span::before{content:"";width:14px;height:14px;border-radius:50%;flex:none;box-sizing:border-box}
+.mk-chk .ok::before{background:#16a34a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/9px no-repeat}
+.mk-chk .run::before{border:2px solid #d6dae6;border-top-color:#2B50EC;animation:mkSpin .9s linear infinite}
+.mk-chk .done{color:#12a150;background:#e7f7ee;border-radius:99px;padding:4px 9px;justify-self:start;animation:mkFadeIn 3s infinite}
+.mk-chk .done::before{display:none}
+@keyframes mkFadeIn{0%,40%{opacity:0;transform:translateY(4px)}55%,100%{opacity:1;transform:none}}
+.mk-sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:14px;box-shadow:0 16px 34px -14px rgba(10,20,70,.5),0 0 0 1px #eef0f5;padding:10px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.mk-sheet span{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;background:#11152a}
+.mk-sheet .wa{background:#25D366}.mk-sheet .ig{background:radial-gradient(circle at 30% 107%,#fdf497 0,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.mk-sheet .ig::after{content:"";width:14px;height:14px;border:2px solid #fff;border-radius:5px;box-sizing:border-box}
+.mk-sheet .ln{background:#2B50EC}
+.mk-sheet small{width:100%;text-align:center;font-size:9px;color:#7a8096}
+/* containers */
+.ph.mkph{padding:0;background:linear-gradient(135deg,#eef1fe,#f5f2ff);overflow:hidden}
+.frame .mkfit.mkhero{position:relative;z-index:1;filter:drop-shadow(0 24px 40px rgba(8,16,70,.45))}
+.bx .vis .mkfit{width:100%;height:100%}
+#howph .hs.mkph{background:linear-gradient(135deg,#eef1fe,#f5f2ff)}
+.frame .mkfit.mkhero{width:100%;height:100%}
+.mkhero .mk-app{grid-template-columns:150px 1fr}
+.mkhero .mk-side{padding:14px 10px}
+.mkhero .mk-main{padding:16px 16px;gap:12px}
+.mkhero .mk-kpi b{font-size:18px}
+.mkhero .mk-cov{height:auto;flex:1}
+.mkhero .mk-events{flex:1;grid-auto-rows:1fr}
+.mkhero .mk-ev{display:flex;flex-direction:column}
+.mk-bar{direction:ltr}.mk-bar .mk-url{transform:none;margin:0 auto}.mk-brand svg{flex:none;display:block}
+.mk-grid{min-height:0;overflow:hidden}
+
+
 /* ===== English (LTR) ===== */
 html[lang=en] body{font-family:Cairo,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.005em}
 html[lang=en] .hero h1{font-size:52px;line-height:1.15;letter-spacing:-1px}
@@ -769,7 +1049,7 @@ html[lang=en] .menu{gap:40px}
       </div>
     </div>
     <div class="frame">
-      <img class="hero-shot" src="img/dashboard.webp" alt="Facemory dashboard" width="2000" height="1601" fetchpriority="high" decoding="async">
+      <div class="mkfit mkhero" data-pad="0" role="img" aria-label="Facemory dashboard"><div class="mkstage" style="width:640px;height:600px"><div class="mk-win" style="height:100%"><div class="mk-bar"><i></i><i></i><i></i><span class="mk-url">studio.facemory.com/events</span></div><div class="mk-app"><aside class="mk-side"><div class="mk-brand"><svg width="20" height="19" ><use href="#logo"/></svg>FACEMORY</div><div class="mk-user"><span class="mk-av">N</span>Nour Studio</div><div class="mk-nav"><span class=""><i></i>Home</span><span class="on"><i></i>Events</span><span class=""><i></i>Analytics</span><span class=""><i></i>Branding</span><span class=""><i></i>Settings</span></div><div class="mk-store"><b>Storage</b><div class="mk-bar2"><i style="width:68%"></i></div><span>34 of 50 GB</span></div></aside><div class="mk-main"><div class="mk-head"><div><h4>Events</h4><p>All your events and photos in one place</p></div><span class="mk-btn">+ <span>New event</span></span></div><div class="mk-kpis"><div class="mk-kpi"><small>Active events</small><b>12</b><em>+3</em></div><div class="mk-kpi"><small>Photos uploaded</small><b>48,210</b></div><div class="mk-kpi"><small>Guests who found photos</small><b>3,964</b><em>+18%</em></div></div><div class="mk-events" style="grid-template-columns:1fr 1fr"><div class="mk-ev"><div class="mk-cov mk-ph" style="background-image:url(img/wedding-group.webp)"><span class="mk-tag live">Live</span></div><div class="mk-evb"><b>Ahmad & Leen's Wedding</b><small>Dec 12, 2026</small><div class="mk-evs"><span>2,480 <span>photos</span></span><span>412 <span>guests</span></span></div></div></div><div class="mk-ev"><div class="mk-cov mk-ph" style="background-image:url(img/event-grad.webp)"><span class="mk-tag">Indexing</span></div><div class="mk-evb"><b>Class of 2026 Graduation</b><small>Nov 28, 2026</small><div class="mk-idx"><span>Recognizing faces</span><div class="mk-bar2"><i></i></div></div></div></div><div class="mk-ev"><div class="mk-cov mk-ph" style="background-image:url(img/event-conf.webp)"><span class="mk-tag">Published</span></div><div class="mk-evb"><b>Tech Summit</b><small>Nov 15, 2026</small><div class="mk-evs"><span>1,940 <span>photos</span></span><span>305 <span>guests</span></span></div></div></div><div class="mk-ev"><div class="mk-cov mk-ph" style="background-image:url(img/event-walk.webp)"><span class="mk-tag">Published</span></div><div class="mk-evb"><b>Engagement Shoot</b><small>Nov 9, 2026</small><div class="mk-evs"><span>640 <span>photos</span></span><span>58 <span>guests</span></span></div></div></div></div></div></div></div></div></div>
       <a class="fab" href="https://wa.me/970597309144" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="24" height="24"><use href="#i-wa"/></svg></a>
     </div>
   </div>
@@ -870,7 +1150,7 @@ html[lang=en] .menu{gap:40px}
     <div class="panel">
       <div><h3>Clear numbers after every event</h3><p>See how many guests searched and how many photos were downloaded, and show it to your client as added value.</p>
         <ul><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>Number of guests who searched</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>Number of photos downloaded</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>All from your dashboard</li></ul></div>
-      <div class="ph has-img"><img src="img/analytics.webp" alt="Event analytics" loading="lazy" style="object-fit:cover;object-position:top"></div>
+      <div class="ph mkph"><div class="mkfit" data-pad="18" role="img" aria-label="Event analytics"><div class="mkstage" style="width:960px;height:600px"><div class="mk-win" style="height:100%"><div class="mk-bar"><i></i><i></i><i></i><span class="mk-url">studio.facemory.com/analytics</span></div><div class="mk-main" style="flex:1"><div class="mk-head"><div><h4>Event analytics</h4><p><span>Ahmad & Leen's Wedding</span> · <span>Dec 12, 2026</span></p></div><div class="mk-seg" style="width:190px"><span class="on">Today</span><span>Week</span><span>All</span></div></div><div class="mk-kpis" style="grid-template-columns:repeat(4,1fr)"><div class="mk-kpi"><small>Gallery visits</small><b>1,284</b><em>+24%</em></div><div class="mk-kpi"><small>Face searches</small><b>3,412</b><em>+12%</em></div><div class="mk-kpi"><small>Photos downloaded</small><b>8,960</b><em>+31%</em></div><div class="mk-kpi"><small>Match accuracy</small><b>99.2%</b></div></div><div style="display:grid;grid-template-columns:1.7fr 1fr;gap:12px;flex:1;min-height:0"><div class="mk-card" style="display:flex;flex-direction:column"><h5>Visits by hour</h5><p>Peak right after the event</p><div class="mk-chart" style="flex:1;margin-top:10px"><i style="height:22%;animation-delay:0.00s"></i><i style="height:30%;animation-delay:0.05s"></i><i style="height:48%;animation-delay:0.10s"></i><i style="height:70%;animation-delay:0.15s"></i><i style="height:92%;animation-delay:0.20s"></i><i style="height:100%;animation-delay:0.25s"></i><i style="height:84%;animation-delay:0.30s"></i><i style="height:76%;animation-delay:0.35s"></i><i style="height:58%;animation-delay:0.40s"></i><i style="height:40%;animation-delay:0.45s"></i><i style="height:28%;animation-delay:0.50s"></i><i style="height:18%;animation-delay:0.55s"></i></div><div class="mk-xl" dir="ltr"><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div></div><div class="mk-card"><h5>Guest engagement</h5><div class="mk-donut" style="margin:10px auto 8px"><span><span>87%<small>found photos</small></span></span></div><div class="mk-row"><span>WhatsApp shares</span><b>642</b></div><div class="mk-row"><span>Download all</span><b>318</b></div><div class="mk-row"><span>Avg. search time</span><b>2.1s</b></div></div></div></div></div></div></div></div>
     </div>
     <div class="hint"><i></i>Scroll to move through the features</div>
   </div>
@@ -905,7 +1185,7 @@ html[lang=en] .menu{gap:40px}
         <button class="step" data-s="4">05. They download instantly<small>Every photo they’re in, ready to download and share under your name.</small></button>
       </div>
       <div class="shot">
-        <div class="ph has-img" id="howph"><div class="hs on"><img src="img/step1-create.webp" alt="Creating a new event" loading="lazy" style="object-fit:cover;object-position:top"></div><div class="hs"><img src="img/step2-upload.webp" alt="Uploading photos from the browser" loading="lazy" style="object-fit:cover;object-position:top"></div><div class="hs"><img src="img/step3-qr.webp" alt="Print-ready QR card" loading="lazy" style="object-fit:cover;object-position:top"></div><div class="hs phones"><img src="img/phone-1.webp" alt="" loading="lazy" decoding="async"><img src="img/phone-2.webp" alt="" loading="lazy" decoding="async"><img src="img/phone-3.webp" alt="" loading="lazy" decoding="async"><img src="img/phone-4.webp" alt="" loading="lazy" decoding="async"></div><div class="hs phones"><img src="img/phone-5.webp" alt="" loading="lazy" decoding="async"><img src="img/phone-6.webp" alt="" loading="lazy" decoding="async"><img src="img/phone-found.webp" alt="" loading="lazy" decoding="async"></div></div>
+        <div class="ph has-img" id="howph"><div class="hs mkph on"><div class="mkfit" data-pad="0" role="img" aria-label="Create a new event"><div class="mkstage" style="width:1000px;height:600px"><div class="mk-win" style="height:100%"><div class="mk-bar"><i></i><i></i><i></i><span class="mk-url">studio.facemory.com/events/new</span></div><div class="mk-app"><aside class="mk-side"><div class="mk-brand"><svg width="20" height="19" ><use href="#logo"/></svg>FACEMORY</div><div class="mk-user"><span class="mk-av">N</span>Nour Studio</div><div class="mk-nav"><span class=""><i></i>Home</span><span class="on"><i></i>Events</span><span class=""><i></i>Analytics</span><span class=""><i></i>Branding</span><span class=""><i></i>Settings</span></div><div class="mk-store"><b>Storage</b><div class="mk-bar2"><i style="width:68%"></i></div><span>34 of 50 GB</span></div></aside><div class="mk-main"><div class="mk-steps"><span class="on"><b>1</b>Details</span><hr><span class=""><b>2</b>Upload</span><hr><span class=""><b>3</b>Publish</span></div><div style="display:grid;grid-template-columns:1fr 250px;gap:18px;flex:1;min-height:0;align-items:center"><div class="mk-card" style="display:grid;gap:11px"><div><h5>Create a new event</h5><p>You can edit every detail later</p></div><label class="mk-fld">Event name<span class="mk-in focus">Ahmad & Leen's Wedding<i class="mk-caret"></i></span></label><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="mk-fld">Date<span class="mk-in">Dec 12, 2026</span></label><label class="mk-fld">Location<span class="mk-in">Amman, Jordan</span></label></div><div class="mk-fld">Event type<div class="mk-chips"><span class="on">Wedding</span><span>Graduation</span><span>Conference</span><span>Birthday</span></div></div><div style="display:flex;justify-content:flex-end;gap:8px"><span class="mk-btn ghost">Save draft</span><span class="mk-btn">Next</span></div></div><div class="mk-prev"><span class="mk-plab">Guest page preview</span><div class="mk-phone"><div class="mk-scr "><span class="mk-notch"></span><div class="mk-sb"><span>9:41</span><i></i></div><div class="mk-cover mk-ph" style="background-image:url(img/wedding-group.webp)"><small>NOUR STUDIO</small><h6>Ahmad &amp; Leen</h6><p>Dec 12, 2026</p><span class="mk-pill"><svg width="13" height="13"><use href="#i-cam"/></svg>Find my photos</span></div><span class="mk-home"></span></div></div></div></div></div></div></div></div></div></div><div class="hs mkph"><div class="mkfit" data-pad="0" role="img" aria-label="Upload"><div class="mkstage" style="width:1000px;height:600px"><div class="mk-win" style="height:100%"><div class="mk-bar"><i></i><i></i><i></i><span class="mk-url">studio.facemory.com/events/ahmad-leen/upload</span></div><div class="mk-app"><aside class="mk-side"><div class="mk-brand"><svg width="20" height="19" ><use href="#logo"/></svg>FACEMORY</div><div class="mk-user"><span class="mk-av">N</span>Nour Studio</div><div class="mk-nav"><span class=""><i></i>Home</span><span class="on"><i></i>Events</span><span class=""><i></i>Analytics</span><span class=""><i></i>Branding</span><span class=""><i></i>Settings</span></div><div class="mk-store"><b>Storage</b><div class="mk-bar2"><i style="width:68%"></i></div><span>34 of 50 GB</span></div></aside><div class="mk-main"><div class="mk-steps"><span class="ok"><b>✓</b>Details</span><hr><span class="on"><b>2</b>Upload</span><hr><span class=""><b>3</b>Publish</span></div><div style="display:grid;grid-template-columns:1.25fr 1fr;gap:16px;flex:1;min-height:0"><div style="display:grid;gap:12px;align-content:start"><div class="mk-drop" style="padding:26px 14px"><span class="mk-up"><svg width="18" height="18"><use href="#i-upload"/></svg></span><b>Drag photos here or browse</b><span dir="ltr">JPG · PNG · HEIC · RAW</span></div><div class="mk-card mk-files"><div class="mk-file"><span class="t mk-ph" style="background-image:url(img/event-walk.webp)"></span><span><b dir="ltr">DSC_0412.JPG</b><small><span>Uploaded</span> · 24.1 MB</small></span><span class="st"></span></div><div class="mk-file"><span class="t mk-ph" style="background-image:url(img/wedding-group.webp)"></span><span><b dir="ltr">DSC_0413.JPG</b><small><span>Uploaded</span> · 22.8 MB</small></span><span class="st"></span></div><div class="mk-file"><span class="t mk-ph" style="background-image:url(img/ch5.webp)"></span><span><b dir="ltr">DSC_0414.JPG</b><small><span>Uploaded</span> · 23.5 MB</small></span><span class="st"></span></div><div class="mk-file"><span class="t mk-ph" style="background-image:url(img/event-bday.webp)"></span><span><b dir="ltr">DSC_0415.JPG</b><small style="color:#2B50EC">Uploading…</small><span class="pb"><i></i></span></span><span class="st spin"></span></div></div></div><div class="mk-card" style="display:grid;gap:12px;align-content:start"><h5>Upload progress</h5><div style="font-size:30px;font-weight:800;letter-spacing:-.5px" dir="ltr">1,248 <span style="font-size:15px;color:#9aa0b4;font-weight:600">/ 1,600</span></div><div class="mk-bar2" style="height:8px"><i style="width:78%"></i></div><div class="mk-row"><span>Time left</span><b>3 min</b></div><div class="mk-row"><span>Faces recognized</span><b>4,812</b></div><div class="mk-row"><span>Original quality</span><span class="mk-tgl"></span></div><div class="mk-ai"><svg width="15" height="15"><use href="#i-face"/></svg><span>AI indexes faces while you upload</span></div></div></div></div></div></div></div></div></div><div class="hs mkph"><div class="mkfit" data-pad="0" role="img" aria-label="Print-ready QR card"><div class="mkstage" style="width:1000px;height:600px"><div class="mk-win" style="height:100%"><div class="mk-bar"><i></i><i></i><i></i><span class="mk-url">studio.facemory.com/events/ahmad-leen/share</span></div><div class="mk-app"><aside class="mk-side"><div class="mk-brand"><svg width="20" height="19" ><use href="#logo"/></svg>FACEMORY</div><div class="mk-user"><span class="mk-av">N</span>Nour Studio</div><div class="mk-nav"><span class=""><i></i>Home</span><span class="on"><i></i>Events</span><span class=""><i></i>Analytics</span><span class=""><i></i>Branding</span><span class=""><i></i>Settings</span></div><div class="mk-store"><b>Storage</b><div class="mk-bar2"><i style="width:68%"></i></div><span>34 of 50 GB</span></div></aside><div class="mk-main"><div class="mk-steps"><span class="ok"><b>✓</b>Details</span><hr><span class="ok"><b>✓</b>Upload</span><hr><span class="on"><b>3</b>Publish</span></div><div style="display:grid;grid-template-columns:1fr 1.15fr;gap:18px;flex:1;min-height:0"><div class="mk-card" style="display:grid;gap:12px;align-content:start;justify-items:center;text-align:center"><span class="mk-okb">Event is live</span><div class="mk-qr" style="width:190px;height:190px"><svg viewBox="-1 -1 27 27" shape-rendering="crispEdges"><path d="M0 0h7v1h-7zM10 0h3v1h-3zM15 0h1v1h-1zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h2v1h-2zM15 1h2v1h-2zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h3v1h-3zM14 2h3v1h-3zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h2v1h-2zM13 3h1v1h-1zM15 3h2v1h-2zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h2v1h-2zM14 4h1v1h-1zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM12 5h5v1h-5zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM9 7h1v1h-1zM14 7h1v1h-1zM4 8h3v1h-3zM8 8h2v1h-2zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h2v1h-2zM21 8h1v1h-1zM23 8h2v1h-2zM5 9h1v1h-1zM7 9h2v1h-2zM16 9h3v1h-3zM20 9h1v1h-1zM23 9h1v1h-1zM0 10h4v1h-4zM5 10h3v1h-3zM16 10h4v1h-4zM21 10h3v1h-3zM3 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM0 12h1v1h-1zM6 12h1v1h-1zM17 12h1v1h-1zM19 12h2v1h-2zM22 12h2v1h-2zM7 13h1v1h-1zM16 13h1v1h-1zM19 13h1v1h-1zM24 13h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1zM16 14h4v1h-4zM22 14h3v1h-3zM2 15h1v1h-1zM4 15h2v1h-2zM8 15h1v1h-1zM16 15h1v1h-1zM18 15h3v1h-3zM22 15h2v1h-2zM5 16h2v1h-2zM9 16h2v1h-2zM12 16h1v1h-1zM15 16h2v1h-2zM18 16h2v1h-2zM21 16h1v1h-1zM23 16h2v1h-2zM11 17h4v1h-4zM18 17h3v1h-3zM24 17h1v1h-1zM0 18h7v1h-7zM9 18h1v1h-1zM12 18h2v1h-2zM15 18h3v1h-3zM19 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM10 19h1v1h-1zM16 19h1v1h-1zM18 19h5v1h-5zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM13 20h1v1h-1zM16 20h7v1h-7zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM9 21h1v1h-1zM11 21h3v1h-3zM16 21h1v1h-1zM18 21h1v1h-1zM21 21h2v1h-2zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h1v1h-1zM11 22h1v1h-1zM14 22h1v1h-1zM16 22h2v1h-2zM19 22h1v1h-1zM23 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h2v1h-2zM11 23h2v1h-2zM14 23h1v1h-1zM20 23h2v1h-2zM0 24h7v1h-7zM8 24h1v1h-1zM12 24h4v1h-4zM17 24h1v1h-1zM19 24h2v1h-2zM24 24h1v1h-1z" fill="#11152a"/><rect x="9.4" y="9.4" width="6.2" height="6.2" rx="1.4" fill="#fff"/><svg x="10" y="10" width="5" height="5" ><use href="#logo" style="color:#2B50EC"/></svg></svg></div><div class="mk-link" style="width:100%"><span>facemory.com/e/ahmad-leen</span><span class="mk-copy" data-ok="Copied ✓">Copy</span></div><div style="display:flex;gap:8px"><span class="mk-btn"><svg width="13" height="13"><use href="#i-down"/></svg>Download QR</span><span class="mk-btn ghost">Share link</span></div></div><div class="mk-card" style="display:grid;gap:12px;align-content:start;background:#f6f7fb"><div><h5>Table card</h5><p>Print-ready, in your studio branding</p></div><div class="mk-bcard"><div class="c mk-ph" style="background-image:url(img/wedding-group.webp)"><small>NOUR STUDIO</small><b>Ahmad &amp; Leen</b><em>Scan to find your photos</em></div><div class="mk-q"><div style="width:120px;height:120px"><svg viewBox="-1 -1 27 27" shape-rendering="crispEdges"><path d="M0 0h7v1h-7zM8 0h2v1h-2zM11 0h1v1h-1zM13 0h1v1h-1zM15 0h1v1h-1zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM12 1h3v1h-3zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM11 2h1v1h-1zM14 2h2v1h-2zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h2v1h-2zM12 3h3v1h-3zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM13 4h2v1h-2zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h4v1h-4zM13 5h2v1h-2zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM8 7h2v1h-2zM13 7h1v1h-1zM16 7h1v1h-1zM1 8h1v1h-1zM3 8h1v1h-1zM6 8h1v1h-1zM10 8h1v1h-1zM12 8h2v1h-2zM16 8h1v1h-1zM19 8h2v1h-2zM22 8h1v1h-1zM24 8h1v1h-1zM0 9h1v1h-1zM3 9h1v1h-1zM8 9h1v1h-1zM16 9h1v1h-1zM18 9h5v1h-5zM0 10h1v1h-1zM2 10h3v1h-3zM6 10h3v1h-3zM16 10h1v1h-1zM19 10h1v1h-1zM22 10h2v1h-2zM1 11h1v1h-1zM3 11h2v1h-2zM7 11h2v1h-2zM16 11h2v1h-2zM0 12h1v1h-1zM2 12h2v1h-2zM5 12h3v1h-3zM19 12h1v1h-1zM23 12h1v1h-1zM1 13h2v1h-2zM5 13h1v1h-1zM7 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM3 14h2v1h-2zM6 14h1v1h-1zM8 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM23 14h2v1h-2zM0 15h6v1h-6zM7 15h1v1h-1zM18 15h1v1h-1zM21 15h3v1h-3zM3 16h4v1h-4zM10 16h1v1h-1zM12 16h2v1h-2zM15 16h2v1h-2zM18 16h2v1h-2zM22 16h3v1h-3zM9 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM17 17h1v1h-1zM21 17h1v1h-1zM0 18h7v1h-7zM10 18h1v1h-1zM13 18h1v1h-1zM15 18h2v1h-2zM21 18h4v1h-4zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM12 19h3v1h-3zM17 19h1v1h-1zM19 19h4v1h-4zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM8 20h2v1h-2zM12 20h2v1h-2zM15 20h1v1h-1zM19 20h1v1h-1zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM10 21h2v1h-2zM13 21h1v1h-1zM16 21h1v1h-1zM20 21h1v1h-1zM23 21h2v1h-2zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM13 22h1v1h-1zM17 22h1v1h-1zM20 22h5v1h-5zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h2v1h-2zM12 23h2v1h-2zM16 23h3v1h-3zM20 23h5v1h-5zM0 24h7v1h-7zM8 24h2v1h-2zM11 24h4v1h-4zM16 24h4v1h-4zM21 24h3v1h-3z" fill="#11152a"/><rect x="9.4" y="9.4" width="6.2" height="6.2" rx="1.4" fill="#fff"/><svg x="10" y="10" width="5" height="5" ><use href="#logo" style="color:#2B50EC"/></svg></svg></div></div></div><div class="mk-chips"><span class="on">A6</span><span>A5</span><span>Screen</span><span>Invite</span></div></div></div></div></div></div></div></div></div><div class="hs mkph"><div class="mkfit" data-pad="14" role="img" aria-label="Guest flow: cover, consent and face scan"><div class="mkstage" style="width:800px;height:520px"><div class="mk-phones"><div class="mk-phone"><div class="mk-scr mk-dark"><span class="mk-notch"></span><div class="mk-sb"><span>9:41</span><i></i></div><div class="mk-cover mk-ph" style="background-image:url(img/wedding-group.webp)"><small>NOUR STUDIO</small><h6>Ahmad &amp; Leen</h6><p><span>Dec 12, 2026</span> · <span>Amman</span></p><span class="mk-pill"><svg width="13" height="13"><use href="#i-cam"/></svg>Find my photos</span><p style="margin-top:10px;opacity:.6">No app · No sign-up</p></div><span class="mk-home"></span></div></div><div class="mk-phone"><div class="mk-scr "><span class="mk-notch"></span><div class="mk-sb"><span>9:41</span><i></i></div><div class="mk-g"><span class="mk-ic"><svg width="22" height="22"><use href="#i-face"/></svg></span><h6>Find your photos</h6><p>One selfie and we find all your photos in seconds</p><div class="mk-li"><i></i><span>Your selfie is used for this event only</span></div><div class="mk-li"><i></i><span>Deleted automatically after the search</span></div><div class="mk-ok"><i></i><span>I agree to use my selfie for the search</span></div><span class="mk-cta">Agree & continue</span></div><span class="mk-home"></span></div></div><div class="mk-phone"><div class="mk-scr mk-scan"><span class="mk-notch"></span><div class="mk-sb"><span>9:41</span><i></i></div><div class="mk-oval"><svg class="face" viewBox="0 0 150 196" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M38 86C38 44 56 26 75 26s37 18 37 60c0 44-18 76-37 80-19-4-37-36-37-80z" stroke-dasharray="3 4" opacity=".7"/><path d="M50 74q10-6 20-1M80 73q10-5 20 1"/><path d="M52 88q8-6 16 0q-8 5-16 0zM82 88q8-6 16 0q-8 5-16 0z"/><path d="M75 92v20q-4 4 2 6"/><path d="M62 132q13 9 26 0"/><path d="M44 110q8 22 31 26q23-4 31-26" stroke-dasharray="1 5" opacity=".6"/></svg><span class="mk-sline"></span><div class="mk-dots"><i style="left:30%;top:40%;animation-delay:0.0s"></i><i style="left:50%;top:30%;animation-delay:0.2s"></i><i style="left:70%;top:40%;animation-delay:0.4s"></i><i style="left:36%;top:46%;animation-delay:0.6s"></i><i style="left:64%;top:46%;animation-delay:0.8s"></i><i style="left:50%;top:56%;animation-delay:1.0s"></i><i style="left:40%;top:66%;animation-delay:1.2s"></i><i style="left:60%;top:66%;animation-delay:1.4s"></i><i style="left:50%;top:74%;animation-delay:1.6s"></i><i style="left:28%;top:58%;animation-delay:1.8s"></i><i style="left:72%;top:58%;animation-delay:2.0s"></i></div></div><span class="mk-hint">Move a little closer</span><div class="mk-pbar"><i></i></div><p style="margin-top:12px">Live check that you’re a real person</p><span class="mk-home"></span></div></div></div></div></div></div><div class="hs mkph"><div class="mkfit" data-pad="14" role="img" aria-label="Guest flow: search, results and download"><div class="mkstage" style="width:800px;height:520px"><div class="mk-phones"><div class="mk-phone"><div class="mk-scr mk-scan"><span class="mk-notch"></span><div class="mk-sb"><span>9:41</span><i></i></div><div class="mk-radar"><span><svg width="30" height="30"><use href="#i-face"/></svg></span></div><h6>Finding your photos…</h6><p>Across 2,480 event photos</p><span class="mk-home"></span></div></div><div class="mk-phone"><div class="mk-scr mk-dark"><span class="mk-notch"></span><div class="mk-sb"><span>9:41</span><i></i></div><div class="mk-res"><div class="avs"><i class="mk-ph" style="background-image:url(img/ch1.webp)"></i><i class="mk-ph" style="background-image:url(img/ch2.webp)"></i><i class="mk-ph" style="background-image:url(img/ch3.webp)"></i></div><h6>We found 24 photos of you</h6><p>Only you, from every corner of the party</p></div><div class="mk-grid"><i class="mk-ph" style="background-image:url(img/ch1.webp)"></i><i class="mk-ph" style="background-image:url(img/ch2.webp)"></i><i class="mk-ph" style="background-image:url(img/ch3.webp)"></i><i class="mk-ph" style="background-image:url(img/ch4.webp)"></i></div><div class="mk-dlbar"><span class="mk-pill blue" style="margin:0"><svg width="13" height="13"><use href="#i-down"/></svg>Download all</span></div><span class="mk-home"></span></div></div><div class="mk-phone"><div class="mk-scr mk-dark"><span class="mk-notch"></span><div class="mk-sb"><span>9:41</span><i></i></div><div class="mk-viewtop"><span>Photo 3 of 24</span></div><div class="mk-big mk-ph" style="background-image:url(img/ch5.webp)"></div><div class="mk-acts"><span><svg width="18" height="18"><use href="#i-down"/></svg><small>Save</small></span><span class="wa"><svg width="18" height="18"><use href="#i-wa"/></svg><small>WhatsApp</small></span><span><svg width="18" height="18"><use href="#i-img"/></svg><small>Share</small></span></div><p class="mk-credit">Photo by Nour Studio</p><span class="mk-home"></span></div></div></div></div></div></div></div>
       </div>
     </div>
     <div class="cta-row"><a class="btn btn-dark" href="#pricing">Start your first event now</a></div>
@@ -917,44 +1197,44 @@ html[lang=en] .menu{gap:40px}
   <div class="wrap">
     <h2 class="h2">Branding that looks exactly like your studio</h2>
     <p class="sub">From logo and colors to the selfie page and download quality, every detail represents your studio, not us.</p>
-    <div class="toggle"><div><button class="on" data-b="0">Studio identity</button><button data-b="1">Guest experience</button></div></div>
+    <div class="toggle"><div><button class="on" data-b="0">Branding</button><button data-b="1">Guest experience</button></div></div>
 
     <div class="bento on">
       <div class="bx">
         <h4>Logo and studio name</h4><p>The first thing guests see</p>
-        <div class="vis"><div class="card phone"><img src="img/bx-logo.webp?v=2" alt="Logo and studio name" loading="lazy" decoding="async"></div></div>
+        <div class="vis"><div class="mkfit" data-pad="0" role="img" aria-label="Logo and studio name"><div class="mkstage" style="width:300px;height:200px"><div class="mk-card" style="width:300px;display:grid;gap:12px"><div style="display:flex;align-items:center;gap:10px"><span class="mk-logo">N</span><span style="flex:1"><b style="font-size:13px;display:block">Nour Studio</b><small style="font-size:10.5px;color:#7a8096">nour-logo.svg · 24 KB</small></span><span class="mk-btn ghost" style="padding:6px 10px">Change</span></div><label class="mk-fld">Studio name<span class="mk-in focus">Nour Studio<i class="mk-caret"></i></span></label><div class="mk-row" style="padding:2px 0"><span>Show logo to guests</span><span class="mk-tgl"></span></div></div></div></div></div>
       </div>
       <div class="bx w2">
-        <h4>Your own colors</h4><p>Pick the primary and accent colors for the guest page</p>
-        <div class="vis"><div class="card"><img src="img/bx-colors.webp?v=2" alt="Your own colors" loading="lazy" decoding="async"></div></div>
+        <h4>Your colors</h4><p>Pick the primary and accent colors for the guest page</p>
+        <div class="vis"><div class="mkfit" data-pad="0" role="img" aria-label="Your colors"><div class="mkstage" style="width:600px;height:200px"><div class="mk-theme" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;width:600px;align-items:center"><div class="mk-card" style="display:grid;gap:12px"><div class="mk-fld">Primary color<div class="mk-sw"><i style="background:#2B50EC"></i><i style="background:#8a5a3c"></i><i style="background:#2f7d5b"></i><i style="background:#7c3aed"></i><i style="background:#11152a"></i><span class="mk-swring"></span></div></div><div class="mk-fld">Accent color<div style="display:flex;gap:8px;align-items:center"><i class="mk-acc" style="width:26px;height:26px;border-radius:8px"></i><span class="mk-hex mk-hexv" dir="ltr"></span></div></div></div><div class="mk-mini"><div class="mk-ph" style="background-image:url(img/event-walk.webp)"><small>NOUR STUDIO</small><b>Ahmad &amp; Leen</b></div><span class="mk-acc mk-mbtn">Find my photos</span><span class="mk-mline"></span><span class="mk-mline s"></span></div></div></div></div></div>
       </div>
       <div class="bx">
         <h4>Guest page language</h4><p>The page speaks your guests’ language</p>
-        <div class="vis"><div class="card"><img src="img/bx-lang.webp?v=2" alt="Guest page language" loading="lazy" decoding="async"></div></div>
+        <div class="vis"><div class="mkfit" data-pad="0" role="img" aria-label="Guest page language"><div class="mkstage" style="width:280px;height:200px"><div class="mk-lang mk-card" style="width:280px;display:grid;gap:12px"><div class="mk-seg anim"><span class="thumb"></span><span>العربية</span><span>English</span></div><div style="position:relative;height:96px"><div class="mk-sw2 mk-lp" dir="rtl"><b>ابحث عن صورك هون</b><span>سيلفي واحد وبتشوف كل صورك</span><i>يلا نبدأ</i></div><div class="mk-sw3 mk-lp" dir="ltr"><b>Find your photos</b><span>Take one selfie and see your photos</span><i>Start</i></div></div></div></div></div></div>
       </div>
 
       <div class="bx">
         <h4>Download quality</h4><p>A light copy for guests, the original for you</p>
-        <div class="vis"><div class="card"><img src="img/bx-quality.webp?v=2" alt="Download quality" loading="lazy" decoding="async"></div></div>
+        <div class="vis"><div class="mkfit" data-pad="0" role="img" aria-label="Download quality"><div class="mkstage" style="width:290px;height:200px"><div class="mk-card" style="width:290px;display:grid;gap:9px"><h5>Download quality</h5><div class="mk-opt on"><i></i><span><b>Optimized for guests</b><small dir="ltr">2048px · ~1.2 MB</small></span></div><div class="mk-opt"><i></i><span><b>Original for the studio</b><small dir="ltr">6000px · 18 MB</small></span><em>Only you</em></div></div></div></div></div>
       </div>
       <div class="bx">
-        <h4>Photo management</h4><p>Upload, organize and hide any photo</p>
-        <div class="vis"><div class="card"><img src="img/bx-manage.webp?v=2" alt="Photo management" loading="lazy" decoding="async"></div></div>
+        <h4>Manage photos</h4><p>Upload, organize and hide any photo</p>
+        <div class="vis"><div class="mkfit" data-pad="0" role="img" aria-label="Manage photos"><div class="mkstage" style="width:290px;height:210px"><div class="mk-card" style="width:290px;padding:12px"><div class="mk-tb"><b>2 selected</b><span>Hide</span><span>Move</span><span class="r">Delete</span></div><div class="mk-mg"><i class="mk-ph sel" style="background-image:url(img/wedding-group.webp)"></i><i class="mk-ph" style="background-image:url(img/ch2.webp)"></i><i class="mk-ph" style="background-image:url(img/event-walk.webp)"></i><i class="mk-ph sel" style="background-image:url(img/ch4.webp)"></i><i class="mk-ph hid" style="background-image:url(img/event-bday.webp)"></i><i class="mk-ph" style="background-image:url(img/ch6.webp)"></i></div></div></div></div></div>
       </div>
       <div class="bx">
         <h4>Selfie page</h4><p>Consent text in your own words</p>
-        <div class="vis"><div class="card"><img src="img/bx-selfie.webp?v=2" alt="Selfie page" loading="lazy" decoding="async"></div></div>
+        <div class="vis"><div class="mkfit" data-pad="0" role="img" aria-label="Selfie page"><div class="mkstage" style="width:290px;height:190px"><div class="mk-card" style="width:290px;display:grid;gap:10px"><div class="mk-fld">Consent text<div class="mk-ta">We only use your selfie to find your photos at our event, then delete it.<i class="mk-caret"></i></div></div><div class="mk-row" style="padding:2px 0"><span>Ask for consent first</span><span class="mk-tgl"></span></div></div></div></div></div>
       </div>
       <div class="bx">
-        <h4>Link & QR code</h4><p>Every event gets its own link and code</p>
-        <div class="vis"><div class="card"><img src="img/bx-link.webp?v=2" alt="Link & QR code" loading="lazy" decoding="async"></div></div>
+        <h4>Link and QR code</h4><p>Every event gets its own link and code</p>
+        <div class="vis"><div class="mkfit" data-pad="0" role="img" aria-label="Link and QR code"><div class="mkstage" style="width:290px;height:150px"><div class="mk-card" style="width:290px;display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center"><div class="mk-qr" style="width:92px;height:92px;padding:6px"><svg viewBox="-1 -1 27 27" shape-rendering="crispEdges"><path d="M0 0h7v1h-7zM11 0h3v1h-3zM16 0h1v1h-1zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM11 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h2v1h-2zM13 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM14 5h3v1h-3zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM8 7h1v1h-1zM12 7h1v1h-1zM16 7h1v1h-1zM0 8h1v1h-1zM3 8h11v1h-11zM16 8h1v1h-1zM18 8h5v1h-5zM24 8h1v1h-1zM0 9h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM8 9h1v1h-1zM18 9h1v1h-1zM20 9h2v1h-2zM24 9h1v1h-1zM2 10h6v1h-6zM18 10h3v1h-3zM22 10h2v1h-2zM1 11h1v1h-1zM3 11h1v1h-1zM7 11h2v1h-2zM16 11h1v1h-1zM18 11h1v1h-1zM20 11h2v1h-2zM23 11h2v1h-2zM2 12h3v1h-3zM6 12h1v1h-1zM8 12h1v1h-1zM16 12h2v1h-2zM19 12h2v1h-2zM22 12h1v1h-1zM0 13h2v1h-2zM4 13h2v1h-2zM8 13h1v1h-1zM17 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM3 14h2v1h-2zM6 14h1v1h-1zM8 14h1v1h-1zM19 14h3v1h-3zM0 15h2v1h-2zM3 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM21 15h1v1h-1zM23 15h2v1h-2zM1 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h2v1h-2zM12 16h2v1h-2zM17 16h1v1h-1zM19 16h3v1h-3zM23 16h2v1h-2zM10 17h5v1h-5zM18 17h2v1h-2zM22 17h3v1h-3zM0 18h7v1h-7zM8 18h3v1h-3zM12 18h1v1h-1zM14 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h3v1h-3zM13 19h2v1h-2zM18 19h1v1h-1zM20 19h2v1h-2zM23 19h2v1h-2zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM9 20h10v1h-10zM20 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM11 21h1v1h-1zM15 21h2v1h-2zM18 21h4v1h-4zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM9 22h7v1h-7zM22 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h2v1h-2zM11 23h2v1h-2zM15 23h4v1h-4zM22 23h3v1h-3zM0 24h7v1h-7zM9 24h1v1h-1zM12 24h2v1h-2zM15 24h3v1h-3zM23 24h1v1h-1z" fill="#11152a"/><rect x="9.4" y="9.4" width="6.2" height="6.2" rx="1.4" fill="#fff"/><svg x="10" y="10" width="5" height="5" ><use href="#logo" style="color:#2B50EC"/></svg></svg></div><div style="display:grid;gap:8px"><b style="font-size:12.5px">Ahmad & Leen's Wedding</b><div class="mk-link" style="font-size:9.5px;padding:6px 8px"><span>/e/ahmad-leen</span><span class="mk-copy" data-ok="Copied ✓">Copy</span></div><span class="mk-btn" style="justify-self:start;padding:6px 10px;font-size:10.5px"><svg width="12" height="12"><use href="#i-down"/></svg>QR</span></div></div></div></div></div>
       </div>
     </div>
 
     <div class="bento">
       <div class="bx w2">
-        <h4>Ready QR card</h4><p>For tables, screens and invitations</p>
-        <div class="vis"><div class="card"><img src="img/bx-qr.webp?v=2" alt="Ready QR card" loading="lazy" decoding="async"></div></div>
+        <h4>Print-ready QR card</h4><p>For tables, screens and invitations</p>
+        <div class="vis"><div class="mkfit" data-pad="0" role="img" aria-label="Print-ready QR card"><div class="mkstage" style="width:600px;height:220px"><div style="display:flex;gap:26px;align-items:center;justify-content:center;width:600px"><div class="mk-tent" style="transform:rotate(-3deg)"><div class="mk-ph" style="background-image:url(img/wedding-group.webp)"><small>NOUR STUDIO</small><b>Ahmad &amp; Leen</b></div><div class="mk-q"><div style="width:84px;height:84px"><svg viewBox="-1 -1 27 27" shape-rendering="crispEdges"><path d="M0 0h7v1h-7zM9 0h3v1h-3zM13 0h1v1h-1zM15 0h2v1h-2zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM11 1h2v1h-2zM14 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h3v1h-3zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM13 3h1v1h-1zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM13 4h2v1h-2zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM14 5h2v1h-2zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM8 7h1v1h-1zM13 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM5 8h3v1h-3zM9 8h6v1h-6zM18 8h3v1h-3zM24 8h1v1h-1zM0 9h1v1h-1zM18 9h5v1h-5zM24 9h1v1h-1zM0 10h1v1h-1zM3 10h2v1h-2zM6 10h3v1h-3zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h2v1h-2zM23 10h2v1h-2zM1 11h5v1h-5zM7 11h1v1h-1zM16 11h2v1h-2zM19 11h3v1h-3zM23 11h2v1h-2zM3 12h5v1h-5zM18 12h2v1h-2zM23 12h1v1h-1zM0 13h4v1h-4zM7 13h1v1h-1zM17 13h2v1h-2zM21 13h1v1h-1zM0 14h1v1h-1zM2 14h3v1h-3zM6 14h2v1h-2zM21 14h1v1h-1zM0 15h2v1h-2zM16 15h4v1h-4zM22 15h3v1h-3zM0 16h1v1h-1zM2 16h1v1h-1zM4 16h3v1h-3zM10 16h3v1h-3zM17 16h3v1h-3zM21 16h1v1h-1zM23 16h2v1h-2zM8 17h1v1h-1zM13 17h2v1h-2zM18 17h2v1h-2zM22 17h2v1h-2zM0 18h7v1h-7zM9 18h1v1h-1zM12 18h2v1h-2zM15 18h1v1h-1zM17 18h1v1h-1zM19 18h3v1h-3zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h2v1h-2zM12 19h1v1h-1zM15 19h1v1h-1zM18 19h1v1h-1zM21 19h2v1h-2zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM14 20h6v1h-6zM22 20h2v1h-2zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM9 21h2v1h-2zM15 21h3v1h-3zM19 21h1v1h-1zM21 21h1v1h-1zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h2v1h-2zM12 22h1v1h-1zM14 22h4v1h-4zM20 22h3v1h-3zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h2v1h-2zM11 23h3v1h-3zM15 23h4v1h-4zM20 23h1v1h-1zM22 23h1v1h-1zM24 23h1v1h-1zM0 24h7v1h-7zM8 24h1v1h-1zM11 24h1v1h-1zM17 24h1v1h-1zM19 24h2v1h-2zM22 24h2v1h-2z" fill="#11152a"/><rect x="9.4" y="9.4" width="6.2" height="6.2" rx="1.4" fill="#fff"/><svg x="10" y="10" width="5" height="5" ><use href="#logo" style="color:#2B50EC"/></svg></svg></div><span>Scan to see your photos</span></div></div><div class="mk-tent" style="transform:rotate(3deg)"><div class="mk-ph" style="background-image:url(img/event-grad.webp)"><small>NOUR STUDIO</small><b>Class of 2026</b></div><div class="mk-q"><div style="width:84px;height:84px"><svg viewBox="-1 -1 27 27" shape-rendering="crispEdges"><path d="M0 0h7v1h-7zM10 0h2v1h-2zM13 0h1v1h-1zM15 0h2v1h-2zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM12 1h2v1h-2zM15 1h2v1h-2zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM14 2h1v1h-1zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM10 3h2v1h-2zM14 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h2v1h-2zM13 4h1v1h-1zM15 4h1v1h-1zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM12 5h2v1h-2zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM1 8h4v1h-4zM6 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM16 8h3v1h-3zM20 8h4v1h-4zM1 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM7 9h2v1h-2zM16 9h2v1h-2zM20 9h4v1h-4zM6 10h3v1h-3zM16 10h2v1h-2zM20 10h5v1h-5zM1 11h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM1 12h2v1h-2zM4 12h4v1h-4zM16 12h5v1h-5zM24 12h1v1h-1zM1 13h2v1h-2zM7 13h2v1h-2zM18 13h2v1h-2zM22 13h3v1h-3zM2 14h2v1h-2zM5 14h2v1h-2zM20 14h2v1h-2zM0 15h1v1h-1zM7 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM20 15h3v1h-3zM24 15h1v1h-1zM6 16h2v1h-2zM9 16h2v1h-2zM12 16h1v1h-1zM15 16h1v1h-1zM18 16h1v1h-1zM21 16h4v1h-4zM8 17h2v1h-2zM12 17h1v1h-1zM14 17h1v1h-1zM17 17h1v1h-1zM19 17h3v1h-3zM24 17h1v1h-1zM0 18h7v1h-7zM10 18h1v1h-1zM13 18h1v1h-1zM16 18h1v1h-1zM18 18h3v1h-3zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM14 19h4v1h-4zM22 19h3v1h-3zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM8 20h1v1h-1zM12 20h1v1h-1zM15 20h2v1h-2zM18 20h1v1h-1zM21 20h1v1h-1zM24 20h1v1h-1zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM8 21h1v1h-1zM11 21h1v1h-1zM17 21h2v1h-2zM20 21h1v1h-1zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h1v1h-1zM11 22h2v1h-2zM14 22h1v1h-1zM18 22h1v1h-1zM22 22h3v1h-3zM0 23h1v1h-1zM6 23h1v1h-1zM10 23h1v1h-1zM12 23h2v1h-2zM15 23h2v1h-2zM18 23h1v1h-1zM21 23h3v1h-3zM0 24h7v1h-7zM9 24h1v1h-1zM12 24h2v1h-2zM15 24h1v1h-1zM19 24h1v1h-1zM22 24h2v1h-2z" fill="#11152a"/><rect x="9.4" y="9.4" width="6.2" height="6.2" rx="1.4" fill="#fff"/><svg x="10" y="10" width="5" height="5" ><use href="#logo" style="color:#2B50EC"/></svg></svg></div><span>Scan to see your photos</span></div></div></div></div></div></div>
       </div>
       <div class="bx">
         <h4>No app</h4><p>Opens straight from the camera</p>
@@ -962,7 +1242,7 @@ html[lang=en] .menu{gap:40px}
       </div>
       <div class="bx">
         <h4>Live face check</h4><p>A quick check that it’s a real person (liveness)</p>
-        <div class="vis"><div class="card"><img src="img/bx-retry.webp?v=2" alt="Live face check" loading="lazy" decoding="async"></div></div>
+        <div class="vis"><div class="mkfit" data-pad="0" role="img" aria-label="Live face check"><div class="mkstage" style="width:290px;height:170px"><div class="mk-card mk-live" style="width:290px;display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center"><div class="mk-scan mk-sm"><div class="mk-oval"><svg class="face" viewBox="0 0 150 196" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M38 86C38 44 56 26 75 26s37 18 37 60c0 44-18 76-37 80-19-4-37-36-37-80z" stroke-dasharray="3 4" opacity=".7"/><path d="M50 74q10-6 20-1M80 73q10-5 20 1"/><path d="M52 88q8-6 16 0q-8 5-16 0zM82 88q8-6 16 0q-8 5-16 0z"/><path d="M75 92v20q-4 4 2 6"/><path d="M62 132q13 9 26 0"/><path d="M44 110q8 22 31 26q23-4 31-26" stroke-dasharray="1 5" opacity=".6"/></svg><span class="mk-sline"></span><div class="mk-dots"><i style="left:30%;top:40%;animation-delay:0.0s"></i><i style="left:50%;top:30%;animation-delay:0.2s"></i><i style="left:70%;top:40%;animation-delay:0.4s"></i><i style="left:36%;top:46%;animation-delay:0.6s"></i><i style="left:64%;top:46%;animation-delay:0.8s"></i><i style="left:50%;top:56%;animation-delay:1.0s"></i><i style="left:40%;top:66%;animation-delay:1.2s"></i><i style="left:60%;top:66%;animation-delay:1.4s"></i><i style="left:50%;top:74%;animation-delay:1.6s"></i><i style="left:28%;top:58%;animation-delay:1.8s"></i><i style="left:72%;top:58%;animation-delay:2.0s"></i></div></div></div><div class="mk-chk"><span class="ok">Face in frame</span><span class="ok">Good lighting</span><span class="run">Liveness check</span><span class="done">Verified</span></div></div></div></div></div>
       </div>
       <div class="bx">
         <h4>One-tap download</h4><p>One photo or all of them</p>
@@ -974,7 +1254,7 @@ html[lang=en] .menu{gap:40px}
       </div>
       <div class="bx">
         <h4>Easy sharing</h4><p>They share their photos, and your name goes with them</p>
-        <div class="vis"><div class="card"><img src="img/bx-share.webp?v=2" alt="Easy sharing" loading="lazy" decoding="async"></div></div>
+        <div class="vis"><div class="mkfit" data-pad="0" role="img" aria-label="Easy sharing"><div class="mkstage" style="width:270px;height:200px"><div style="position:relative;width:270px;height:200px"><div class="mk-photo mk-ph" style="background-image:url(img/ch2.webp);position:absolute;inset:0 30px 50px 30px"></div><div class="mk-sheet"><span class="wa"><svg width="17" height="17"><use href="#i-wa"/></svg></span><span class="ig"></span><span class="ln"><svg width="16" height="16"><use href="#i-img"/></svg></span><span class="dl"><svg width="16" height="16"><use href="#i-down"/></svg></span><small>Photo by Nour Studio</small></div></div></div></div></div>
       </div>
     </div>
   </div>
@@ -1297,6 +1577,10 @@ const place=()=>{const W=box.clientWidth,H=box.clientHeight,nw=img.naturalWidth|
 const k=Math.max(W/nw,H/nh),ox=(W-nw*k)/2,oy=(H-nh*k)/2,fx=+img.dataset.fx,fy=+img.dataset.fy,fs=+img.dataset.fs*k;
 fr.style.width=fr.style.height=fs+'px';fr.style.left=(ox+fx*k-fs/2)+'px';fr.style.top=(oy+fy*k-fs/2)+'px'};
 img.complete?place():img.addEventListener('load',place);new ResizeObserver(place).observe(box);})();
+
+/* scale the HTML UI mockups to fit their boxes */
+(()=>{const bs=[...document.querySelectorAll('.mkfit')];const fit=b=>{const st=b.firstElementChild,p=+(b.dataset.pad||0),W=b.clientWidth-2*p,H=b.clientHeight-2*p;if(W<=0||H<=0)return;st.style.setProperty('--k',Math.min(W/st.offsetWidth,H/st.offsetHeight))};
+const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));bs.forEach(b=>{fit(b);ro.observe(b)});addEventListener('load',()=>bs.forEach(fit));})();
 </script>
 </body>
 </html>

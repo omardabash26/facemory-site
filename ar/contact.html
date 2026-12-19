@@ -143,6 +143,17 @@ if(c.classList.contains('bento')){const sync=()=>{d.style.display=c.classList.co
 const upd=()=>{const items=[...c.children],w=c.getBoundingClientRect();let best=0,bd=1e9;items.forEach((it,k)=>{const r=it.getBoundingClientRect(),dd=Math.abs((document.dir==='rtl'?w.right-r.right:r.left-w.left));if(dd<bd){bd=dd;best=k}});[...d.children].forEach((x,k)=>x.classList.toggle('on',k===best))};
 c.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});upd();});})();
 
+/* place the face-scan frame over the face, whatever the crop */
+(()=>{const box=document.querySelector('.gscan');if(!box)return;const img=box.querySelector('img'),fr=box.querySelector('.fscan');
+const place=()=>{const W=box.clientWidth,H=box.clientHeight,nw=img.naturalWidth||1585,nh=img.naturalHeight||992;if(!W||!H)return;
+const k=Math.max(W/nw,H/nh),ox=(W-nw*k)/2,oy=(H-nh*k)/2,fx=+img.dataset.fx,fy=+img.dataset.fy,fs=+img.dataset.fs*k;
+fr.style.width=fr.style.height=fs+'px';fr.style.left=(ox+fx*k-fs/2)+'px';fr.style.top=(oy+fy*k-fs/2)+'px'};
+img.complete?place():img.addEventListener('load',place);new ResizeObserver(place).observe(box);})();
+
+/* scale the HTML UI mockups to fit their boxes */
+(()=>{const bs=[...document.querySelectorAll('.mkfit')];const fit=b=>{const st=b.firstElementChild,p=+(b.dataset.pad||0),W=b.clientWidth-2*p,H=b.clientHeight-2*p;if(W<=0||H<=0)return;st.style.setProperty('--k',Math.min(W/st.offsetWidth,H/st.offsetHeight))};
+const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));bs.forEach(b=>{fit(b);ro.observe(b)});addEventListener('load',()=>bs.forEach(fit));})();
+
 
 // ظهور ناعم + فهرس الصفحة
 (()=>{const els=[...document.querySelectorAll('.rv')];
