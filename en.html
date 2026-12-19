@@ -338,7 +338,7 @@ footer{background:#F5F5F3;padding:70px 0 0;overflow:hidden}
   .acc{flex-direction:column;height:auto}
   .it{flex:none;height:90px;border-inline-end:0;border-bottom:1px solid rgba(255,255,255,.2)}
   .it.on{height:520px}
-  .it .cl{height:100%;flex-direction:row;padding:0 22px}
+  .it .cl{height:100%;flex-direction:row;padding:0 22px}.it .cl h5{text-align:start}
   .cards5{grid-template-columns:1fr}
   .cards5 .card,.cards5 .card.wide{grid-column:auto;grid-template-columns:1fr}
   .perks,.faq-grid,.news{grid-template-columns:1fr}
@@ -691,6 +691,46 @@ img,video,svg{max-width:100%}
 .fscan{position:absolute;z-index:2;opacity:1!important;left:0;top:0;width:0;height:0;color:#3b5cff;filter:drop-shadow(0 0 6px rgba(255,255,255,.9)) drop-shadow(0 2px 10px rgba(43,80,236,.55));pointer-events:none;animation:fscanP 2.4s ease-in-out infinite;transform-origin:center}
 @keyframes fscanP{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @media (prefers-reduced-motion:reduce){.fscan{animation:none}}
+
+/* ===== dark band: mascot pops out of the band, pointing at a QR card ===== */
+.dark{overflow:visible;overflow-x:clip;margin-top:150px}
+.dark .lines{overflow:hidden}
+.dark .wrap{grid-template-columns:1fr 1.45fr;min-height:520px}
+.qrhero{position:relative;align-self:stretch;display:flex;align-items:flex-end;justify-content:center}
+.qrhero .bubble{position:absolute;inset:auto 0 22px auto;margin:0;z-index:3}
+html[dir=ltr] .qrc{direction:ltr}
+.qrhero{min-width:0}
+.qrstage{direction:ltr;display:flex;align-items:flex-end;gap:0;position:relative}
+.mascot{flex:none;display:block;height:520px;width:auto;max-width:none;margin-top:-130px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.45));position:relative;z-index:1}
+.qrc{direction:rtl;position:relative;z-index:2;align-self:flex-end;flex:none;margin:0 0 110px -70px;width:224px;background:#fff;color:#11152a;border-radius:20px;padding:0 0 14px;display:grid;justify-items:center;text-align:center;overflow:hidden;
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.7),0 0 0 6px rgba(255,255,255,.08);transform:rotate(4deg);animation:qrcFloat 4.5s ease-in-out infinite}
+@keyframes qrcFloat{0%,100%{transform:rotate(4deg) translateY(0)}50%{transform:rotate(3deg) translateY(-10px)}}
+.qrc-h{width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--blue);color:#fff;padding:12px 14px;direction:ltr}
+.qrc-b{display:flex;align-items:center;gap:6px;font-weight:800;font-size:12px;letter-spacing:.5px}
+.qrc-s{font-size:10.5px;opacity:.85;font-weight:600}
+.qrc-t{font-size:19px;font-weight:800;margin:14px 14px 2px;line-height:1.35}
+.qrc-p{font-size:11.5px;color:#5d6377}
+.qrc-q{position:relative;width:150px;height:150px;margin:12px 0 10px;padding:8px;border-radius:14px;box-shadow:0 0 0 1.5px #e6e9f2;overflow:hidden}
+.qrc-q svg{width:100%;height:100%;display:block}
+.qrc-scan{position:absolute;left:6px;right:6px;height:3px;top:8px;border-radius:3px;background:var(--blue);box-shadow:0 0 12px 2px rgba(43,80,236,.6);animation:qrcScan 2.2s ease-in-out infinite alternate}
+@keyframes qrcScan{to{top:calc(100% - 11px)}}
+.qrc-st{display:flex;gap:6px;justify-content:center;font-size:10.5px;font-weight:700;color:#3a3f52}
+.qrc-st span{display:flex;align-items:center;gap:4px;background:#f1f3f8;border-radius:99px;padding:3px 8px 3px 4px}
+.qrc-st i{font-style:normal;width:16px;height:16px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:9.5px}
+.qrc-f{font-size:10px;color:#9aa0b4;margin-top:10px;direction:ltr}
+@media (prefers-reduced-motion:reduce){.qrc,.qrc-scan{animation:none}}
+@media (max-width:1200px){.mascot{height:440px;margin-top:-100px}.qrc{width:190px;margin-bottom:90px;margin-left:-60px}.qrc-q{width:110px;height:110px}.qrc-t{font-size:16px}}
+@media (max-width:900px){
+  .dark{margin-top:130px}
+  .dark .wrap{grid-template-columns:1fr;min-height:0}
+  .qrhero{order:-1;min-height:0;flex-direction:column;align-items:center;justify-content:flex-end}
+  .qrhero .bubble{position:relative;inset:auto;order:2;margin:18px 0 0;align-self:center}
+  .mascot{height:330px;margin-top:-100px;margin-left:-112px}
+  .qrc{width:150px;margin:0 0 66px -45px;border-radius:16px}
+  .qrc-t{font-size:13px;margin:10px 8px 2px}.qrc-p{font-size:9.5px}.qrc-q{width:92px;height:92px;margin:8px 0}.qrc-h{padding:8px 10px}.qrc-s{display:none}.qrc-st{flex-wrap:wrap;gap:3px;padding:0 6px}.qrc-st span{font-size:8.5px}.qrc-f{font-size:8.5px}.qrc-st{font-size:9px}.qrc-st span{padding:2px 6px 2px 3px}
+  .dark .txt{padding:10px 0 50px}
+}
+@media (max-width:360px){.mascot{height:300px;margin-left:-100px}.qrc{width:140px}}
 
 /* ===================== UI MOCKS (HTML/CSS recreations) ===================== */
 .mkfit{position:relative;width:100%;height:100%;overflow:hidden}
@@ -1166,8 +1206,7 @@ html[lang=en] .menu{gap:40px}
       <p>A print-ready card for tables, screens and invitations, with your studio name and logo, in ready-made designs: table card, entrance sign and photographer card.</p>
       <a class="btn btn-blue" href="#pricing">Get your card</a>
     </div>
-    <div class="ph has-img"><img src="img/qr-stand.webp" alt="QR stand" loading="lazy" style="object-fit:contain;object-position:bottom"></div>
-    <div class="bubble" id="bubble"><span class="bq"><svg width="20" height="20"><use href="#i-qr"/></svg><s></s></span><span class="bt"><b class="on">Scan the code, find your photos</b><b>Take a quick selfie</b><b>We found 24 photos of you ✓</b></span></div>
+    <div class="qrhero"><div class="bubble" id="bubble"><span class="bq"><svg width="20" height="20"><use href="#i-qr"/></svg><s></s></span><span class="bt"><b class="on">Scan the code, find your photos</b><b>Take a quick selfie</b><b>We found 24 photos of you ✓</b></span></div><div class="qrstage"><img class="mascot" src="img/mascot-point.webp" alt="Facemory mascot pointing at a QR card" width="1278" height="1230" loading="lazy" decoding="async"><div class="qrc" aria-hidden="true"><div class="qrc-h"><span class="qrc-b"><svg width="18" height="17"><use href="#logo"/></svg>FACEMORY</span><span class="qrc-s">Nour Studio</span></div><b class="qrc-t">Did our photographer snap you?</b><span class="qrc-p">Scan the code with your phone camera</span><div class="qrc-q"><svg viewBox="-1 -1 27 27" shape-rendering="crispEdges"><path d="M0 0h7v1h-7zM8 0h2v1h-2zM11 0h1v1h-1zM13 0h1v1h-1zM16 0h1v1h-1zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM13 1h3v1h-3zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM11 2h2v1h-2zM15 2h2v1h-2zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h6v1h-6zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM12 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h2v1h-2zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM10 7h2v1h-2zM13 7h1v1h-1zM16 7h1v1h-1zM0 8h2v1h-2zM3 8h4v1h-4zM9 8h3v1h-3zM13 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM24 8h1v1h-1zM1 9h1v1h-1zM4 9h2v1h-2zM16 9h1v1h-1zM18 9h2v1h-2zM21 9h2v1h-2zM24 9h1v1h-1zM2 10h1v1h-1zM6 10h2v1h-2zM17 10h4v1h-4zM22 10h3v1h-3zM1 11h1v1h-1zM4 11h2v1h-2zM17 11h3v1h-3zM24 11h1v1h-1zM1 12h1v1h-1zM4 12h3v1h-3zM19 12h6v1h-6zM0 13h4v1h-4zM5 13h1v1h-1zM7 13h2v1h-2zM16 13h1v1h-1zM21 13h4v1h-4zM3 14h1v1h-1zM5 14h4v1h-4zM16 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM22 14h3v1h-3zM0 15h1v1h-1zM2 15h4v1h-4zM7 15h1v1h-1zM16 15h1v1h-1zM22 15h3v1h-3zM0 16h1v1h-1zM3 16h4v1h-4zM8 16h2v1h-2zM11 16h1v1h-1zM13 16h2v1h-2zM16 16h2v1h-2zM22 16h1v1h-1zM24 16h1v1h-1zM8 17h4v1h-4zM14 17h2v1h-2zM18 17h1v1h-1zM21 17h1v1h-1zM0 18h7v1h-7zM8 18h3v1h-3zM14 18h3v1h-3zM18 18h3v1h-3zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM9 19h2v1h-2zM12 19h2v1h-2zM15 19h1v1h-1zM17 19h2v1h-2zM20 19h5v1h-5zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM8 20h1v1h-1zM11 20h2v1h-2zM16 20h2v1h-2zM19 20h1v1h-1zM21 20h2v1h-2zM24 20h1v1h-1zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM22 21h1v1h-1zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h1v1h-1zM11 22h3v1h-3zM18 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM11 23h2v1h-2zM14 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h2v1h-2zM24 23h1v1h-1zM0 24h7v1h-7zM8 24h1v1h-1zM10 24h1v1h-1zM17 24h1v1h-1zM21 24h2v1h-2zM24 24h1v1h-1z" fill="#11152a"/><rect x="9.4" y="9.4" width="6.2" height="6.2" rx="1.4" fill="#fff"/><svg x="10" y="10" width="5" height="5" ><use href="#logo" style="color:#2B50EC"/></svg></svg><i class="qrc-scan"></i></div><div class="qrc-st"><span><i>1</i>Scan</span><span><i>2</i>Selfie</span><span><i>3</i>Get your photos</span></div><span class="qrc-f">Ahmad &amp; Leen · 12.12.2026</span></div></div></div>
   </div>
 </section>
 
@@ -1267,14 +1306,14 @@ html[lang=en] .menu{gap:40px}
     <p class="sub">Weddings, graduations, conferences or private parties. Same idea every time: everyone gets their own photos.</p>
     <div class="acc">
       <div class="it on">
-        <div class="phbg has-img"><img src="img/wedding-group.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="phbg has-img"><img src="img/uc-wedding.webp" alt="" loading="lazy" decoding="async"></div>
         <div class="cl"><h5>Weddings<br>& engagements</h5><svg width="26" height="26"><use href="#i-ring"/></svg></div>
         <div class="op"><h5>Weddings & engagements</h5><h6>Thousands of photos, and every guest finds theirs the same night.</h6>
           <ul><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>A QR code on every table</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>Guests find their photos before the party ends</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>The couple gets the full album</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>Your studio logo on every shared photo</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>No crowded WhatsApp groups</li></ul>
           <a class="more" href="en/weddings.html">Learn more <i class="arr">→</i></a><svg class="ic-end" width="40" height="40"><use href="#i-ring"/></svg></div>
       </div>
       <div class="it">
-        <div class="phbg has-img"><img src="img/event-grad.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="phbg has-img"><img src="img/uc-grad.webp" alt="" loading="lazy" decoding="async"></div>
         <div class="cl"><h5>Graduation<br>ceremonies</h5><svg width="26" height="26"><use href="#i-cap"/></svg></div>
         <div class="op"><h5>Graduation ceremonies</h5><h6>Every graduate and their family get their own photos.</h6>
           <ul><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>Hundreds of graduates in one event</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>Parents find their kids’ photos fast</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>QR code on the hall screen</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>Your studio name on every photo</li></ul>
@@ -1288,14 +1327,14 @@ html[lang=en] .menu{gap:40px}
           <a class="more" href="en/corporate-events.html">Learn more <i class="arr">→</i></a><svg class="ic-end" width="40" height="40"><use href="#i-mic"/></svg></div>
       </div>
       <div class="it">
-        <div class="phbg has-img"><img src="img/event-grad.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="phbg has-img"><img src="img/uc-school.webp" alt="" loading="lazy" decoding="async"></div>
         <div class="cl"><h5>Schools<br>& universities</h5><svg width="26" height="26"><use href="#i-school"/></svg></div>
         <div class="op"><h5>Schools & universities</h5><h6>Every student finds their photos from the ceremony or trip.</h6>
           <ul><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>Each student’s photos for them and their family only</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>Consent before any face scan</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>Automatic deletion at the end of the plan</li></ul>
           <a class="more" href="en/events.html">Learn more <i class="arr">→</i></a><svg class="ic-end" width="40" height="40"><use href="#i-school"/></svg></div>
       </div>
       <div class="it">
-        <div class="phbg has-img"><img src="img/event-bday.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="phbg has-img"><img src="img/uc-party.webp" alt="" loading="lazy" decoding="async"></div>
         <div class="cl"><h5>Private<br>parties</h5><svg width="26" height="26"><use href="#i-party"/></svg></div>
         <div class="op"><h5>Private parties</h5><h6>Birthdays and small parties, on the Essential plan.</h6>
           <ul><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>Up to 2,350 photos</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>500 face searches</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>Printable QR designs</li></ul>
