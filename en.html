@@ -874,7 +874,7 @@ html[lang=en] .menu{gap:40px}
 </section>
 
 <!-- ================= HOW ================= -->
-<section class="sec how scrolly" id="how">
+<section class="sec how" id="how">
   <div class="wrap">
     <h2 class="h2">How does Facemory work?</h2>
     <p class="sub">From upload to every guest’s phone, all in the browser and within minutes.</p>
@@ -1206,7 +1206,7 @@ addEventListener('resize',()=>{size();upd()});mq.addEventListener('change',()=>{
 (()=>{const sec=document.getElementById('how'),st=[...sec.querySelectorAll('.step')],hs=[...document.querySelectorAll('#howph .hs')],n=st.length;
 const mq=matchMedia('(min-width:901px) and (min-height:720px), (max-width:900px) and (min-height:560px)');let cur=0,tick=false;
 const set=i=>{if(i===cur)return;cur=i;st.forEach((x,j)=>x.classList.toggle('on',i===j));hs.forEach((h,j)=>h.classList.toggle('on',i===j))};
-const on=()=>mq.matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const on=()=>sec.classList.contains('scrolly')&&mq.matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const size=()=>{sec.style.height=on()?(innerHeight+(n-1)*innerHeight*.5+62)+'px':''};
 const upd=()=>{tick=false;if(!on())return;const r=sec.getBoundingClientRect(),run=r.height-innerHeight;const p=Math.min(1,Math.max(0,(-r.top+62)/Math.max(1,run)));set(Math.min(n-1,Math.floor(p*n*0.999)))};
 st.forEach((b,i)=>b.addEventListener('click',()=>{if(on()){const run=sec.offsetHeight-innerHeight;scrollTo({top:sec.getBoundingClientRect().top+scrollY-62+((i+.5)/n)*run,behavior:'smooth'})}else set(i)}));
