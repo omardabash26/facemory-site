@@ -686,6 +686,12 @@ img,video,svg{max-width:100%}
 .dlb{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;border-radius:99px;padding:7px 12px;font-weight:700;font-size:14px}
 .dlb svg{color:#fff}
 @media (max-width:560px){.bx .vis{height:220px;padding:16px}}
+
+/* face-scan frame on the group image */
+.gscan{position:relative}
+.fscan{position:absolute;z-index:2;opacity:1!important;left:0;top:0;width:0;height:0;color:#3b5cff;filter:drop-shadow(0 0 6px rgba(255,255,255,.9)) drop-shadow(0 2px 10px rgba(43,80,236,.55));pointer-events:none;animation:fscanP 2.4s ease-in-out infinite;transform-origin:center}
+@keyframes fscanP{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.fscan{animation:none}}
 </style>
 </head>
 <body id="top">
@@ -847,7 +853,7 @@ img,video,svg{max-width:100%}
     <div class="panel">
       <div><h3>يجده حتى بين الجموع</h3><p>الصور الجماعية والصور البعيدة من الحفلة كلها تظهر للضيف، وليس فقط صوره القريبة.</p>
         <ul><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>صور جماعية وصور من الحلبة</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>آلاف الصور في كل مناسبة</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>أصحاب المناسبة لديهم الألبوم كاملًا</li></ul></div>
-      <div class="ph has-img"><img src="img/wedding-group.webp" alt="صورة جماعية من عرس" loading="lazy" style="object-fit:cover;object-position:center"></div>
+      <div class="ph has-img gscan"><img src="img/group-illustration.webp" alt="صورة جماعية من عرس" loading="lazy" style="object-fit:cover;object-position:center" data-fx="785" data-fy="342" data-fs="205"><svg class="fscan" viewBox="0 0 100 100" aria-hidden="true"><path d="M4 30V14a10 10 0 0 1 10-10h16M70 4h16a10 10 0 0 1 10 10v16M96 70v16a10 10 0 0 1-10 10H70M30 96H14a10 10 0 0 1-10-10V70" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></div>
     </div>
     <div class="panel">
       <div><h3>أرقام واضحة بعد كل مناسبة</h3><p>اعرف كم ضيفًا بحث عن صوره وكم صورة نُزّلت، وقدّمها لزبونك كقيمة إضافية.</p>
@@ -1272,6 +1278,13 @@ const d=document.createElement('div');d.className='swipe-dots';d.setAttribute('a
 if(c.classList.contains('bento')){const sync=()=>{d.style.display=c.classList.contains('on')?'':'none'};sync();new MutationObserver(sync).observe(c,{attributes:true,attributeFilter:['class']})}
 const upd=()=>{const items=[...c.children],w=c.getBoundingClientRect();let best=0,bd=1e9;items.forEach((it,k)=>{const r=it.getBoundingClientRect(),dd=Math.abs((document.dir==='rtl'?w.right-r.right:r.left-w.left));if(dd<bd){bd=dd;best=k}});[...d.children].forEach((x,k)=>x.classList.toggle('on',k===best))};
 c.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});upd();});})();
+
+/* place the face-scan frame over the face, whatever the crop */
+(()=>{const box=document.querySelector('.gscan');if(!box)return;const img=box.querySelector('img'),fr=box.querySelector('.fscan');
+const place=()=>{const W=box.clientWidth,H=box.clientHeight,nw=img.naturalWidth||1585,nh=img.naturalHeight||992;if(!W||!H)return;
+const k=Math.max(W/nw,H/nh),ox=(W-nw*k)/2,oy=(H-nh*k)/2,fx=+img.dataset.fx,fy=+img.dataset.fy,fs=+img.dataset.fs*k;
+fr.style.width=fr.style.height=fs+'px';fr.style.left=(ox+fx*k-fs/2)+'px';fr.style.top=(oy+fy*k-fs/2)+'px'};
+img.complete?place():img.addEventListener('load',place);new ResizeObserver(place).observe(box);})();
 </script>
 </body>
 </html>
