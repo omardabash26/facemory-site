@@ -674,6 +674,18 @@ img,video,svg{max-width:100%}
   .how.scrolly .step small{display:none}
   .how.scrolly .shot .ph{height:26svh}
 }
+
+/* bento visuals: complete, centered, consistently framed */
+.bx .vis{height:250px;padding:20px 20px 22px;align-items:center;justify-content:center}
+.bx .vis .card{width:100%;height:100%;background:transparent;box-shadow:none;border-radius:0;overflow:visible;display:flex;align-items:center;justify-content:center;padding:0}
+.bx .vis .card>img{width:auto!important;height:auto!important;max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;background:#fff;box-shadow:0 16px 34px -18px rgba(20,30,80,.4),0 0 0 1px rgba(20,30,80,.06)}
+.bx .vis .card.phone>img{border-radius:16px}
+.dlui{width:100%;max-width:270px;background:#fff;border-radius:14px;padding:10px;display:grid;gap:10px;box-shadow:0 16px 34px -18px rgba(20,30,80,.4),0 0 0 1px rgba(20,30,80,.06)}
+.dlg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dlg img{width:100%;aspect-ratio:2;object-fit:cover;border-radius:8px;display:block}
+.dlb{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;border-radius:99px;padding:7px 12px;font-weight:700;font-size:14px}
+.dlb svg{color:#fff}
+@media (max-width:560px){.bx .vis{height:220px;padding:16px}}
 </style>
 </head>
 <body id="top">
@@ -892,39 +904,39 @@ img,video,svg{max-width:100%}
     <div class="bento on">
       <div class="bx">
         <h4>الشعار واسم الاستوديو</h4><p>أول ما يراه الضيف</p>
-        <div class="vis"><div class="card"><img src="img/bx-logo.webp" alt="الشعار واسم الاستوديو" loading="lazy" decoding="async"></div></div>
+        <div class="vis"><div class="card phone"><img src="img/bx-logo.webp?v=2" alt="الشعار واسم الاستوديو" loading="lazy" decoding="async"></div></div>
       </div>
       <div class="bx w2">
         <h4>ألوانك أنت</h4><p>اختر اللون الأساسي ولون التمييز لصفحة الضيف</p>
-        <div class="vis"><div class="card"><img src="img/bx-colors.webp" alt="ألوانك أنت" loading="lazy" decoding="async"></div></div>
+        <div class="vis"><div class="card"><img src="img/bx-colors.webp?v=2" alt="ألوانك أنت" loading="lazy" decoding="async"></div></div>
       </div>
       <div class="bx">
         <h4>لغة صفحة الضيف</h4><p>الصفحة تظهر بلغة ضيوفك</p>
-        <div class="vis"><div class="card"><img src="img/bx-lang.webp" alt="لغة صفحة الضيف" loading="lazy" decoding="async"></div></div>
+        <div class="vis"><div class="card"><img src="img/bx-lang.webp?v=2" alt="لغة صفحة الضيف" loading="lazy" decoding="async"></div></div>
       </div>
 
       <div class="bx">
         <h4>جودة التحميل</h4><p>نسخة خفيفة للضيف، والأصلية لك</p>
-        <div class="vis"><div class="card"><img src="img/bx-quality.webp" alt="جودة التحميل" loading="lazy" decoding="async"></div></div>
+        <div class="vis"><div class="card"><img src="img/bx-quality.webp?v=2" alt="جودة التحميل" loading="lazy" decoding="async"></div></div>
       </div>
       <div class="bx">
         <h4>إدارة الصور</h4><p>ارفع ورتّب وأخفِ أي صورة</p>
-        <div class="vis"><div class="card"><img src="img/bx-manage.webp" alt="إدارة الصور" loading="lazy" decoding="async"></div></div>
+        <div class="vis"><div class="card"><img src="img/bx-manage.webp?v=2" alt="إدارة الصور" loading="lazy" decoding="async"></div></div>
       </div>
       <div class="bx">
         <h4>صفحة السيلفي</h4><p>نص الموافقة بأسلوبك</p>
-        <div class="vis"><div class="card"><img src="img/bx-selfie.webp" alt="صفحة السيلفي" loading="lazy" decoding="async"></div></div>
+        <div class="vis"><div class="card"><img src="img/bx-selfie.webp?v=2" alt="صفحة السيلفي" loading="lazy" decoding="async"></div></div>
       </div>
       <div class="bx">
         <h4>رابط ورمز QR</h4><p>لكل مناسبة رابط ورمز خاص فيها</p>
-        <div class="vis"><div class="card"><img src="img/bx-link.webp" alt="رابط ورمز QR" loading="lazy" decoding="async"></div></div>
+        <div class="vis"><div class="card"><img src="img/bx-link.webp?v=2" alt="رابط ورمز QR" loading="lazy" decoding="async"></div></div>
       </div>
     </div>
 
     <div class="bento">
       <div class="bx w2">
         <h4>بطاقة QR جاهزة</h4><p>للطباعة على الطاولات والشاشات والدعوات</p>
-        <div class="vis"><div class="card"><img src="img/bx-qr.webp" alt="بطاقة QR جاهزة" loading="lazy" decoding="async"></div></div>
+        <div class="vis"><div class="card"><img src="img/bx-qr.webp?v=2" alt="بطاقة QR جاهزة" loading="lazy" decoding="async"></div></div>
       </div>
       <div class="bx">
         <h4>بدون تطبيق</h4><p>يفتح من الكاميرا مباشرة</p>
@@ -932,11 +944,11 @@ img,video,svg{max-width:100%}
       </div>
       <div class="bx">
         <h4>تحقق مباشر من الوجه</h4><p>تحقق سريع إنه شخص حقيقي (Liveness)</p>
-        <div class="vis"><div class="card"><img src="img/bx-retry.webp" alt="تحقق مباشر من الوجه" loading="lazy" decoding="async"></div></div>
+        <div class="vis"><div class="card"><img src="img/bx-retry.webp?v=2" alt="تحقق مباشر من الوجه" loading="lazy" decoding="async"></div></div>
       </div>
       <div class="bx">
         <h4>تحميل بضغطة</h4><p>صورة واحدة أو كل صوره</p>
-        <div class="vis"><div class="card"><img src="img/bx-download.webp" style="object-position:center bottom" alt="تحميل بضغطة" loading="lazy" decoding="async"></div></div>
+        <div class="vis"><div class="card"><div class="dlui"><div class="dlg"><img src="img/wedding-group.webp" alt="" loading="lazy" decoding="async"><img src="img/event-grad.webp" alt="" loading="lazy" decoding="async"><img src="img/event-walk.webp" alt="" loading="lazy" decoding="async"><img src="img/event-bday.webp" alt="" loading="lazy" decoding="async"></div><span class="dlb"><svg width="16" height="16"><use href="#i-down"/></svg>تحميل الكل · 4</span></div></div></div>
       </div>
       <div class="bx w2">
         <h4>معرض الضيف</h4><p>صوره هو فقط، على هاتفه فقط</p>
@@ -944,7 +956,7 @@ img,video,svg{max-width:100%}
       </div>
       <div class="bx">
         <h4>مشاركة سهلة</h4><p>ينشر صوره واسمك معها</p>
-        <div class="vis"><div class="card"><img src="img/bx-share.webp" alt="مشاركة سهلة" loading="lazy" decoding="async"></div></div>
+        <div class="vis"><div class="card"><img src="img/bx-share.webp?v=2" alt="مشاركة سهلة" loading="lazy" decoding="async"></div></div>
       </div>
     </div>
   </div>

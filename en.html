@@ -675,6 +675,18 @@ img,video,svg{max-width:100%}
   .how.scrolly .shot .ph{height:26svh}
 }
 
+/* bento visuals: complete, centered, consistently framed */
+.bx .vis{height:250px;padding:20px 20px 22px;align-items:center;justify-content:center}
+.bx .vis .card{width:100%;height:100%;background:transparent;box-shadow:none;border-radius:0;overflow:visible;display:flex;align-items:center;justify-content:center;padding:0}
+.bx .vis .card>img{width:auto!important;height:auto!important;max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;background:#fff;box-shadow:0 16px 34px -18px rgba(20,30,80,.4),0 0 0 1px rgba(20,30,80,.06)}
+.bx .vis .card.phone>img{border-radius:16px}
+.dlui{width:100%;max-width:270px;background:#fff;border-radius:14px;padding:10px;display:grid;gap:10px;box-shadow:0 16px 34px -18px rgba(20,30,80,.4),0 0 0 1px rgba(20,30,80,.06)}
+.dlg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dlg img{width:100%;aspect-ratio:2;object-fit:cover;border-radius:8px;display:block}
+.dlb{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;border-radius:99px;padding:7px 12px;font-weight:700;font-size:14px}
+.dlb svg{color:#fff}
+@media (max-width:560px){.bx .vis{height:220px;padding:16px}}
+
 /* ===== English (LTR) ===== */
 html[lang=en] body{font-family:Cairo,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.005em}
 html[lang=en] .hero h1{font-size:52px;line-height:1.15;letter-spacing:-1px}
@@ -904,39 +916,39 @@ html[lang=en] .menu{gap:40px}
     <div class="bento on">
       <div class="bx">
         <h4>Logo and studio name</h4><p>The first thing guests see</p>
-        <div class="vis"><div class="card"><img src="img/bx-logo.webp" alt="Logo and studio name" loading="lazy" decoding="async"></div></div>
+        <div class="vis"><div class="card phone"><img src="img/bx-logo.webp?v=2" alt="Logo and studio name" loading="lazy" decoding="async"></div></div>
       </div>
       <div class="bx w2">
         <h4>Your own colors</h4><p>Pick the primary and accent colors for the guest page</p>
-        <div class="vis"><div class="card"><img src="img/bx-colors.webp" alt="Your own colors" loading="lazy" decoding="async"></div></div>
+        <div class="vis"><div class="card"><img src="img/bx-colors.webp?v=2" alt="Your own colors" loading="lazy" decoding="async"></div></div>
       </div>
       <div class="bx">
         <h4>Guest page language</h4><p>The page speaks your guests’ language</p>
-        <div class="vis"><div class="card"><img src="img/bx-lang.webp" alt="Guest page language" loading="lazy" decoding="async"></div></div>
+        <div class="vis"><div class="card"><img src="img/bx-lang.webp?v=2" alt="Guest page language" loading="lazy" decoding="async"></div></div>
       </div>
 
       <div class="bx">
         <h4>Download quality</h4><p>A light copy for guests, the original for you</p>
-        <div class="vis"><div class="card"><img src="img/bx-quality.webp" alt="Download quality" loading="lazy" decoding="async"></div></div>
+        <div class="vis"><div class="card"><img src="img/bx-quality.webp?v=2" alt="Download quality" loading="lazy" decoding="async"></div></div>
       </div>
       <div class="bx">
         <h4>Photo management</h4><p>Upload, organize and hide any photo</p>
-        <div class="vis"><div class="card"><img src="img/bx-manage.webp" alt="Photo management" loading="lazy" decoding="async"></div></div>
+        <div class="vis"><div class="card"><img src="img/bx-manage.webp?v=2" alt="Photo management" loading="lazy" decoding="async"></div></div>
       </div>
       <div class="bx">
         <h4>Selfie page</h4><p>Consent text in your own words</p>
-        <div class="vis"><div class="card"><img src="img/bx-selfie.webp" alt="Selfie page" loading="lazy" decoding="async"></div></div>
+        <div class="vis"><div class="card"><img src="img/bx-selfie.webp?v=2" alt="Selfie page" loading="lazy" decoding="async"></div></div>
       </div>
       <div class="bx">
         <h4>Link & QR code</h4><p>Every event gets its own link and code</p>
-        <div class="vis"><div class="card"><img src="img/bx-link.webp" alt="Link & QR code" loading="lazy" decoding="async"></div></div>
+        <div class="vis"><div class="card"><img src="img/bx-link.webp?v=2" alt="Link & QR code" loading="lazy" decoding="async"></div></div>
       </div>
     </div>
 
     <div class="bento">
       <div class="bx w2">
         <h4>Ready QR card</h4><p>For tables, screens and invitations</p>
-        <div class="vis"><div class="card"><img src="img/bx-qr.webp" alt="Ready QR card" loading="lazy" decoding="async"></div></div>
+        <div class="vis"><div class="card"><img src="img/bx-qr.webp?v=2" alt="Ready QR card" loading="lazy" decoding="async"></div></div>
       </div>
       <div class="bx">
         <h4>No app</h4><p>Opens straight from the camera</p>
@@ -944,11 +956,11 @@ html[lang=en] .menu{gap:40px}
       </div>
       <div class="bx">
         <h4>Live face check</h4><p>A quick check that it’s a real person (liveness)</p>
-        <div class="vis"><div class="card"><img src="img/bx-retry.webp" alt="Live face check" loading="lazy" decoding="async"></div></div>
+        <div class="vis"><div class="card"><img src="img/bx-retry.webp?v=2" alt="Live face check" loading="lazy" decoding="async"></div></div>
       </div>
       <div class="bx">
         <h4>One-tap download</h4><p>One photo or all of them</p>
-        <div class="vis"><div class="card"><img src="img/bx-download.webp" style="object-position:center bottom" alt="One-tap download" loading="lazy" decoding="async"></div></div>
+        <div class="vis"><div class="card"><div class="dlui"><div class="dlg"><img src="img/wedding-group.webp" alt="" loading="lazy" decoding="async"><img src="img/event-grad.webp" alt="" loading="lazy" decoding="async"><img src="img/event-walk.webp" alt="" loading="lazy" decoding="async"><img src="img/event-bday.webp" alt="" loading="lazy" decoding="async"></div><span class="dlb"><svg width="16" height="16"><use href="#i-down"/></svg>Download all · 4</span></div></div></div>
       </div>
       <div class="bx w2">
         <h4>Guest gallery</h4><p>Only their photos, only on their phone</p>
@@ -956,7 +968,7 @@ html[lang=en] .menu{gap:40px}
       </div>
       <div class="bx">
         <h4>Easy sharing</h4><p>They share their photos, and your name goes with them</p>
-        <div class="vis"><div class="card"><img src="img/bx-share.webp" alt="Easy sharing" loading="lazy" decoding="async"></div></div>
+        <div class="vis"><div class="card"><img src="img/bx-share.webp?v=2" alt="Easy sharing" loading="lazy" decoding="async"></div></div>
       </div>
     </div>
   </div>
