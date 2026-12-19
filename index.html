@@ -376,10 +376,11 @@ footer{background:#F5F5F3;padding:70px 0 0;overflow:hidden}
 .ph.has-img.clear{background:transparent;border-radius:0;overflow:visible}
 .ph.has-img.clear>img{object-fit:contain!important}
 .frame{background:
-  radial-gradient(120% 90% at 0% 0%,rgba(120,150,255,.95) 0,transparent 55%),
-  radial-gradient(90% 80% at 100% 100%,rgba(124,58,237,.55) 0,transparent 60%),
-  radial-gradient(60% 50% at 95% 5%,rgba(56,189,248,.55) 0,transparent 60%),
-  linear-gradient(135deg,#1D3BC4 0%,#2B50EC 50%,#4f6bff 100%);
+  radial-gradient(65% 60% at 0% 0%,#8b5cf6 0,transparent 62%),
+  radial-gradient(55% 55% at 100% 0%,#22d3ee 0,transparent 60%),
+  radial-gradient(60% 55% at 100% 100%,#f472b6 0,transparent 62%),
+  radial-gradient(70% 70% at 0% 100%,#2B50EC 0,transparent 66%),
+  linear-gradient(135deg,#4058ff 0%,#6a4cff 100%);
   border-radius:24px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:34px;box-shadow:0 30px 70px -20px rgba(43,80,236,.55)}
 .frame::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:44px 44px;-webkit-mask:radial-gradient(80% 70% at 50% 40%,#000 0,transparent 100%);mask:radial-gradient(80% 70% at 50% 40%,#000 0,transparent 100%);pointer-events:none}
 .frame::after{content:"";position:absolute;width:60%;height:60%;left:20%;top:20%;background:radial-gradient(closest-side,rgba(255,255,255,.35),transparent);filter:blur(30px);pointer-events:none}
@@ -1011,6 +1012,7 @@ html[dir=rtl] .mk-swring{--hd:-1}
 .mkhero .mk-ev{display:flex;flex-direction:column}
 .mk-bar{direction:ltr}.mk-bar .mk-url{transform:none;margin:0 auto}.mk-brand svg{flex:none;display:block}
 .mk-grid{min-height:0;overflow:hidden}
+.mk-ifr{flex:1;border:0;width:100%;display:block;background:#fff;pointer-events:none}
 
 </style>
 </head>
@@ -1077,7 +1079,7 @@ html[dir=rtl] .mk-swring{--hd:-1}
       </div>
     </div>
     <div class="frame">
-      <div class="mkfit mkhero" data-pad="0" role="img" aria-label="لوحة تحكم Facemory"><div class="mkstage" style="width:640px;height:600px"><div class="mk-win" style="height:100%"><div class="mk-bar"><i></i><i></i><i></i><span class="mk-url">studio.facemory.com/events</span></div><div class="mk-app"><aside class="mk-side"><div class="mk-brand"><svg width="20" height="19" ><use href="#logo"/></svg>FACEMORY</div><div class="mk-user"><span class="mk-av">N</span>Nour Studio</div><div class="mk-nav"><span class=""><i></i>الرئيسية</span><span class="on"><i></i>المناسبات</span><span class=""><i></i>الإحصائيات</span><span class=""><i></i>هوية الاستوديو</span><span class=""><i></i>الإعدادات</span></div><div class="mk-store"><b>مساحة التخزين</b><div class="mk-bar2"><i style="width:68%"></i></div><span>34 من 50 جيجا</span></div></aside><div class="mk-main"><div class="mk-head"><div><h4>المناسبات</h4><p>كل مناسباتك وصورك في مكان واحد</p></div><span class="mk-btn">+ <span>مناسبة جديدة</span></span></div><div class="mk-kpis"><div class="mk-kpi"><small>مناسبات نشطة</small><b>12</b><em>+3</em></div><div class="mk-kpi"><small>صور مرفوعة</small><b>48,210</b></div><div class="mk-kpi"><small>ضيوف وجدوا صورهم</small><b>3,964</b><em>+18%</em></div></div><div class="mk-events" style="grid-template-columns:1fr 1fr"><div class="mk-ev"><div class="mk-cov mk-ph" style="background-image:url(img/wedding-group.webp)"><span class="mk-tag live">مباشر</span></div><div class="mk-evb"><b>عرس أحمد ولين</b><small>12 ديسمبر 2026</small><div class="mk-evs"><span>2,480 <span>صورة</span></span><span>412 <span>ضيف</span></span></div></div></div><div class="mk-ev"><div class="mk-cov mk-ph" style="background-image:url(img/event-grad.webp)"><span class="mk-tag">قيد الفهرسة</span></div><div class="mk-evb"><b>تخرّج دفعة 2026</b><small>28 نوفمبر 2026</small><div class="mk-idx"><span>جاري التعرّف على الوجوه</span><div class="mk-bar2"><i></i></div></div></div></div><div class="mk-ev"><div class="mk-cov mk-ph" style="background-image:url(img/event-conf.webp)"><span class="mk-tag">منشورة</span></div><div class="mk-evb"><b>مؤتمر التقنية</b><small>15 نوفمبر 2026</small><div class="mk-evs"><span>1,940 <span>صورة</span></span><span>305 <span>ضيف</span></span></div></div></div><div class="mk-ev"><div class="mk-cov mk-ph" style="background-image:url(img/event-walk.webp)"><span class="mk-tag">منشورة</span></div><div class="mk-evb"><b>جلسة خطوبة</b><small>9 نوفمبر 2026</small><div class="mk-evs"><span>640 <span>صورة</span></span><span>58 <span>ضيف</span></span></div></div></div></div></div></div></div></div></div>
+      <div class="mkfit mkhero" data-pad="0" role="img" aria-label="لوحة تحكم Facemory"><div class="mkstage" style="width:1024px;height:900px"><div class="mk-win" style="height:100%"><div class="mk-bar"><i></i><i></i><i></i><span class="mk-url">studio.facemory.com/events</span></div><iframe class="mk-ifr" src="assets/dash-ar.html" title="لوحة تحكم Facemory" tabindex="-1" aria-hidden="true"></iframe></div></div></div>
       <a class="fab" href="https://wa.me/970597309144" target="_blank" rel="noopener" aria-label="واتساب"><svg width="24" height="24"><use href="#i-wa"/></svg></a>
     </div>
   </div>
