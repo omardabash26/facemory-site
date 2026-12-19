@@ -153,6 +153,6 @@ html[dir=ltr] .chips a:hover i{transform:translateX(4px)}
   .toc{display:none}
 }
 /* HTML UI mockups on inner pages */
-.ph-vis.mkvis{aspect-ratio:1024/900;width:100%;filter:drop-shadow(0 30px 40px rgba(10,20,80,.45))}
+.ph-vis.mkvis{aspect-ratio:1024/900;width:100%}.ph-vis.mkvis .mkfit{filter:none!important}.ph-vis.mkvis .mk-win{box-shadow:0 0 0 1px rgba(15,23,42,.08),0 6px 14px -4px rgba(5,10,40,.25),0 30px 60px -18px rgba(5,10,40,.45)}
 .svis.mksv{padding:0;display:block;width:100%;background:linear-gradient(135deg,#eef1fe,#f5f2ff);overflow:hidden}
 .pg-events .ph-vis img{border:0;box-shadow:none;background:transparent;transform:none!important;border-radius:0}

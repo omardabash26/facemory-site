@@ -362,15 +362,11 @@ footer{background:#F5F5F3;padding:70px 0 0;overflow:hidden}
 /* ===== feedback round 2 ===== */
 .ph.has-img.clear{background:transparent;border-radius:0;overflow:visible}
 .ph.has-img.clear>img{object-fit:contain!important}
-.frame{background:
-  radial-gradient(65% 60% at 0% 0%,#8b5cf6 0,transparent 62%),
-  radial-gradient(55% 55% at 100% 0%,#22d3ee 0,transparent 60%),
-  radial-gradient(60% 55% at 100% 100%,#f472b6 0,transparent 62%),
-  radial-gradient(70% 70% at 0% 100%,#2B50EC 0,transparent 66%),
-  linear-gradient(135deg,#4058ff 0%,#6a4cff 100%);
-  border-radius:24px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:34px;box-shadow:0 30px 70px -20px rgba(43,80,236,.55)}
-.frame::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:44px 44px;-webkit-mask:radial-gradient(80% 70% at 50% 40%,#000 0,transparent 100%);mask:radial-gradient(80% 70% at 50% 40%,#000 0,transparent 100%);pointer-events:none}
-.frame::after{content:"";position:absolute;width:60%;height:60%;left:20%;top:20%;background:radial-gradient(closest-side,rgba(255,255,255,.35),transparent);filter:blur(30px);pointer-events:none}
+.frame{background:none;background-image:none;border-radius:0;overflow:visible;display:block;padding:0;aspect-ratio:1024/900;box-shadow:none}
+.frame::before,.frame::after{content:none}
+.frame .fab{left:-20px;bottom:-20px}
+.frame .mkfit.mkhero{filter:none!important}
+.frame .mk-win{border-radius:14px;box-shadow:0 0 0 1px rgba(15,23,42,.06),0 1px 2px rgba(15,23,42,.04),0 6px 14px -4px rgba(15,23,42,.08),0 24px 48px -12px rgba(15,23,42,.14),0 60px 110px -30px rgba(15,23,42,.22)}
 .hero-shot{position:relative;z-index:1;width:100%;height:auto;max-height:100%;object-fit:contain;filter:drop-shadow(0 24px 40px rgba(8,16,70,.45))}
 .frame .fab{z-index:2}
 .fab{background:#25D366!important;color:#fff;box-shadow:0 8px 22px rgba(37,211,102,.45)!important;transition:box-shadow .2s}
