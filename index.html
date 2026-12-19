@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="يمسح الضيف رمز QR للمناسبة ويُجري تحققًا سريعًا من وجهه، فيجد Facemory صوره من المناسبة كلها، حتى الصور الجماعية.">
+<meta name="theme-color" content="#2B50EC">
+<link rel="alternate" hreflang="ar" href="index.html">
+<link rel="alternate" hreflang="en" href="en.html">
+<title>Facemory · منصة ذكية مخصصة للمصورين والاستديوهات</title>
+<link rel="preload" as="image" href="img/dashboard.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===== Facemory brand ===== */
+:root{
+  --blue:#2B50EC;      /* اللون الأساسي */
+  --blue-d:#1D3BC4;
+  --blue-soft:#EEF1FE;
+  --ink:#1D1D1D;
+  --ink-2:#5A5F6C;
+  --ink-3:#8B8B8B;
+  --line:#E6E5E2;
+  --bg:#F1F0EE;        /* خلفية الصفحة (نفس التصميم) */
+  --bg-2:#F4F3F3;
+  --card:#FFFFFF;
+  --tile:#F7F6F5;
+  --dark:#1D1D1D;
+  --ph:#D9D9D9;        /* لون أماكن الصور */
+  --wrap:1200px;
+  --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img,svg{display:block}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+
+/* buttons */
+.btn{display:inline-flex;white-space:nowrap;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 34px;border-radius:8px;font-weight:600;font-size:18px;transition:background .2s,color .2s,border-color .2s}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:var(--blue-d)}
+.btn-line{border:1.5px solid var(--ink);color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.btn-dark{background:var(--dark);color:#fff;height:54px;padding:0 30px;font-size:17px}
+.btn-dark:hover{background:#000}
+.btn-sm{height:40px;padding:0 20px;font-size:15px;border-radius:6px}
+.center{text-align:center}
+.cta-row{display:flex;justify-content:center;margin-top:44px}
+
+/* section headings */
+.h2{font-size:52px;line-height:1.25;font-weight:700;letter-spacing:-.5px;text-align:center}
+.sub{font-size:18px;color:var(--ink-2);text-align:center;max-width:760px;margin:14px auto 0;line-height:1.65}
+
+/* ===== image placeholders (أماكن الصور) ===== */
+.ph{background:var(--ph);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:#5c5c5c;padding:18px;position:relative;overflow:hidden}
+.ph b{font-size:15px;font-weight:700;color:#444;line-height:1.5}
+.ph span{font-size:13px;line-height:1.55;max-width:420px}
+.ph .sz{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:99px;background:rgba(255,255,255,.65);font-size:12px;font-weight:700;color:#333;direction:ltr}
+.ph svg{opacity:.45;margin-bottom:2px}
+
+/* ===== NAV ===== */
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:.8px;font-family:system-ui,-apple-system,sans-serif;color:var(--ink)}
+.menu{display:flex;align-items:center;gap:52px;font-size:16px;font-weight:500}
+.menu a:hover{color:var(--blue)}
+.menu .lang{font-weight:700;display:flex;align-items:center;gap:6px}
+.nav-btns{display:flex;gap:14px}
+.nav-btns .btn-line{border-width:1px}
+.burger{display:none}
+
+/* ===== HERO ===== */
+.hero{position:relative;padding:70px 0 120px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:56px;line-height:1.4;font-weight:800;letter-spacing:-.5px}
+.hero h1 span{display:block;white-space:nowrap}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p.lead{font-size:20px;line-height:1.75;margin-top:26px;color:#2b2b2b;max-width:560px}
+.hero .btns{display:grid;grid-template-columns:1fr 1.2fr;gap:14px;margin-top:30px;max-width:560px}
+.hero .btns .btn{width:100%}
+.note{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:15px;color:#333}
+.frame{position:relative;background:var(--blue);border-radius:16px;padding:28px 46px 46px;aspect-ratio:1.12;
+  background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:44px 44px}
+.win{background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 18px 40px rgba(10,20,80,.28);height:100%;display:flex;flex-direction:column}
+.win-bar{background:#1f1f1f;color:#fff;height:50px;display:flex;align-items:center;gap:12px;padding:0 14px;font-weight:600;font-family:system-ui,sans-serif;letter-spacing:.5px;direction:ltr}
+.win-bar .av{width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.win .ph{flex:1;border-radius:0}
+.frame .fab{position:absolute;left:22px;bottom:22px}
+.floor{position:absolute;left:0;right:0;bottom:0;height:150px;perspective:300px;pointer-events:none}
+.floor i{position:absolute;inset:-40px -20% 0;transform:rotateX(62deg);transform-origin:bottom;
+  background-image:linear-gradient(rgba(0,0,0,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.06) 1px,transparent 1px);background-size:48px 48px;
+  -webkit-mask-image:linear-gradient(transparent,#000 40%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 40%,#000 70%,transparent)}
+
+.fab{width:50px;height:50px;border-radius:50%;background:var(--dark);display:grid;place-items:center;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.float-wa{position:fixed;right:22px;bottom:110px;z-index:50;width:56px;height:56px}
+
+/* ===== STRIP ===== */
+.strip{background:var(--dark);color:#fff;border-radius:10px;display:grid;grid-template-columns:repeat(4,1fr);padding:26px 40px;gap:24px;margin-top:-30px;position:relative;z-index:2}
+.strip div{display:flex;align-items:center;gap:14px;font-size:17px;line-height:1.5;font-weight:500;justify-content:center}
+.ck{flex:none;width:24px;height:24px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+
+/* ===== BENEFITS (3 cards) ===== */
+.sec{padding:110px 0}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px}
+.card{background:var(--card);border-radius:var(--r);padding:36px 28px 34px}
+.card h3{font-size:25px;font-weight:700;text-align:center;line-height:1.4}
+.card>p{font-size:16px;color:var(--ink-2);text-align:center;margin:12px auto 26px;max-width:330px;line-height:1.7}
+
+/* diagram (vector, built in HTML) */
+.dg{position:relative;background:var(--tile);border-radius:6px;aspect-ratio:336/250;width:100%;font-size:12px}
+.dg svg.ln{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dg .el{position:absolute;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.chip-d{background:#2a2a2a;color:#fff;border-radius:6px;padding:6px 12px;font-weight:600;font-size:12px;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.chip-r{background:#fff;border:1.5px solid var(--blue);border-radius:99px;padding:6px 18px 6px 8px;font-weight:600;font-size:13px;box-shadow:0 8px 18px rgba(43,80,236,.14)}
+.chip-r .ic{width:30px;height:30px;border-radius:50%;background:#2a2a2a;display:grid;place-items:center;flex:none}
+.chip-b{background:var(--blue);color:#fff;border-radius:8px;padding:8px 16px;line-height:1.3;font-size:12px;font-weight:600}
+.chip-b strong{font-size:26px;font-weight:800;line-height:1}
+.chip-b small{display:block;font-weight:400;opacity:.85;font-size:11px}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{background:#fff;border-radius:99px;height:24px;width:96px;display:flex;align-items:center;gap:7px;padding:0 6px;box-shadow:0 3px 10px rgba(0,0,0,.05)}
+.row i{width:14px;height:14px;border-radius:50%;background:#cfcfcf;flex:none}
+.row u{flex:1;display:flex;flex-direction:column;gap:3px;text-decoration:none}
+.row u b{height:3px;border-radius:2px;background:#e2e2e2;display:block}
+.row u b+b{width:60%}
+.row em{width:10px;height:10px;border-radius:3px;background:#d4d4d4;flex:none}
+
+/* ===== TECH TABS ===== */
+.tech{background:var(--bg-2);border-radius:44px 44px 0 0;padding:110px 0 110px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:44px}
+.tabs button{text-align:right;font-size:19px;line-height:1.45;color:#8a8a8a;font-weight:500;padding-bottom:18px}
+.tabs button.on{color:var(--ink);font-weight:700}
+.bar{height:5px;background:#e3e3e6;border-radius:9px;position:relative;overflow:hidden}
+.bar i{position:absolute;right:0;top:0;bottom:0;width:40%;background:var(--blue);border-radius:9px;transition:width .45s ease}
+.panel{display:none;grid-template-columns:1fr 1.35fr;gap:56px;align-items:center;margin-top:56px}
+.panel.on{display:grid}
+.panel h3{font-size:32px;font-weight:700;line-height:1.35}
+.panel p{color:var(--ink-2);margin-top:12px;font-size:17px}
+.panel ul{list-style:none;margin-top:20px;display:grid;gap:12px}
+.panel li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.panel li .ck{margin-top:3px;width:22px;height:22px}
+.panel .ph{aspect-ratio:16/10}
+
+/* ===== QR SECTION (dark) ===== */
+.dark{background:var(--dark);color:#fff;position:relative;overflow:hidden}
+.dark .wrap{display:grid;grid-template-columns:1fr 1.1fr 1fr;align-items:end;min-height:500px;gap:20px}
+.dark .txt{align-self:center;padding:60px 0}
+.dark h2{font-size:50px;font-weight:700;line-height:1.3}
+.dark h4{font-size:22px;font-weight:600;margin-top:4px}
+.dark p{font-size:17px;color:#d6d6d6;margin:16px 0 30px;max-width:380px;line-height:1.75}
+.dark .ph{background:#3a3a3a;color:#bdbdbd;border-radius:14px 14px 0 0;height:440px}
+.dark .ph b{color:#e8e8e8}
+.dark .ph .sz{background:rgba(255,255,255,.12);color:#fff}
+.bubble{align-self:start;justify-self:end;margin-top:60px;display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);border-radius:12px;padding:10px 16px 10px 10px;font-size:15px}
+.bubble i{width:34px;height:34px;border-radius:50%;background:#555;display:block;flex:none}
+.dark .lines{position:absolute;inset:0;pointer-events:none;opacity:.08;background:linear-gradient(115deg,transparent 47%,#fff 47.2%,transparent 47.4%),linear-gradient(115deg,transparent 78%,#fff 78.2%,transparent 78.4%)}
+
+/* ===== HOW IT WORKS ===== */
+.how .grid{display:grid;grid-template-columns:400px 1fr;gap:28px;margin-top:40px;align-items:start}
+.steps{display:flex;flex-direction:column;gap:6px;padding-top:6px}
+.step{text-align:right;padding:14px 20px;border-radius:12px;font-size:19px;font-weight:600;color:#8a8a8a;transition:background .2s}
+.step small{display:none;font-size:14px;font-weight:400;color:#444;line-height:1.6;margin-top:6px}
+.step.on{background:#fff;color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.06)}
+.step.on small{display:block}
+.shot{border:2px solid var(--blue);border-radius:16px;background:#fff;padding:18px 70px}
+.shot .ph{aspect-ratio:16/9.3;border-radius:4px}
+
+/* ===== CUSTOMIZATION ===== */
+.cust{background:linear-gradient(#fff, var(--bg-2) 260px);border-radius:60px 60px 0 0;padding:100px 0 90px}
+.toggle{display:flex;justify-content:center;margin-top:34px}
+.toggle div{display:flex;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px;gap:4px}
+.toggle button{padding:6px 16px;border-radius:5px;font-size:16px;font-weight:600}
+.toggle button.on{background:var(--dark);color:#fff}
+.bento{display:none;grid-template-columns:1fr 1fr 1fr 1fr;gap:24px;margin-top:40px}
+.bento.on{display:grid}
+.bx{background:#fff;border-radius:12px;padding:18px 18px 0;overflow:hidden;display:flex;flex-direction:column;min-height:250px}
+.bx.w2{grid-column:span 2}
+.bx h4{font-size:21px;font-weight:700;line-height:1.35}
+.bx p{font-size:15px;color:var(--ink-2);margin-top:4px;line-height:1.6}
+.bx .vis{flex:1;margin:16px -18px 0;background:var(--tile);position:relative;min-height:150px;display:flex;align-items:flex-end;justify-content:center;padding:16px 18px 0}
+.bx .vis .ph{width:100%;height:100%;min-height:140px;border-radius:8px 8px 0 0}
+.pills{position:absolute;inset:0}
+.pill{position:absolute;padding:5px 16px;border-radius:99px;background:#232323;color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
+.pill.b{background:var(--blue)}
+.pill.w{background:#fff;color:#333;box-shadow:0 3px 10px rgba(0,0,0,.08)}
+.pill s{width:12px;height:12px;border-radius:50%;display:block;border:1.5px solid rgba(255,255,255,.7)}
+.mini{width:100%;max-width:230px;background:#fff;border-radius:8px 8px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.08);overflow:hidden;font-size:11px}
+.mini .hd{background:#1f1f1f;color:#fff;padding:8px 10px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:12px}
+.mini .hd i{width:20px;height:20px;border-radius:50%;background:#fff;display:block}
+.mini .bd{padding:12px 10px 14px;display:grid;gap:8px}
+.msg{background:var(--blue);color:#fff;border-radius:10px;padding:8px 10px;line-height:1.5}
+.msg.g{background:#f2f2f2;color:#333}
+.inp{border:1px solid #e5e5e5;border-radius:6px;padding:6px 8px;color:#999;display:flex;justify-content:space-between}
+.langs{width:100%;max-width:200px;background:#1f1f1f;color:#fff;border-radius:8px 8px 0 0;padding:10px 12px;font-size:12px;display:grid;gap:10px}
+.langs .t{display:flex;justify-content:space-between;opacity:.8}
+.langs div.l{display:flex;align-items:center;gap:10px}
+.langs div.l i{width:22px;height:22px;border-radius:50%;background:#444;display:grid;place-items:center;font-style:normal;font-size:9px;font-weight:700;direction:ltr}
+.langs div.l.on i{background:var(--blue)}
+.urlbar{width:100%;background:#fff;border-radius:10px 10px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.08);padding:12px;display:grid;gap:10px}
+.urlbar .u{background:#f3f3f3;border-radius:6px;padding:6px 10px;font-size:12px;color:#555;direction:ltr;text-align:left}
+.urlbar .u b{color:var(--blue)}
+.toggle-chip{display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--blue);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600}
+.sw{width:30px;height:16px;border-radius:99px;background:var(--blue);position:relative}
+.sw::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff}
+
+/* ===== EVENTS ACCORDION ===== */
+.acc{display:flex;height:480px;border-radius:14px;overflow:hidden;margin-top:44px;background:#777}
+.it{flex:1;position:relative;cursor:pointer;transition:flex .5s ease;border-left:1px solid rgba(255,255,255,.18);overflow:hidden;color:#fff}
+.it:last-child{border-left:0}
+.it.on{flex:4.4;cursor:default}
+.it .cl{position:absolute;inset:auto 0 0 0;height:58%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 10px 36px;background:#6e6e6e}
+.it .cl h5{font-size:21px;font-weight:700;text-align:center;line-height:1.35}
+.it.on .cl{display:none}
+.it .op{display:none;position:absolute;inset:24px 24px 44px 24px;background:rgba(20,20,20,.86);border-radius:6px;padding:26px 28px;flex-direction:column}
+.it.on .op{display:flex}
+.it .op h5{font-size:40px;font-weight:700;line-height:1.2}
+.it .op h6{font-size:19px;font-weight:600;margin:14px 0 18px;line-height:1.5}
+.it .op ul{list-style:none;display:grid;gap:12px;font-size:16px}
+.it .op li{display:flex;gap:12px;align-items:center}
+.it .op .ic-end{margin-top:auto;align-self:flex-start;opacity:.9}
+.it.on .phbg{background:#9a9a9a}
+.phbg{display:flex}
+.phbg{display:flex;position:absolute;inset:0;background:#8f8f8f;align-items:flex-start;justify-content:center;padding:14px 10px;font-size:12px;line-height:1.5;color:#f3f3f3;text-align:center}
+.it:not(.on) .phbg{font-size:0}
+.it.on .phbg{align-items:flex-end;padding-bottom:14px}
+
+/* ===== PHOTOGRAPHERS ===== */
+.pg{background:var(--bg-2);border-radius:44px 44px 0 0;padding:100px 0 110px}
+.combo{display:flex;align-items:center;gap:30px;margin:0 auto;width:max-content;background:#fff;border-radius:99px;padding:18px 40px;box-shadow:0 10px 30px rgba(0,0,0,.04)}
+.combo .cam{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700}
+.combo .plus{font-size:34px;font-weight:700;line-height:1}
+.eq{width:44px;height:44px;border-radius:50%;background:var(--dark);margin:26px auto 24px;display:grid;place-items:center}
+.cards5{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;margin-top:44px}
+.cards5 .card{grid-column:span 2}
+.cards5 .card.wide{grid-column:span 3;display:grid;grid-template-columns:1fr 1.25fr;gap:20px;align-items:center;text-align:right;padding:28px 24px}
+.cards5 .card.wide h3,.cards5 .card.wide>div>p{text-align:right;margin-right:0}
+.cards5 .card.wide>div>p{font-size:16px;color:var(--ink-2);margin-top:14px;line-height:1.75}
+
+/* ===== PRICING ===== */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px;align-items:stretch}
+.price{background:#fff;border-radius:var(--r);padding:34px 30px;display:flex;flex-direction:column;border:2px solid transparent}
+.price.top{border-color:var(--blue)}
+.price .tag{align-self:flex-start;background:var(--blue-soft);color:var(--blue);font-size:13px;font-weight:700;padding:3px 12px;border-radius:99px;margin-bottom:10px}
+.price h3{font-size:24px;font-weight:700}
+.price .amt{font-size:46px;font-weight:800;line-height:1.2;margin-top:10px}
+.price .amt small{font-size:16px;font-weight:500;color:var(--ink-2)}
+.price .for{color:var(--ink-2);font-size:15px;margin-top:4px}
+.price ul{list-style:none;display:grid;gap:12px;margin:24px 0 28px;font-size:16px}
+.price li{display:flex;gap:10px;align-items:center}
+.price li .ck{width:20px;height:20px}
+.price .btn{margin-top:auto;width:100%}
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.perk{background:#fff;border-radius:var(--r);padding:22px 26px;display:flex;gap:16px;align-items:center}
+.perk .ico{flex:none;width:48px;height:48px;border-radius:12px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center}
+.perk h4{font-size:18px;font-weight:700}
+.perk p{font-size:15px;color:var(--ink-2)}
+
+/* ===== PRIVACY ===== */
+.sec-sm{padding:60px 0 110px}
+.h-sub{text-align:center;font-size:22px;font-weight:700;margin-top:8px}
+.cards6{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.cards6 .card{padding:30px 26px}
+.cards6 .card h3{text-align:right;font-size:23px;margin-top:22px}
+.cards6 .card p{text-align:right;font-size:15px;color:var(--ink-2);margin-top:12px;line-height:1.75}
+.cards6 .card svg{color:var(--blue)}
+
+/* ===== TESTIMONIALS ===== */
+.tst{background:var(--dark);color:#fff;padding:90px 0 90px;overflow:hidden}
+.tst .h2{color:#fff}
+.tst .sub{color:#d9d9d9}
+.marq{margin-top:50px;overflow:hidden;direction:ltr}
+.track{display:flex;gap:16px;width:max-content;animation:mv 50s linear infinite}
+.marq:hover .track{animation-play-state:paused}
+@keyframes mv{to{transform:translateX(-50%)}}
+.q{direction:rtl;width:424px;flex:none;background:#fff;color:var(--ink);border-radius:12px;padding:26px 24px}
+.q .mk{width:56px;height:56px;border-radius:50%;background:#2b2b2b;color:#fff;display:grid;place-items:center;font-size:32px;font-family:Georgia,serif;line-height:1;padding-top:14px}
+.q p{font-size:16px;margin:20px 0 18px;line-height:1.7;color:#333;min-height:54px}
+.q h5{font-size:16px;font-weight:700}
+.q small{font-size:13px;color:#666}
+.ready{margin:70px auto 0;max-width:720px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.07);border-radius:14px;padding:22px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.ready h4{font-size:26px;font-weight:600}
+
+/* ===== FAQ ===== */
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 16px;margin-top:44px;align-items:start}
+.faq-col{display:grid;gap:16px}
+details{background:#fff;border-radius:8px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;font-size:19px;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary svg{flex:none;transition:transform .2s}
+details[open] summary svg{transform:rotate(180deg)}
+details p{padding:0 18px 16px;color:var(--ink-2);font-size:16px;line-height:1.75}
+
+/* ===== FOOTER ===== */
+footer{background:#F5F5F3;padding:70px 0 0;overflow:hidden}
+.news{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.news h4{font-size:27px;font-weight:600}
+.news h4 em{font-style:normal;color:var(--blue)}
+.news p{color:var(--ink-2);font-size:16px}
+.news form{display:flex;gap:12px}
+.news input{flex:1;height:56px;border:0;border-radius:6px;background:#eeeeec;padding:0 16px;font:inherit;font-size:16px}
+.fcols{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.15fr 1.5fr;gap:32px;margin-top:70px}
+.fcols h6{font-size:15px;font-weight:700;margin-bottom:14px}
+.fcols ul{list-style:none;display:grid;gap:10px;font-size:15px;color:#333}
+.fcols a:hover{color:var(--blue)}
+.soc{display:flex;gap:16px;margin-top:22px;padding-top:16px;border-top:1px solid #e3e3e3;width:max-content;color:#555}
+.ct{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px}
+.ct .ico{flex:none;width:36px;height:36px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center}
+.ct small{display:block;color:#555;font-size:14px}
+.ct b{font-weight:500;font-size:15px}
+.copy{text-align:center;font-size:14px;margin-top:40px;color:#333}
+.big{margin-top:30px;height:150px;overflow:hidden;text-align:center;font-weight:900;font-size:230px;line-height:.92;color:#DDE3FB;letter-spacing:-2px;white-space:nowrap;user-select:none}
+
+/* ===== responsive ===== */
+@media (max-width:1100px){
+  .menu{gap:28px}
+  .hero h1{font-size:44px}
+  .h2{font-size:42px}
+  .bento{grid-template-columns:1fr 1fr}
+  .bx.w2{grid-column:span 2}
+}
+@media (max-width:900px){
+  .menu,.nav-btns .btn-line{display:none}
+  .burger{display:grid}
+  .hero{padding-top:30px}
+  .hero .wrap{grid-template-columns:1fr;gap:40px}
+  .strip{grid-template-columns:1fr 1fr;padding:22px}
+  .strip div{justify-content:flex-start}
+  .cards3,.cards6,.prices{grid-template-columns:1fr}
+  .tabs{grid-template-columns:repeat(5,minmax(150px,1fr));overflow-x:auto}
+  .panel.on{grid-template-columns:1fr}
+  .dark .wrap{grid-template-columns:1fr}
+  .dark .ph{height:320px}
+  .bubble{justify-self:start;margin-top:0}
+  .how .grid{grid-template-columns:1fr}
+  .shot{padding:12px}
+  .acc{flex-direction:column;height:auto}
+  .it{flex:none;height:90px;border-left:0;border-bottom:1px solid rgba(255,255,255,.2)}
+  .it.on{height:520px}
+  .it .cl{height:100%;flex-direction:row;padding:0 22px}
+  .cards5{grid-template-columns:1fr}
+  .cards5 .card,.cards5 .card.wide{grid-column:auto;grid-template-columns:1fr}
+  .perks,.faq-grid,.news{grid-template-columns:1fr}
+  .fcols{grid-template-columns:1fr 1fr}
+  .big{font-size:120px;height:90px}
+}
+@media (max-width:560px){
+  .hero h1{font-size:34px}
+  .hero h1 span{white-space:normal}
+  .h2,.dark h2{font-size:32px}
+  .hero .btns{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr}
+  .bx.w2{grid-column:auto}
+  .combo{padding:14px 22px;gap:16px}
+  .combo .cam{font-size:17px}
+  .ready{flex-direction:column;text-align:center}
+}
+
+/* ===== real images ===== */
+.ph.has-img{padding:0;background:#fff;gap:0}
+.ph.has-img>img{width:100%;height:100%;display:block;position:absolute;inset:0}
+.dark .ph.has-img{background:transparent}
+.dark .ph.has-img>img{padding-top:20px}
+.bx .vis .ph.has-img{background:#fff}
+#howph .hs{display:none;position:absolute;inset:0}
+#howph .hs.on{display:block}
+#howph .hs img{width:100%;height:100%;object-fit:cover;object-position:top}
+#howph .hs.phones.on{display:flex;gap:2.2%;justify-content:center;align-items:center;background:#eef1fb;padding:3% 4%}
+#howph .hs.phones img{width:auto;height:100%;max-width:23%;object-fit:contain;border-radius:14px;box-shadow:0 8px 22px rgba(10,20,80,.18);background:#fff}
+.phbg.has-img{padding:0;background:#555}
+.phbg.has-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* ===== feedback round 2 ===== */
+.ph.has-img.clear{background:transparent;border-radius:0;overflow:visible}
+.ph.has-img.clear>img{object-fit:contain!important}
+.frame{background:
+  radial-gradient(120% 90% at 0% 0%,rgba(120,150,255,.95) 0,transparent 55%),
+  radial-gradient(90% 80% at 100% 100%,rgba(124,58,237,.55) 0,transparent 60%),
+  radial-gradient(60% 50% at 95% 5%,rgba(56,189,248,.55) 0,transparent 60%),
+  linear-gradient(135deg,#1D3BC4 0%,#2B50EC 50%,#4f6bff 100%);
+  border-radius:24px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:34px;box-shadow:0 30px 70px -20px rgba(43,80,236,.55)}
+.frame::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:44px 44px;-webkit-mask:radial-gradient(80% 70% at 50% 40%,#000 0,transparent 100%);mask:radial-gradient(80% 70% at 50% 40%,#000 0,transparent 100%);pointer-events:none}
+.frame::after{content:"";position:absolute;width:60%;height:60%;left:20%;top:20%;background:radial-gradient(closest-side,rgba(255,255,255,.35),transparent);filter:blur(30px);pointer-events:none}
+.hero-shot{position:relative;z-index:1;width:100%;height:auto;max-height:100%;object-fit:contain;filter:drop-shadow(0 24px 40px rgba(8,16,70,.45))}
+.frame .fab{z-index:2}
+.fab{background:#25D366!important;color:#fff;box-shadow:0 8px 22px rgba(37,211,102,.45)!important;transition:box-shadow .2s}
+.fab:hover{animation:waJump .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes waJump{0%{transform:translateY(0)}35%{transform:translateY(-14px) scale(1.06)}60%{transform:translateY(0) scale(.97)}80%{transform:translateY(-5px)}100%{transform:translateY(0)}}
+.bx .vis{height:230px;flex:none;min-height:0;overflow:hidden}
+.bx .vis .card{width:100%;height:100%;border-radius:12px 12px 0 0;overflow:hidden;background:#fff;box-shadow:0 -6px 24px rgba(20,30,80,.10);transition:transform .35s ease}
+.bx .vis .card img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.bx .vis .card.fit{display:flex;align-items:center;justify-content:center;padding:10px}
+.bx .vis .card.fit img{object-fit:contain;object-position:center}
+.bx .vis .bare{width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;transition:transform .35s ease}
+.bx .vis .bare img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.bx:hover .vis .card,.bx:hover .vis .bare{transform:translateY(-6px) scale(1.015)}
+.bubble{position:relative;z-index:2;cursor:pointer;padding:10px 18px 10px 10px;gap:12px;border-radius:14px;backdrop-filter:blur(6px);animation:bFloat 3.2s ease-in-out infinite;transition:background .25s,border-color .25s,box-shadow .25s}
+.bubble:hover{background:rgba(43,80,236,.25);border-color:rgba(120,150,255,.8);box-shadow:0 10px 30px rgba(43,80,236,.35)}
+@keyframes bFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.bubble .bq{position:relative;width:38px;height:38px;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:#fff;flex:none;overflow:hidden}
+.bubble .bq::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(120,150,255,.8);animation:bRing 1.8s ease-out infinite}
+.bubble .bq s{position:absolute;left:6px;right:6px;height:2px;background:#7CFFB2;box-shadow:0 0 8px #7CFFB2;top:8px;animation:bScan 1.6s ease-in-out infinite alternate}
+@keyframes bRing{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.5);opacity:0}}
+@keyframes bScan{to{top:28px}}
+.bubble .bt{display:grid}
+.bubble .bt b{grid-area:1/1;font-weight:500;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;white-space:nowrap}
+.bubble .bt b.on{opacity:1;transform:none}
+.q[dir=ltr] .mk{margin-left:0}
+#howph .hs.phones img{width:22%;max-width:none;height:auto;aspect-ratio:1284/2250;object-fit:cover;object-position:top;background:transparent}
+#howph .hs.phones img[src*="phone-found"]{aspect-ratio:740/1420}
+.bx .vis .card img{object-position:center top}
+
+/* ===== round 3: header, motion, i18n ===== */
+img{max-width:100%}
+section[id],#top{scroll-margin-top:78px}
+.topbar{position:sticky;top:0;z-index:100;transition:background-color .35s ease,box-shadow .35s ease}
+.topbar .nav{transition:height .35s cubic-bezier(.2,.7,.2,1)}
+.topbar.scrolled{background:rgba(241,240,238,.8);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);box-shadow:0 1px 0 rgba(0,0,0,.06),0 10px 30px -12px rgba(20,30,80,.18)}
+.topbar.scrolled .nav{height:62px}
+.prog{position:absolute;inset:auto 0 0 0;height:2px;background:linear-gradient(90deg,#2B50EC,#7c3aed);transform:scaleX(var(--p,0));transform-origin:right;pointer-events:none}
+[dir=ltr] .prog{transform-origin:left}
+.menu a{position:relative;transition:color .25s}
+.menu > a::after{content:"";position:absolute;inset:auto 0 -6px 0;height:2px;border-radius:2px;background:var(--blue);transform:scaleX(0);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.menu > a:hover::after,.menu > a.act::after{transform:scaleX(1)}
+.menu > a.act{color:var(--blue)}
+.lang-dd{position:relative}
+.lang-dd .lang{font-weight:700;display:flex;align-items:center;gap:6px;font-size:16px}
+.lang-dd .lang svg{transition:transform .25s}
+.lang-dd.open .lang svg{transform:rotate(180deg)}
+.lang-dd .dd{position:absolute;top:calc(100% + 12px);inset-inline-start:-14px;min-width:150px;background:#fff;border-radius:12px;padding:6px;box-shadow:0 18px 40px -10px rgba(20,30,80,.25),0 0 0 1px rgba(0,0,0,.04);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s;z-index:5}
+.lang-dd.open .dd{opacity:1;visibility:visible;transform:none}
+.lang-dd .dd a{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:8px;font-weight:600;font-size:15px}
+.lang-dd .dd a:hover{background:var(--blue-soft);color:var(--blue)}
+.lang-dd .dd a.on::after{content:"✓";color:var(--blue)}
+.lang-dd .dd a::after{transform:none}
+.btn{transition:background .25s,color .25s,border-color .25s,transform .25s,box-shadow .25s}
+.btn-blue:hover{transform:translateY(-2px);box-shadow:0 10px 24px -8px rgba(43,80,236,.6)}
+.btn-dark:hover{transform:translateY(-2px)}
+/* smooth switching */
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.panel.on,.bento.on{animation:fadeUp .55s cubic-bezier(.2,.7,.2,1)}
+.bar i{transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.tabs button,.step,.toggle button{transition:background-color .3s,color .3s,box-shadow .3s}
+#howph .hs{display:block;opacity:0;visibility:hidden;transform:scale(1.02);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1),visibility .5s}
+#howph .hs.on{opacity:1;visibility:visible;transform:none}
+#howph .hs.phones,#howph .hs.phones.on{display:flex;gap:2.2%;justify-content:center;align-items:center;background:#eef1fb;padding:3% 4%}
+.it,.it .op,.it .cl{transition:flex .6s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.it .phbg img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.it.on .phbg img{transform:scale(1.04)}
+details p{animation:fadeUp .35s ease}
+details summary svg{transition:transform .3s}
+details[open] summary svg{transform:rotate(180deg)}
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.news form .btn.ok{background:#16a34a}
+@media (max-width:900px){
+  .topbar.open{background:rgba(241,240,238,.97)}
+  .topbar.open .menu{display:flex;position:absolute;top:100%;inset-inline:0;flex-direction:column;align-items:stretch;gap:4px;background:#fff;padding:12px 20px 18px;box-shadow:0 20px 40px -12px rgba(20,30,80,.25);animation:fadeUp .3s ease}
+  .topbar.open .menu > a{padding:10px 0}
+  .topbar.open .menu > a::after{display:none}
+  .lang-dd .dd{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;padding:0;display:none}
+  .lang-dd.open .dd{display:block}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+/* ===== round 3b: pricing + contact sales ===== */
+html,body{overflow-x:clip}
+
+.prices.p4{grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+.p4 .price{padding:30px 22px 22px;border:1px solid var(--line);position:relative;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.p4 .price:hover{transform:translateY(-5px);box-shadow:0 26px 50px -26px rgba(20,30,80,.3)}
+.p4 .price.top{border:2px solid var(--blue);background:linear-gradient(180deg,#eef1fe 0,#fff 45%);box-shadow:0 26px 50px -28px rgba(43,80,236,.45)}
+.p4 .price .tag{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;margin:0;padding:4px 18px;font-size:14px;white-space:nowrap;box-shadow:0 8px 18px -6px rgba(43,80,236,.6)}
+.p4 .price h3{font-size:20px}
+.p4 .amt{font-size:42px;display:flex;align-items:baseline;gap:10px;margin-top:6px}
+.p4 .amt s{font-size:17px;font-weight:500;color:var(--ink-3)}
+.p4 .for{min-height:22px;font-size:14px;margin-top:0}
+.p4 ul{margin:16px 0 0;gap:10px;font-size:15px}
+.p4 li{align-items:flex-start}
+.p4 li .ck{margin-top:4px;flex:none}
+.p4 ul.main{padding-bottom:18px;border-bottom:1px solid var(--line)}
+.p4 ul.main li{font-weight:600}
+.p4 li small{display:block;font-weight:400;color:var(--ink-2);font-size:13px;line-height:1.5}
+.p4 .ext-h{font-weight:700;font-size:14px;margin-top:16px}
+.p4 ul.ext{margin:10px 0 24px;color:var(--ink-2);font-size:14px;gap:8px}
+.p4 ul.ext .ck{width:16px;height:16px;margin-top:3px}
+.p4 .btn{margin-top:auto;height:50px;font-size:16px}
+.btn-soft{background:var(--blue-soft);color:var(--blue)}
+.btn-soft:hover{background:#dfe5fd;transform:translateY(-2px)}
+.soon{font-style:normal;display:inline-block;border:1px solid var(--line);border-radius:99px;padding:0 9px;font-size:12px;margin-inline-start:6px;color:var(--ink-2);background:#fff}
+.pnote{display:flex;justify-content:space-between;align-items:flex-start;gap:28px;margin-top:22px;font-size:14px;color:var(--ink-2)}
+.pnote p{max-width:640px}
+.sales-link{font-size:14px;color:var(--ink-2);white-space:nowrap;display:inline-flex;gap:6px;align-items:center}
+.sales-link b{color:var(--blue);font-weight:700}
+.sales-link .arr{font-style:normal;color:var(--blue);transition:transform .25s}
+.sales-link:hover b{text-decoration:underline;text-underline-offset:4px}
+.sales-link:hover .arr{transform:translateX(-4px)}
+[dir=ltr] .sales-link:hover .arr{transform:translateX(4px)}
+dialog.sales{border:0;padding:0;border-radius:24px;width:min(560px,calc(100% - 28px));max-height:calc(100dvh - 32px);margin:auto;overflow:auto;box-shadow:0 40px 90px -20px rgba(10,20,60,.5);color:var(--ink)}
+dialog.sales::backdrop{background:rgba(15,20,40,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+dialog.sales[open]{animation:popIn .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes popIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.sales-f{padding:34px 32px 30px;display:grid;gap:16px;position:relative}
+.sales-f h3{font-size:30px;font-weight:800;line-height:1.2;padding-inline-end:40px}
+.sales-f .lead2{color:var(--ink-2);margin-top:-8px}
+.sales-f .int{background:var(--blue-soft);border-radius:14px;padding:12px 16px;color:var(--ink-2);font-size:15px;display:flex;align-items:center;gap:8px}
+.sales-f .int b{background:#fff;color:var(--blue);border-radius:99px;padding:2px 12px}
+.sales-f label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.sales-f .lrow{display:flex;justify-content:space-between;align-items:baseline}
+.sales-f em{font-style:normal;font-weight:400;color:var(--ink-3);font-size:13px}
+.sales-f input,.sales-f select,.sales-f textarea{font:inherit;font-weight:400;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;background:#fff;color:var(--ink);width:100%;transition:border-color .2s,box-shadow .2s}
+.sales-f textarea{resize:vertical;min-height:90px}
+.sales-f input:focus,.sales-f select:focus,.sales-f textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(43,80,236,.15)}
+.sales-f .x{position:absolute;top:18px;inset-inline-end:18px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#555;transition:background .2s}
+.sales-f .x:hover{background:#f1f1f1}
+.sales-f .fine{font-size:13px;color:var(--ink-3)}
+.sales-f .send{width:100%;border-radius:12px}
+.sales-f .send.ok{background:#16a34a}
+@media (max-width:1100px){.prices.p4{grid-template-columns:repeat(2,1fr);row-gap:30px}}
+@media (max-width:900px){.pnote{flex-direction:column}.sales-link{white-space:normal}}
+@media (max-width:560px){.prices.p4{grid-template-columns:1fr}.sales-f{padding:28px 20px 22px}}
+
+/* ===== round 4 ===== */
+.more-link{display:inline-flex;gap:8px;align-items:center;font-weight:700;color:var(--blue)}
+.more-link:hover{text-decoration:underline;text-underline-offset:5px}
+.more-link .arr,.it .more .arr{font-style:normal;transition:transform .25s}
+.more-link:hover .arr,.it .more:hover .arr{transform:translateX(-4px)}
+[dir=ltr] .more-link:hover .arr,[dir=ltr] .it .more:hover .arr{transform:translateX(4px)}
+.it .op .more{margin-top:18px;align-self:flex-start;display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:15px;background:#fff;color:var(--ink);padding:8px 16px;border-radius:99px;transition:background .25s,color .25s}
+.it .op .more:hover{background:var(--blue);color:#fff}
+.sales-f .fine a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:1100px){.fcols{grid-template-columns:1fr 1fr 1fr}}
+@media (max-width:560px){.fcols{grid-template-columns:1fr 1fr}}
+/* scroll-driven feature tabs */
+.tech.scrolly .tabs button{cursor:pointer}
+@media (min-width:901px) and (min-height:720px){
+  .tech.scrolly{padding:0}
+  .tech.scrolly>.wrap{position:sticky;top:62px;height:calc(100vh - 62px);display:flex;flex-direction:column;justify-content:center;padding-top:10px;padding-bottom:10px}
+  .tech.scrolly .tabs{margin-top:28px}
+  .tech.scrolly .panel{margin-top:34px}
+  .tech.scrolly .panel .ph{aspect-ratio:auto;width:100%;height:min(calc(100vh - 420px),420px)}
+  .tech.scrolly .bar i{transition:width .15s linear}
+  .tech.scrolly .hint{display:flex}
+}
+.tech .hint{display:none;justify-content:center;align-items:center;gap:8px;margin-top:22px;font-size:13px;color:var(--ink-3)}
+.tech .hint i{width:18px;height:28px;border:2px solid #c9c9c9;border-radius:10px;position:relative}
+.tech .hint i::after{content:"";position:absolute;left:50%;top:5px;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:#9a9a9a;animation:hintDot 1.6s ease-in-out infinite}
+@keyframes hintDot{0%{transform:translateY(0);opacity:1}70%{transform:translateY(9px);opacity:0}100%{opacity:0}}
+/* responsive pass */
+.card,.price,.bx,.perk,.faq-col{min-width:0}
+@media (max-width:900px){.cards3,.cards5,.cards6,.prices,.perks,.faq-grid,.news{grid-template-columns:minmax(0,1fr)}}
+.combo{max-width:100%}
+img,video,svg{max-width:100%}
+@media (max-width:900px){.wrap{padding:0 20px}}
+@media (max-width:560px){
+  .nav{gap:10px}
+  .logo{font-size:17px;gap:8px}
+  .logo svg{width:28px;height:28px}
+  .nav-btns{gap:8px;align-items:center}
+  .nav-btns .btn-blue{padding:0 14px;font-size:14px;height:38px}
+  .burger{width:40px;height:38px;padding:0;place-items:center}
+  .combo{gap:10px;padding:12px 16px}
+  .combo .cam{font-size:15px;gap:6px}
+  .combo .cam svg{width:24px;height:24px}
+  .combo .plus{font-size:24px}
+  .combo .logo{font-size:15px}
+  .combo .logo svg{width:24px;height:24px}
+  .btn{padding:0 22px;font-size:16px}
+  .big{font-size:84px;height:66px}
+}
+@media (max-width:360px){
+  .wrap{padding:0 14px}
+  .logo span{font-size:15px}
+  .nav-btns .btn-blue{padding:0 10px;font-size:13px}
+  .hero h1{font-size:30px}
+  .h2,.dark h2{font-size:28px}
+}
+
+/* ===== mobile & wide-screen pass ===== */
+/* wide screens: content grows with the screen */
+@media (min-width:1500px){:root{--wrap:1360px}.h2{font-size:56px}}
+@media (min-width:1800px){:root{--wrap:1560px}body{font-size:18px}.h2{font-size:60px}.sub{font-size:20px;max-width:860px}.hero h1{font-size:64px}}
+@media (min-width:2200px){:root{--wrap:1760px}.h2{font-size:66px}.hero h1{font-size:72px}}
+
+/* scroll-driven feature tabs: also on phones/tablets */
+@media (max-width:900px) and (min-height:560px){
+  .tech.scrolly{padding:0}
+  .tech.scrolly>.wrap{position:sticky;top:62px;height:calc(100svh - 62px);display:flex;flex-direction:column;justify-content:center;padding-top:8px;padding-bottom:12px}
+  .tech.scrolly .h2{font-size:26px}
+  .tech.scrolly .sub{display:none}
+  .tech.scrolly .tabs{display:flex;gap:8px;margin:16px -20px 0;padding:0 20px 4px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth}
+  .tech.scrolly .tabs::-webkit-scrollbar{display:none}
+  .tech.scrolly .tabs button{flex:none;font-size:14px;padding:8px 14px;border-radius:99px;background:#fff;color:var(--ink-2);border:1px solid var(--line);white-space:nowrap}
+  .tech.scrolly .tabs button br{display:none}
+  .tech.scrolly .tabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .tech.scrolly .bar{margin-top:10px}
+  .tech.scrolly .bar i{transition:width .15s linear}
+  .tech.scrolly .panel.on{display:flex;flex-direction:column;gap:16px;margin-top:16px}
+  .tech.scrolly .panel .ph{order:-1;aspect-ratio:auto;width:100%;height:min(34svh,300px);border-radius:14px}
+  .tech.scrolly .panel h3{font-size:22px}
+  .tech.scrolly .panel p{font-size:15px;margin-top:6px;line-height:1.7}
+  .tech.scrolly .panel ul{gap:6px;margin-top:10px}
+  .tech.scrolly .panel li{font-size:14px}
+  .tech.scrolly .panel li:nth-child(n+3){display:none}
+  .tech.scrolly .hint{display:flex;margin-top:14px}
+}
+@media (max-width:900px) and (min-height:560px) and (max-height:700px){
+  .tech.scrolly .panel ul{display:none}
+  .tech.scrolly .panel .ph{height:28svh}
+}
+
+@media (max-width:900px){
+  /* calmer vertical rhythm */
+  .sec{padding:72px 0}
+  .tech:not(.scrolly),.pg{padding:72px 0}
+  .cust{padding:72px 0 64px;border-radius:36px 36px 0 0}
+  .tech,.pg{border-radius:32px 32px 0 0}
+  .cards3,.cards6,.prices{margin-top:30px}
+  .it.on{height:400px}
+  /* swipe carousels instead of long stacks */
+  .cards3,.cards6,.bento.on,.prices.p4{display:grid;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:80%;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin-inline:-20px;padding:4px 20px 18px;scroll-padding-inline:20px;scrollbar-width:none}
+  .cards3::-webkit-scrollbar,.cards6::-webkit-scrollbar,.bento::-webkit-scrollbar,.prices.p4::-webkit-scrollbar{display:none}
+  .cards3>*,.cards6>*,.bento>*,.prices.p4>*{scroll-snap-align:start;opacity:1!important;transform:none!important}
+  .bx.w2{grid-column:auto!important}
+  .prices.p4{grid-auto-columns:84%;padding-top:22px;row-gap:0}
+  .swipe-dots{display:flex;justify-content:center;gap:6px;margin-top:2px}
+  .swipe-dots i{width:6px;height:6px;border-radius:99px;background:#cfcfcf;transition:width .3s,background .3s}
+  .swipe-dots i.on{width:20px;background:var(--blue)}
+  .dark .swipe-dots i{background:#555}
+}
+@media (min-width:600px) and (max-width:900px){
+  .cards3,.cards6,.bento.on{grid-auto-columns:46%}
+  .prices.p4{grid-auto-columns:48%}
+}
+@media (min-width:901px){.swipe-dots{display:none}}
+@media (max-width:360px){.cards3,.cards6,.bento.on,.prices.p4,.tech.scrolly .tabs{margin-inline:-14px;padding-inline:14px;scroll-padding-inline:14px}}
+.dg{margin-inline:auto}
+@media (max-width:560px){
+  .sec{padding:60px 0}
+  .tech:not(.scrolly),.pg,.cust{padding-top:60px;padding-bottom:56px}
+  .h2,.dark h2{font-size:30px}
+  .sub{font-size:16px}
+  .strip{grid-template-columns:1fr 1fr;gap:14px 12px;padding:18px 16px}
+  .strip div{font-size:14px;gap:8px}
+  .card{padding:26px 20px}
+  .faq-grid{margin-top:28px}
+}
+
+/* scroll-driven "how it works" */
+@media (min-width:901px) and (min-height:720px){
+  .how.scrolly{padding:0}
+  .how.scrolly>.wrap{position:sticky;top:62px;height:calc(100vh - 62px);display:flex;flex-direction:column;justify-content:center;padding-top:10px;padding-bottom:10px}
+  .how.scrolly .grid{margin-top:30px;align-items:center}
+  .how.scrolly .shot .ph{aspect-ratio:auto;height:min(calc(100vh - 360px),560px)}
+  .how.scrolly .cta-row{margin-top:24px}
+}
+@media (max-width:900px) and (min-height:560px){
+  .how.scrolly{padding:0}
+  .how.scrolly>.wrap{position:sticky;top:62px;height:calc(100svh - 62px);display:flex;flex-direction:column;justify-content:center;padding-top:8px;padding-bottom:12px}
+  .how.scrolly .h2{font-size:26px}
+  .how.scrolly .sub,.how.scrolly .cta-row{display:none}
+  .how.scrolly .grid{display:flex;flex-direction:column;align-items:stretch;gap:14px;margin-top:14px}
+  .how.scrolly .shot{order:-1;padding:8px;border-radius:14px}
+  .how.scrolly .shot .ph{aspect-ratio:auto;height:min(30svh,260px)}
+  .how.scrolly .steps{display:grid;gap:2px}
+  .how.scrolly .step{font-size:15px;padding:8px 14px;border-radius:10px}
+  .how.scrolly .step small{font-size:13px;margin-top:2px}
+}
+@media (max-width:900px) and (min-height:560px) and (max-height:700px){
+  .how.scrolly .step small{display:none}
+  .how.scrolly .shot .ph{height:26svh}
+}
+</style>
+</head>
+<body id="top">
+
+<!-- أيقونات مشتركة -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="70 420 192 185"><g fill="currentColor"><path d="M230.67,423.6h-19.48c-4.02,0-7.28,3.26-7.28,7.28v4.88c0,4.02,3.26,7.28,7.28,7.28h19.49c4.040,0,7.33,3.29,7.33,7.34v20.2c0,4.02,3.26,7.28,7.28,7.28h4.88c4.02,0,7.28-3.26,7.28-7.28v-20.2c0-14.79-11.99-26.77-26.77-26.77ZM74.43,450.37v20.2c0,4.02,3.26,7.28,7.28,7.28h4.88c4.02,0,7.28-3.26,7.28-7.28v-20.2c0-4.05,3.29-7.34,7.34-7.34h21c4.02,0,7.28-3.26,7.28-7.28v-4.88c0-4.02-3.26-7.28-7.28-7.28h-21c-14.79,0-26.77,11.99-26.77,26.77ZM245.29,544.04c-4.02,0-7.28,3.26-7.28,7.28v22.31c0,4.05-3.29,7.34-7.33,7.34h-19.49c-4.02,0-7.28,3.26-7.28,7.28v4.88c0,4.02,3.26,7.28,7.28,7.28h19.49c14.78,0,26.76-11.98,26.76-26.77v-22.31c0-4.02-3.26-7.28-7.28-7.28h-4.88ZM93.86,573.63v-22.31c0-4.02-3.26-7.28-7.28-7.28h-4.880c-4.02,0-7.28,3.26-7.28,7.28v22.31c0,14.79,11.99,26.77,26.77,26.77h21c4.02,0,7.28-3.26,7.28-7.28v-4.88c0-4.02-3.26-7.28-7.28-7.28h-21c-4.05,0-7.34-3.29-7.34-7.34Z"/><path d="M162.29,558.95h-2.6s.08-15.55.08-15.55c18.35-.56,32.9-14.98,33.36-33.59l18.97-.05c0,.69,0,1.37-.03,2.050-.89,26.48-23.28,47.19-49.78,47.13Z"/><circle cx="137.55" cy="482.83" r="17.78"/><circle cx="181.39" cy="482.85" r="17.75"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-img" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></g></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.5c.3 2.2 2.3 4.3 4.6 4.7l1-1.2 1.8.9c-.3 1-1.3 1.6-2.3 1.5-3-.4-5.7-3-6-6-.1-1 .5-2 1.5-2.3l.9 1.8z" fill="currentColor" stroke="none"/></g></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></g></symbol>
+    <symbol id="i-face" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 10v.5M15 10v.5M9.5 15a3.5 3.5 0 0 0 5 0"/></g></symbol>
+    <symbol id="i-cam" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></g></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></g></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.2 5 2.6 5 5.8"/></g></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></g></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></g></symbol>
+    <symbol id="i-ring" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="15" r="6"/><circle cx="15" cy="15" r="6"/><path d="M10 5l2-2 2 2-2 2z"/></g></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></g></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4M7 9h6M7 12h4"/></g></symbol>
+    <symbol id="i-school" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M10 21v-5h4v5"/><circle cx="12" cy="11" r="1.5"/></g></symbol>
+    <symbol id="i-party" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l5-14 9 9z"/><path d="M14 4v2M19 9h2M17.5 5.5l1-1"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- ================= NAV ================= -->
+<div class="topbar" id="topbar">
+<header class="wrap nav">
+  <a class="logo" href="#top" aria-label="Facemory"><svg width="32" height="32" style="color:var(--blue)"><use href="#logo"/></svg><span class="ltr">FACEMORY</span></a>
+  <nav class="menu" aria-label="القائمة">
+    <a href="#how">كيف يعمل</a>
+    <a href="#features">المزايا</a>
+    <a href="#pricing">الأسعار</a>
+    <a href="#photographers">للمصورين</a>
+    <div class="lang-dd" id="langdd"><button type="button" class="lang" aria-haspopup="true" aria-expanded="false">اللغة <svg width="16" height="16"><use href="#i-chev"/></svg></button><div class="dd" role="menu"><a href="index.html" hreflang="ar" lang="ar" class="on" role="menuitem">العربية</a><a href="en.html" hreflang="en" lang="en" role="menuitem">English</a></div></div>
+  </nav>
+  <div class="nav-btns">
+    <a class="btn btn-line btn-sm" href="#">دخول</a>
+    <a class="btn btn-blue btn-sm" href="#pricing">تجربة مجانية</a>
+    <button class="burger btn-sm" id="burger" aria-label="القائمة" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</header>
+<i class="prog" id="prog"></i>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1><span>منصة ذكية <em>مخصصة</em></span><span><em>للمصورين والاستديوهات</em></span></h1>
+      <p class="lead">يمسح الضيف رمز QR للمناسبة ويُجري تحققًا سريعًا من وجهه، فيجد Facemory صوره من المناسبة كلها، حتى الصور الجماعية.</p>
+      <div class="btns">
+        <a class="btn btn-blue" href="#pricing">تجربة مجانية</a>
+        <a class="btn btn-line" href="#how">شاهد كيف يعمل</a>
+      </div>
+      <div class="note">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="M2.5 9.5h19M3 4l18 16"/></svg>
+        من دون اشتراك شهري!
+      </div>
+    </div>
+    <div class="frame">
+      <img class="hero-shot" src="img/dashboard.webp" alt="لوحة تحكم Facemory" width="2000" height="1601" fetchpriority="high" decoding="async">
+      <a class="fab" href="https://wa.me/970597309144" target="_blank" rel="noopener" aria-label="واتساب"><svg width="24" height="24"><use href="#i-wa"/></svg></a>
+    </div>
+  </div>
+  <div class="floor"><i></i></div>
+</section>
+
+<!-- ================= STRIP ================= -->
+<div class="wrap">
+  <div class="strip">
+    <div><span class="ck"><svg width="14" height="14"><use href="#i-check"/></svg></span>بدون تطبيق<br>وبدون حساب</div>
+    <div><span class="ck"><svg width="14" height="14"><use href="#i-check"/></svg></span>الصور باسمك<br>ولوغو الاستوديو</div>
+    <div><span class="ck"><svg width="14" height="14"><use href="#i-check"/></svg></span>جاهزة في<br>نفس الليلة</div>
+    <div><span class="ck"><svg width="14" height="14"><use href="#i-check"/></svg></span>دفعة واحدة<br>لكل مناسبة</div>
+  </div>
+</div>
+
+<!-- ================= BENEFITS ================= -->
+<section class="sec">
+  <div class="wrap">
+    <h2 class="h2">كل ضيف يجد صوره<br>وشغلك يصل باسمك</h2>
+    <div class="cards3">
+
+      <article class="card">
+        <h3>وداعًا لفرز الصور يدويًا</h3>
+        <p>بدل إرسال آلاف الصور في مجموعات واتساب، كل ضيف يجد صوره هو خلال ثوانٍ.</p>
+        <div class="dg">
+          <svg class="ln" viewBox="0 0 336 250" fill="none" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="4 4"><path d="M190 49H158"/><path d="M40 82C22 100 26 120 52 126"/><path d="M272 126C304 140 304 186 270 199"/></svg>
+          <div class="el chip-d" style="right:16px;top:34px"><svg width="14" height="14"><use href="#i-img"/></svg>3,000 صورة من العرس</div>
+          <div class="el rows" style="left:18px;top:18px"><div class="row"><i></i><u><b></b><b></b></u><em></em></div><div class="row"><i></i><u><b></b><b></b></u><em></em></div></div>
+          <div class="el chip-r" style="left:56px;top:104px"><span class="ic"><svg width="16" height="16" style="color:#fff"><use href="#i-face"/></svg></span>بحث تلقائي بالوجه</div>
+          <div class="el chip-b" style="right:68px;top:174px"><strong class="ltr">3</strong><span>ثوانٍ فقط<small>حتى يجد الضيف صوره</small></span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>اسمك مع كل صورة</h3>
+        <p>المعرض يحمل اسم الاستوديو وشعارك، وكل صورة ينشرها الضيف تحمل توقيعك.</p>
+        <div class="dg">
+          <svg class="ln" viewBox="0 0 336 250" fill="none" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="4 4"><path d="M190 49H158"/><path d="M40 82C22 100 26 120 52 126"/><path d="M272 126C304 140 304 186 270 199"/></svg>
+          <div class="el chip-d" style="right:16px;top:32px"><svg width="14" height="14"><use href="#i-tag"/></svg>معرض باسم<br>الاستوديو</div>
+          <div class="el rows" style="left:18px;top:18px"><div class="row"><i></i><u><b></b><b></b></u><em></em></div><div class="row"><i></i><u><b></b><b></b></u><em></em></div></div>
+          <div class="el chip-r" style="left:66px;top:104px"><span class="ic"><svg width="16" height="16" style="color:#fff"><use href="#i-down"/></svg></span>الضيف يحمّل وينشر</div>
+          <div class="el chip-b" style="right:62px;top:176px"><svg width="22" height="22" style="color:#fff"><use href="#logo"/></svg><span>اسمك يصل للجميع<small>شعارك على كل معرض</small></span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>خدمة جديدة تبيعها</h3>
+        <p>أضف Facemory لباقاتك وقدّم لزبائنك تجربة لا يقدّمها غيرك.</p>
+        <div class="dg">
+          <svg class="ln" viewBox="0 0 336 250" fill="none" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="4 4"><path d="M190 49H158"/><path d="M40 82C22 100 26 120 52 126"/><path d="M272 126C304 140 304 186 270 199"/></svg>
+          <div class="el chip-d" style="right:16px;top:34px"><svg width="14" height="14"><use href="#i-ring"/></svg>باقة تصوير العرس</div>
+          <div class="el rows" style="left:18px;top:18px"><div class="row"><i></i><u><b></b><b></b></u><em></em></div><div class="row"><i></i><u><b></b><b></b></u><em></em></div></div>
+          <div class="el chip-r" style="left:66px;top:104px"><span class="ic"><svg width="16" height="16" style="color:#fff"><use href="#i-qr"/></svg></span>+ إضافة Facemory</div>
+          <div class="el chip-b" style="right:62px;top:176px"><svg width="22" height="22" style="color:#fff"><use href="#i-chart"/></svg><span>قيمة أعلى لكل باقة<small>وزبون يرجع لك ويرشّحك</small></span></div>
+        </div>
+      </article>
+
+    </div>
+    <div class="cta-row"><a class="btn btn-dark" href="#pricing">جرّب أول مناسبة مجانًا</a></div>
+  </div>
+</section>
+
+<!-- ================= TECH TABS ================= -->
+<section class="tech scrolly" id="features">
+  <div class="wrap">
+    <h2 class="h2">تقنية ذكية. تجربة أبسط للضيف.</h2>
+    <p class="sub">هذا ما يجعل Facemory أكثر من مجرد ألبوم صور على الإنترنت.</p>
+    <div class="tabs" role="tablist">
+      <button class="on" data-t="0">مسح QR<br> فوري</button>
+      <button data-t="1">بحث دقيق<br> بالوجه</button>
+      <button data-t="2">معرض باسم<br> الاستوديو</button>
+      <button data-t="3">حتى الصور<br> الجماعية</button>
+      <button data-t="4">إحصائيات<br> المناسبة</button>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+
+    <div class="panel on">
+      <div><h3>يمسح ويبدأ مباشرة</h3><p>الرمز على الطاولة أو الشاشة أو الدعوة. يفتح من كاميرا الهاتف بدون تنزيل أي تطبيق.</p>
+        <ul><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>بدون تطبيق وبدون إنشاء حساب</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>يعمل على أي هاتف حديث</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>بطاقة QR جاهزة للطباعة بتصميمك</li></ul></div>
+      <div class="ph has-img clear"><img src="img/hand-qr.webp" alt="ضيف يمسح بطاقة QR" loading="lazy" style="object-fit:cover;object-position:center"></div>
+    </div>
+    <div class="panel">
+      <div><h3>سيلفي واحد يكفي</h3><p>بعد موافقة الضيف، يلتقط صورة سيلفي فيعثر Facemory على كل صورة يظهر فيها.</p>
+        <ul><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>موافقة الضيف قبل أي فحص</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>صوره هو فقط، لا صور غيره</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>يمكنه إعادة المحاولة إن لزم</li></ul></div>
+      <div class="ph has-img clear"><img src="img/selfie.webp" alt="شاشة السيلفي" loading="lazy" style="object-fit:cover;object-position:center"></div>
+    </div>
+    <div class="panel">
+      <div><h3>معرضك أنت، لا معرضنا</h3><p>يرى الضيف اسم الاستوديو وشعارك وألوانك من أول شاشة حتى آخر صورة يحمّلها.</p>
+        <ul><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>شعارك واسم الاستوديو</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>صورة الغلاف ورسالة الترحيب</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>لا نتواصل مع ضيوفك ولا نبيعهم شيئًا</li></ul></div>
+      <div class="ph has-img clear"><img src="img/guest-gallery.webp" alt="معرض صور الضيف" loading="lazy" style="object-fit:cover;object-position:center"></div>
+    </div>
+    <div class="panel">
+      <div><h3>يجده حتى بين الجموع</h3><p>الصور الجماعية والصور البعيدة من الحفلة كلها تظهر للضيف، وليس فقط صوره القريبة.</p>
+        <ul><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>صور جماعية وصور من الحلبة</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>آلاف الصور في كل مناسبة</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>أصحاب المناسبة لديهم الألبوم كاملًا</li></ul></div>
+      <div class="ph has-img"><img src="img/wedding-group.webp" alt="صورة جماعية من عرس" loading="lazy" style="object-fit:cover;object-position:center"></div>
+    </div>
+    <div class="panel">
+      <div><h3>أرقام واضحة بعد كل مناسبة</h3><p>اعرف كم ضيفًا بحث عن صوره وكم صورة نُزّلت، وقدّمها لزبونك كقيمة إضافية.</p>
+        <ul><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>عدد الضيوف الذين بحثوا</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>عدد الصور التي نُزّلت</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>كل شيء من لوحة التحكم</li></ul></div>
+      <div class="ph has-img"><img src="img/analytics.webp" alt="إحصائيات المناسبة" loading="lazy" style="object-fit:cover;object-position:top"></div>
+    </div>
+    <div class="hint"><i></i>مرّر للأسفل لتنتقل بين المزايا</div>
+  </div>
+</section>
+
+<!-- ================= QR (dark) ================= -->
+<section class="dark">
+  <div class="lines"></div>
+  <div class="wrap">
+    <div class="txt">
+      <h2>بطاقة QR بتصميمك</h2>
+      <h4>ضعها على الطاولة، والضيوف يكملون الباقي</h4>
+      <p>بطاقة جاهزة للطباعة للطاولات والشاشات والدعوات، تحمل اسم الاستوديو وشعارك، بتصاميم جاهزة: بطاقة طاولة، لوحة مدخل، وبطاقة مصور.</p>
+      <a class="btn btn-blue" href="#pricing">اطلب بطاقتك</a>
+    </div>
+    <div class="ph has-img"><img src="img/qr-stand.webp" alt="ستاند QR" loading="lazy" style="object-fit:contain;object-position:bottom"></div>
+    <div class="bubble" id="bubble"><span class="bq"><svg width="20" height="20"><use href="#i-qr"/></svg><s></s></span><span class="bt"><b class="on">امسح الرمز وابحث عن صورك</b><b>التقط سيلفي سريع</b><b>لقينا 24 صورة لك ✓</b></span></div>
+  </div>
+</section>
+
+<!-- ================= HOW ================= -->
+<section class="sec how scrolly" id="how">
+  <div class="wrap">
+    <h2 class="h2">كيف يعمل Facemory؟</h2>
+    <p class="sub">من رفع الصور حتى وصولها لكل ضيف، كل شيء من المتصفح وخلال دقائق.</p>
+    <div class="grid">
+      <div class="steps">
+        <button class="step on" data-s="0">01. أنشئ المناسبة<small>اسم المناسبة وتاريخها وشعارك، في أقل من دقيقة.</small></button>
+        <button class="step" data-s="1">02. ارفع الصور من المتصفح<small>ارفع صور المناسبة، وتصبح جاهزة للبحث خلال دقائق.</small></button>
+        <button class="step" data-s="2">03. اطبع بطاقة QR<small>بطاقة جاهزة بتصميمك للطاولات والشاشات والدعوات.</small></button>
+        <button class="step" data-s="3">04. الضيف يلتقط سيلفي<small>يمسح الرمز ويوافق ويلتقط سيلفي، بدون تطبيق.</small></button>
+        <button class="step" data-s="4">05. يحمّل صوره فورًا<small>كل الصور التي يظهر فيها، جاهزة للتحميل والنشر باسمك.</small></button>
+      </div>
+      <div class="shot">
+        <div class="ph has-img" id="howph"><div class="hs on"><img src="img/step1-create.webp" alt="إنشاء مناسبة جديدة" loading="lazy" style="object-fit:cover;object-position:top"></div><div class="hs"><img src="img/step2-upload.webp" alt="رفع الصور من المتصفح" loading="lazy" style="object-fit:cover;object-position:top"></div><div class="hs"><img src="img/step3-qr.webp" alt="بطاقة QR جاهزة للطباعة" loading="lazy" style="object-fit:cover;object-position:top"></div><div class="hs phones"><img src="img/phone-1.webp" alt="" loading="lazy" decoding="async"><img src="img/phone-2.webp" alt="" loading="lazy" decoding="async"><img src="img/phone-3.webp" alt="" loading="lazy" decoding="async"><img src="img/phone-4.webp" alt="" loading="lazy" decoding="async"></div><div class="hs phones"><img src="img/phone-5.webp" alt="" loading="lazy" decoding="async"><img src="img/phone-6.webp" alt="" loading="lazy" decoding="async"><img src="img/phone-found.webp" alt="" loading="lazy" decoding="async"></div></div>
+      </div>
+    </div>
+    <div class="cta-row"><a class="btn btn-dark" href="#pricing">ابدأ أول مناسبة الآن</a></div>
+  </div>
+</section>
+
+<!-- ================= CUSTOMIZATION ================= -->
+<section class="cust">
+  <div class="wrap">
+    <h2 class="h2">تخصيص يشبه استوديوك تمامًا</h2>
+    <p class="sub">من الشعار والألوان إلى صفحة السيلفي وجودة التحميل، كل تفصيلة تمثّل الاستوديو الخاص بك، لا نحن.</p>
+    <div class="toggle"><div><button class="on" data-b="0">هوية الاستوديو</button><button data-b="1">تجربة الضيف</button></div></div>
+
+    <div class="bento on">
+      <div class="bx">
+        <h4>الشعار واسم الاستوديو</h4><p>أول ما يراه الضيف</p>
+        <div class="vis"><div class="card"><img src="img/bx-logo.webp" alt="الشعار واسم الاستوديو" loading="lazy" decoding="async"></div></div>
+      </div>
+      <div class="bx w2">
+        <h4>ألوانك أنت</h4><p>اختر اللون الأساسي ولون التمييز لصفحة الضيف</p>
+        <div class="vis"><div class="card"><img src="img/bx-colors.webp" alt="ألوانك أنت" loading="lazy" decoding="async"></div></div>
+      </div>
+      <div class="bx">
+        <h4>لغة صفحة الضيف</h4><p>الصفحة تظهر بلغة ضيوفك</p>
+        <div class="vis"><div class="card"><img src="img/bx-lang.webp" alt="لغة صفحة الضيف" loading="lazy" decoding="async"></div></div>
+      </div>
+
+      <div class="bx">
+        <h4>جودة التحميل</h4><p>نسخة خفيفة للضيف، والأصلية لك</p>
+        <div class="vis"><div class="card"><img src="img/bx-quality.webp" alt="جودة التحميل" loading="lazy" decoding="async"></div></div>
+      </div>
+      <div class="bx">
+        <h4>إدارة الصور</h4><p>ارفع ورتّب وأخفِ أي صورة</p>
+        <div class="vis"><div class="card"><img src="img/bx-manage.webp" alt="إدارة الصور" loading="lazy" decoding="async"></div></div>
+      </div>
+      <div class="bx">
+        <h4>صفحة السيلفي</h4><p>نص الموافقة بأسلوبك</p>
+        <div class="vis"><div class="card"><img src="img/bx-selfie.webp" alt="صفحة السيلفي" loading="lazy" decoding="async"></div></div>
+      </div>
+      <div class="bx">
+        <h4>رابط ورمز QR</h4><p>لكل مناسبة رابط ورمز خاص فيها</p>
+        <div class="vis"><div class="card"><img src="img/bx-link.webp" alt="رابط ورمز QR" loading="lazy" decoding="async"></div></div>
+      </div>
+    </div>
+
+    <div class="bento">
+      <div class="bx w2">
+        <h4>بطاقة QR جاهزة</h4><p>للطباعة على الطاولات والشاشات والدعوات</p>
+        <div class="vis"><div class="card"><img src="img/bx-qr.webp" alt="بطاقة QR جاهزة" loading="lazy" decoding="async"></div></div>
+      </div>
+      <div class="bx">
+        <h4>بدون تطبيق</h4><p>يفتح من الكاميرا مباشرة</p>
+        <div class="vis"><div class="bare"><img src="img/bx-noapp.webp" alt="بدون تطبيق" loading="lazy" decoding="async"></div></div>
+      </div>
+      <div class="bx">
+        <h4>تحقق مباشر من الوجه</h4><p>تحقق سريع إنه شخص حقيقي (Liveness)</p>
+        <div class="vis"><div class="card"><img src="img/bx-retry.webp" alt="تحقق مباشر من الوجه" loading="lazy" decoding="async"></div></div>
+      </div>
+      <div class="bx">
+        <h4>تحميل بضغطة</h4><p>صورة واحدة أو كل صوره</p>
+        <div class="vis"><div class="card"><img src="img/bx-download.webp" style="object-position:center bottom" alt="تحميل بضغطة" loading="lazy" decoding="async"></div></div>
+      </div>
+      <div class="bx w2">
+        <h4>معرض الضيف</h4><p>صوره هو فقط، على هاتفه فقط</p>
+        <div class="vis"><div class="bare"><img src="img/bx-gallery.webp" alt="معرض الضيف" loading="lazy" decoding="async"></div></div>
+      </div>
+      <div class="bx">
+        <h4>مشاركة سهلة</h4><p>ينشر صوره واسمك معها</p>
+        <div class="vis"><div class="card"><img src="img/bx-share.webp" alt="مشاركة سهلة" loading="lazy" decoding="async"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EVENTS ================= -->
+<section class="sec" style="padding-top:90px">
+  <div class="wrap">
+    <h2 class="h2">مصمم لكل مناسبة فيها ناس<br>من الأعراس إلى المؤتمرات</h2>
+    <p class="sub">أعراس، تخرّج، مؤتمرات أو حفلات خاصة. نفس الفكرة في كل مرة: كل شخص يأخذ صوره هو.</p>
+    <div class="acc">
+      <div class="it on">
+        <div class="phbg has-img"><img src="img/wedding-group.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="cl"><h5>الأعراس<br>والخطوبات</h5><svg width="26" height="26"><use href="#i-ring"/></svg></div>
+        <div class="op"><h5>الأعراس والخطوبات</h5><h6>آلاف الصور، وكل ضيف يجد صوره في نفس الليلة.</h6>
+          <ul><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>رمز QR على كل طاولة</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>الضيوف يجدون صورهم قبل انتهاء الحفل</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>العروسان يملكان الألبوم كاملًا</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>شعار الاستوديو على كل صورة تُنشر</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>بدون مجموعات واتساب مزدحمة</li></ul>
+          <a class="more" href="ar/weddings.html">اعرف أكثر <i class="arr">←</i></a><svg class="ic-end" width="40" height="40"><use href="#i-ring"/></svg></div>
+      </div>
+      <div class="it">
+        <div class="phbg has-img"><img src="img/event-grad.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="cl"><h5>حفلات<br>التخرج</h5><svg width="26" height="26"><use href="#i-cap"/></svg></div>
+        <div class="op"><h5>حفلات التخرج</h5><h6>كل خريج وأهله يأخذون صورهم وحدهم.</h6>
+          <ul><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>مئات الخريجين في مناسبة واحدة</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>الأهل يجدون صور أبنائهم بسرعة</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>رمز QR على شاشة القاعة</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>اسم الاستوديو مع كل صورة</li></ul>
+          <a class="more" href="ar/graduations.html">اعرف أكثر <i class="arr">←</i></a><svg class="ic-end" width="40" height="40"><use href="#i-cap"/></svg></div>
+      </div>
+      <div class="it">
+        <div class="phbg has-img"><img src="img/event-conf.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="cl"><h5>المؤتمرات<br>والفعاليات</h5><svg width="26" height="26"><use href="#i-mic"/></svg></div>
+        <div class="op"><h5>المؤتمرات والفعاليات</h5><h6>الحضور ينشرون صورهم، واسم فعاليتك معها.</h6>
+          <ul><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>صور الحضور خلال الفعالية نفسها</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>انتشار أوسع على مواقع التواصل</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>إحصائيات بعدد الباحثين والتنزيلات</li></ul>
+          <a class="more" href="ar/corporate-events.html">اعرف أكثر <i class="arr">←</i></a><svg class="ic-end" width="40" height="40"><use href="#i-mic"/></svg></div>
+      </div>
+      <div class="it">
+        <div class="phbg has-img"><img src="img/event-grad.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="cl"><h5>المدارس<br>والجامعات</h5><svg width="26" height="26"><use href="#i-school"/></svg></div>
+        <div class="op"><h5>المدارس والجامعات</h5><h6>كل طالب يجد صوره من الحفل أو الرحلة.</h6>
+          <ul><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>صور كل طالب له ولأهله فقط</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>موافقة قبل أي فحص للوجه</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>حذف تلقائي في نهاية المدة</li></ul>
+          <a class="more" href="ar/events.html">اعرف أكثر <i class="arr">←</i></a><svg class="ic-end" width="40" height="40"><use href="#i-school"/></svg></div>
+      </div>
+      <div class="it">
+        <div class="phbg has-img"><img src="img/event-bday.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="cl"><h5>الحفلات<br>الخاصة</h5><svg width="26" height="26"><use href="#i-party"/></svg></div>
+        <div class="op"><h5>الحفلات الخاصة</h5><h6>أعياد الميلاد والحفلات الصغيرة، بالباقة الأساسية.</h6>
+          <ul><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>حتى 2,350 صورة</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>500 عملية بحث بالوجه</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>تصاميم QR للطباعة</li></ul>
+          <a class="more" href="ar/events.html">اعرف أكثر <i class="arr">←</i></a><svg class="ic-end" width="40" height="40"><use href="#i-party"/></svg></div>
+      </div>
+    </div>
+    <div class="cta-row"><a class="btn btn-dark" href="#pricing">جرّب Facemory مجانًا</a></div>
+  </div>
+</section>
+
+<!-- ================= PHOTOGRAPHERS ================= -->
+<section class="pg" id="photographers">
+  <div class="wrap">
+    <div class="combo">
+      <span class="cam"><svg width="34" height="34"><use href="#i-cam"/></svg>كاميرتك</span>
+      <span class="plus">+</span>
+      <span class="logo"><svg width="30" height="30" style="color:var(--blue)"><use href="#logo"/></svg><span class="ltr">FACEMORY</span></span>
+    </div>
+    <div class="eq"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <h2 class="h2">صوّر مرة، وشغلك يصل لكل ضيف</h2>
+    <p class="sub">خدمة جديدة تضيفها لباقاتك وتبيعها لزبائنك. أنت ترفع من المتصفح، والضيوف يجدون أنفسهم.</p>
+
+    <div class="cards5">
+      <article class="card">
+        <h3>رفع من المتصفح</h3>
+        <p>بدون برامج إضافية. ارفع صور المناسبة وتصبح جاهزة للبحث خلال دقائق.</p>
+        <div class="dg">
+          <svg class="ln" viewBox="0 0 336 250" fill="none" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="4 4"><path d="M168 64V100"/><path d="M168 146V178"/></svg>
+          <div class="el chip-d" style="left:50%;transform:translateX(-50%);top:28px"><svg width="14" height="14"><use href="#i-upload"/></svg>ارفع صور المناسبة</div>
+          <div class="el chip-r" style="left:50%;transform:translateX(-50%);top:102px"><span class="ic"><svg width="16" height="16" style="color:#fff"><use href="#i-clock"/></svg></span>جاهزة خلال دقائق</div>
+          <div class="el chip-b" style="left:50%;transform:translateX(-50%);top:180px"><span>بدون برامج أو تطبيقات<small>كل شيء من المتصفح</small></span></div>
+        </div>
+      </article>
+      <article class="card">
+        <h3>الجودة الأصلية لك</h3>
+        <p>الضيف ينزّل نسخة خفيفة للهاتف، والأصلية تبقى لك ولأصحاب المناسبة.</p>
+        <div class="dg">
+          <svg class="ln" viewBox="0 0 336 250" fill="none" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="4 4"><path d="M168 66V96"/><path d="M168 96H80V150M168 96H256V150"/></svg>
+          <div class="el chip-d" style="left:50%;transform:translateX(-50%);top:30px"><svg width="14" height="14"><use href="#i-img"/></svg>الصورة الأصلية</div>
+          <div class="el chip-r" style="left:14px;top:152px;padding-left:14px"><span class="ic"><svg width="16" height="16" style="color:#fff"><use href="#i-users"/></svg></span>نسخة للضيف</div>
+          <div class="el chip-b" style="right:14px;top:154px"><span>أصلية لك<small>ولأصحاب المناسبة</small></span></div>
+        </div>
+      </article>
+      <article class="card">
+        <h3>نتيجة دقيقة لكل ضيف</h3>
+        <p>صور الضيف هو فقط، حتى من الصور الجماعية، وبدون أن يرى صور غيره.</p>
+        <div class="dg">
+          <svg class="ln" viewBox="0 0 336 250" fill="none" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="4 4"><path d="M168 70V100"/><path d="M168 100H70V160M168 100V160M168 100H266V160"/></svg>
+          <div class="el chip-r" style="left:50%;transform:translateX(-50%);top:26px"><span class="ic"><svg width="16" height="16" style="color:#fff"><use href="#i-face"/></svg></span>سيلفي واحد</div>
+          <div class="el chip-d" style="left:20px;top:162px">صور قريبة</div>
+          <div class="el chip-d" style="left:50%;transform:translateX(-50%);top:162px">صور جماعية</div>
+          <div class="el chip-d" style="right:20px;top:162px">من الحلبة</div>
+        </div>
+      </article>
+      <article class="card wide">
+        <div><h3>إحصائيات المناسبة</h3><!-- الأرقام في الرسم مثال توضيحي --><p>اعرف كم ضيفًا بحث عن صوره وكم صورة نزلت، وأظهر لزبونك القيمة التي قدّمتها.</p></div>
+        <div class="dg" style="aspect-ratio:auto;height:250px">
+          <div class="el" style="inset:22px 22px auto 22px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="chip-r" style="flex-direction:column;align-items:flex-start;border-radius:10px;padding:12px 14px;gap:0"><small style="color:#777;font-weight:500">ضيف بحث عن صوره</small><b style="font-size:26px" class="ltr">412</b></div>
+            <div class="chip-r" style="flex-direction:column;align-items:flex-start;border-radius:10px;padding:12px 14px;gap:0"><small style="color:#777;font-weight:500">صورة نزلت</small><b style="font-size:26px" class="ltr">3,180</b></div>
+          </div>
+          <div class="el" style="inset:auto 22px 22px 22px;height:86px;align-items:flex-end;gap:10px">
+            <i style="flex:1;height:40%;background:#d8dcf5;border-radius:4px 4px 0 0"></i><i style="flex:1;height:65%;background:#d8dcf5;border-radius:4px 4px 0 0"></i><i style="flex:1;height:50%;background:#d8dcf5;border-radius:4px 4px 0 0"></i><i style="flex:1;height:90%;background:var(--blue);border-radius:4px 4px 0 0"></i><i style="flex:1;height:70%;background:#d8dcf5;border-radius:4px 4px 0 0"></i><i style="flex:1;height:55%;background:#d8dcf5;border-radius:4px 4px 0 0"></i>
+          </div>
+        </div>
+      </article>
+      <article class="card wide">
+        <div><h3>الضيوف ضيوفك</h3><p>المعرض باسمك وشعارك، ونحن لا نتواصل مع ضيوفك ولا نبيعهم أي شيء. الصور ملكك، نحن فقط نوصلها.</p></div>
+        <div class="dg" style="aspect-ratio:auto;height:250px">
+          <svg class="ln" viewBox="0 0 336 250" preserveAspectRatio="none" fill="none" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="4 4"><path d="M168 66V96"/><path d="M168 140V166"/></svg>
+          <div class="el chip-d" style="left:50%;transform:translateX(-50%);top:28px"><svg width="14" height="14"><use href="#i-cam"/></svg>الاستوديو الخاص بك</div>
+          <div class="el chip-r" style="left:50%;transform:translateX(-50%);top:98px"><span class="ic"><svg width="16" height="16" style="color:#fff"><use href="#i-tag"/></svg></span>معرض باسمك</div>
+          <div class="el chip-b" style="left:50%;transform:translateX(-50%);top:166px"><span>الضيف يتذكر اسمك<small>ويرشّحك لمناسبته القادمة</small></span></div>
+        </div>
+      </article>
+    </div>
+    <div class="cta-row"><a class="btn btn-dark" href="#pricing">ابدأ أول مناسبة الآن</a></div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section class="sec" id="pricing">
+  <div class="wrap">
+    <h2 class="h2">أسعار بسيطة وواضحة</h2>
+    <p class="sub">دفعة واحدة لكل مناسبة، شاملة الضريبة. بدون اشتراك شهري.</p>
+    <div class="prices p4"><div class="price"><h3>تجربة</h3><div class="amt"><span class="ltr">مجانًا</span></div><div class="for"></div><ul class="main"><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span><span>1GB تخزين للصور<small>≈ 150 صورة بمعدل 6.5MB للصورة</small></span></li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span><span>20 عملية بحث بالوجه</span></li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span><span>المعرض مفتوح 7 أيام</span></li></ul><ul class="ext"><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span><span>بحث بالوجه بالذكاء الاصطناعي</span></li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span><span>خصوصية محمية: النتائج تظهر على جهاز الضيف فقط</span></li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span><span>تحقق مباشر من الوجه (Liveness)</span></li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span><span>معرض الضيف</span></li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span><span>رمز QR ورابط للمناسبة</span></li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span><span>تحميل الصور للضيوف</span></li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span><span>تجربة ضيف بالعربية والإنجليزية</span></li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span><span>خطوات الخصوصية والموافقة</span></li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span><span>دعم عادي</span></li></ul><a class="btn btn-soft" href="https://wa.me/970597309144" target="_blank" rel="noopener">ابدأ مجانًا</a></div><div class="price"><h3>أساسية</h3><div class="amt"><span class="ltr">$49</span><s class="ltr">$65</s></div><div class="for"><span class="ltr">≈ ₪163</span></div><ul class="main"><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span><span>15GB تخزين للصور<small>≈ 2,350 صورة بمعدل 6.5MB للصورة</small></span></li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span><span>500 عملية بحث بالوجه</span></li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span><span>المعرض مفتوح 30 يومًا</span></li></ul><p class="ext-h">كل ما في التجربة المجانية، بالإضافة إلى:</p><ul class="ext"><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span><span>شعارك وصورة الغلاف ورسالة الترحيب</span></li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span><span>إحصائيات الضيوف</span></li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span><span>تصاميم QR للطباعة</span></li></ul><a class="btn btn-soft" href="https://wa.me/970597309144" target="_blank" rel="noopener">اشترِ الباقة</a></div><div class="price top"><span class="tag">الأنسب</span><h3>متقدمة</h3><div class="amt"><span class="ltr">$79</span><s class="ltr">$114</s></div><div class="for"><span class="ltr">≈ ₪263</span></div><ul class="main"><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span><span>30GB تخزين للصور<small>≈ 4,700 صورة بمعدل 6.5MB للصورة</small></span></li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span><span>1,500 عملية بحث بالوجه</span></li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span><span>المعرض مفتوح 60 يومًا</span></li></ul><p class="ext-h">كل ما في الأساسية، بالإضافة إلى:</p><ul class="ext"><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span><span>دعم بأولوية</span></li></ul><a class="btn btn-blue" href="https://wa.me/970597309144" target="_blank" rel="noopener">اشترِ الباقة</a></div><div class="price"><h3>احترافية</h3><div class="amt"><span class="ltr">$179</span><s class="ltr">$228</s></div><div class="for"><span class="ltr">≈ ₪595</span></div><ul class="main"><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span><span>60GB تخزين للصور<small>≈ 9,450 صورة بمعدل 6.5MB للصورة</small></span></li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span><span>3,000 عملية بحث بالوجه</span></li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span><span>المعرض مفتوح 90 يومًا</span></li></ul><p class="ext-h">كل ما في المتقدمة، بالإضافة إلى:</p><ul class="ext"><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span><span>تحميل الألبوم كامل لأصحاب المناسبة <i class="soon">قريبًا</i></span></li></ul><a class="btn btn-soft" href="https://wa.me/970597309144" target="_blank" rel="noopener">اشترِ الباقة</a></div></div>
+    <div class="pnote"><p>أسعار الإطلاق، شاملة الضريبة. الدفع بالدولار الأمريكي، والمبلغ بالشيكل تقريبي. أول مناسبة مجانية: 1GB تخزين ومعرض لمدة 7 أيام، مرة واحدة لكل شخص قبل أول عملية شراء.</p><button type="button" class="sales-link" data-open-sales><span>تحتاج باقة لقاعة أو وكالة؟</span> <b>تواصل مع المبيعات</b> <i class="arr">←</i></button></div>
+    <div class="perks">
+      <div class="perk"><span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M7.5 8a2.5 2.5 0 1 1 4.5-1.5A2.5 2.5 0 1 1 16.5 8"/></svg></span><div><h4>أول مناسبة علينا</h4><p>1GB تخزين (حوالي 150 صورة) ومعرض مفتوح 7 أيام. جرّبها مع زبونك قبل أن تدفع أي شيء.</p></div></div>
+      <div class="perk"><span class="ico"><svg width="24" height="24"><use href="#i-wa"/></svg></span><div><h4>دعم مباشر على واتساب</h4><p>فريقنا معك قبل المناسبة وخلالها وبعدها. أي سؤال أو مشكلة؟ رد سريع على واتساب.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRIVACY ================= -->
+<section class="sec-sm" id="privacy">
+  <div class="wrap">
+    <h2 class="h2">خصوصية الضيف مضمونة</h2>
+    <p class="h-sub">بصمة الوجه للبحث فقط</p>
+    <p class="sub">بصمة الوجه معلومة حساسة، لذلك نشرح لك كل خطوة بوضوح، بدون كلام عام.</p>
+    <div class="cards6">
+      <div class="card"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg><h3>الموافقة أولًا</h3><p>الضيف يوافق بوضوح قبل أي فحص لوجهه، ويمكنه عدم المتابعة في أي لحظة.</p></div>
+      <div class="card"><svg width="40" height="40"><use href="#i-face"/></svg><h3>السيلفي للبحث فقط</h3><p>صورة السيلفي تُستخدم للعثور على صور الضيف فقط، ولا تُستخدم لأي غرض آخر.</p></div>
+      <div class="card"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><h3>بصمة الوجه أرقام لا صورة</h3><p>نحفظ تمثيلًا رقميًا للوجه بغرض المطابقة، وليس صورة يمكن عرضها.</p></div>
+      <div class="card"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg><h3>النتائج على هاتفه فقط</h3><p>لا أحد غير الضيف يرى الصور التي ظهرت له في نتيجة البحث.</p></div>
+      <div class="card"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg><h3>حذف تلقائي في نهاية المدة</h3><p>المعرض مفتوح من 7 إلى 90 يومًا حسب الباقة، وبعدها يُحذف كل شيء.</p></div>
+      <div class="card"><svg width="40" height="40"><use href="#i-cam"/></svg><h3>الصور ملكك</h3><p>أنت تملك الصور. نحن فقط نوصلها للضيوف، ولا نستخدمها لأي شيء آخر.</p></div>
+    </div>
+    <div class="cta-row"><a class="more-link" href="ar/privacy.html">اقرأ سياسة الخصوصية كاملة <i class="arr">←</i></a></div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<!-- ملاحظة: الآراء التالية نص تجريبي فقط. استبدلها بآراء حقيقية من مصورين قبل النشر -->
+<section class="tst">
+  <div class="wrap">
+    <h2 class="h2">ماذا يقول المصورون</h2>
+    <p class="sub">من الأردن وفلسطين للخليج وأمريكا. هكذا يساعد Facemory الاستديوهات على التميّز.</p>
+  </div>
+  <div class="marq"><div class="track" id="track">
+    <div class="q"><div class="mk">“</div><p>والله الفكرة بتجنن! الضيوف صاروا يلاقوا صورهم بنفس الليلة، وكلهم بسألوا عن اسم الاستوديو. بتفرق معك كثير.</p><h5>محمد الخطيب</h5><small>مصور أعراس · عمّان، الأردن</small></div>
+    <div class="q"><div class="mk">“</div><p>يا زلمة ريّحتنا من قصة الواتساب، كنا نبعت آلاف الصور على الجروبات. هلأ كل واحد بيمسح الكود وبياخد صوره وخلصنا.</p><h5>أحمد عودة</h5><small>استوديو تصوير · رام الله، فلسطين</small></div>
+    <div class="q"><div class="mk">“</div><p>صراحة وايد سهل، رفعت الصور من المتصفح وبعد كم دقيقة كل شي صار جاهز. المعاريس انبسطوا عليه وايد.</p><h5>علي الحدّاد</h5><small>مصور مناسبات · المنامة، البحرين</small></div>
+    <div class="q"><div class="mk">“</div><p>حطيناه ويا باقة الأعراس، والحين المعاريس يطلبونه بالاسم. شي يرفع مستوى الاستوديو عدل.</p><h5>حمد المزروعي</h5><small>مصور أعراس · دبي، الإمارات</small></div>
+    <div class="q" dir="ltr" style="text-align:left"><div class="mk">“</div><p>Honestly a game changer for our graduation shoots. Parents find their kid’s photos in seconds, and every download carries our studio name.</p><h5>Daniel Brooks</h5><small>Graduation photographer · Austin, Texas, USA</small></div>
+  
+  </div></div>
+  <div class="wrap">
+    <div class="ready"><h4>جاهز تجرّبه في مناسبتك القادمة؟</h4><a class="btn btn-blue btn-sm" style="height:46px;padding:0 24px" href="#pricing">جرّب مجانًا</a></div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <h2 class="h2">الأسئلة الشائعة</h2>
+    <div class="faq-grid">
+      <div class="faq-col">
+        <details><summary>ما هو Facemory؟<svg width="20" height="20"><use href="#i-chev"/></svg></summary><p>منصة للمصورين والاستديوهات: يمسح الضيف رمز QR ويلتقط سيلفي، فتظهر له كل الصور التي يظهر فيها من المناسبة، باسمك وشعارك، بدون تطبيق وبدون حساب.</p></details>
+        <details><summary>هل تُضغط الصور؟<svg width="20" height="20"><use href="#i-chev"/></svg></summary><p>الضيف ينزّل نسخة خفيفة للهاتف (حتى 6MB). النسخة الأصلية تبقى بجودتها الكاملة لك ولأصحاب المناسبة.</p></details>
+        <details><summary>هل يظهر شعاري؟<svg width="20" height="20"><use href="#i-chev"/></svg></summary><p>نعم. من الباقة الأساسية وفوق يظهر شعارك وصورة الغلاف ورسالة الترحيب على معرض كل ضيف.</p></details>
+        <details><summary>من يملك الصور؟<svg width="20" height="20"><use href="#i-chev"/></svg></summary><p>أنت. نحن فقط نوصلها للضيوف.</p></details>
+        <details><summary>هل توجد تجربة مجانية؟<svg width="20" height="20"><use href="#i-chev"/></svg></summary><p>نعم، أول مناسبة مجانية: 1GB تخزين (حوالي 150 صورة)، 20 عملية بحث، ومعرض مفتوح 7 أيام، لتجربها مع زبونك قبل أن تدفع.</p></details>
+      </div>
+      <div class="faq-col">
+        <details><summary>كم يستغرق رفع الصور؟<svg width="20" height="20"><use href="#i-chev"/></svg></summary><p>ترفع من المتصفح، وتصبح الصور جاهزة للبحث خلال دقائق.</p></details>
+        <details><summary>هل يستطيع الضيف تجاوزي؟<svg width="20" height="20"><use href="#i-chev"/></svg></summary><p>لا. المعرض باسمك وشعارك، ونحن لا نتواصل مع ضيوفك ولا نبيعهم أي شيء.</p></details>
+        <details><summary>متى تُحذف الصور؟<svg width="20" height="20"><use href="#i-chev"/></svg></summary><p>عند انتهاء مدة المعرض: 7 أيام في التجربة، 30 يومًا في الأساسية، 60 في المتقدمة، و90 في الاحترافية.</p></details>
+        <details><summary>ماذا لو لم يتعرف على وجه أحدهم؟<svg width="20" height="20"><use href="#i-chev"/></svg></summary><p>يمكن للضيف إعادة المحاولة بسيلفي جديد، وأصحاب المناسبة لديهم الألبوم كاملًا.</p></details>
+        <details><summary>هل بيانات الضيوف آمنة؟<svg width="20" height="20"><use href="#i-chev"/></svg></summary><p>الضيف يوافق قبل أي فحص، والسيلفي للبحث فقط، والنتائج تظهر على هاتفه فقط، وكل شيء يُحذف في نهاية المدة.</p></details>
+      </div>
+    </div>
+    <div class="cta-row"><a class="btn btn-dark" href="#pricing">جرّب Facemory مجانًا</a></div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="news">
+      <div><h4>ابقَ على اطلاع مع <em>Facemory</em></h4><p>اشترك لتصلك آخر التحديثات والنصائح والعروض الخاصة للمصورين</p></div>
+      <form id="news" data-subj="اشتراك في نشرة Facemory" data-body="أرغب بالاشتراك في نشرة Facemory. بريدي:" data-ok="شكرًا لك ✓" novalidate><input type="email" name="email" required autocomplete="email" placeholder="أدخل بريدك الإلكتروني" aria-label="البريد الإلكتروني"><button class="btn btn-blue" type="submit">اشترك</button></form>
+    </div>
+    <div class="fcols">
+      <div>
+        <a class="logo" href="#top"><svg width="32" height="32" style="color:var(--blue)"><use href="#logo"/></svg><span class="ltr">FACEMORY</span></a>
+        <div class="soc">
+          <a href="https://www.instagram.com/facemory.app/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
+          <a href="https://www.facebook.com/facemory.team/" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.2-1.5 1.5-1.5H17V2h-2.5C11.7 2 11 3.8 11 6v2H9v3h2v11h3V11h2.6l.4-3z"/></svg></a>
+          <a href="#top" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.3 2.2 1.7 3.6 4 3.8v3c-1.5 0-2.8-.4-4-1.2V15a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3V3z"/></svg></a>
+          <a href="https://wa.me/970597309144" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18"><use href="#i-wa"/></svg></a>
+        </div>
+      </div>
+      <div><h6>المنتج</h6><ul><li><a href="ar/how-it-works.html">كيف يعمل</a></li><li><a href="ar/face-search.html">البحث بالوجه</a></li><li><a href="ar/photographers.html">للمصورين</a></li><li><a href="ar/pricing.html">الأسعار</a></li><li><a href="ar/faq.html">الأسئلة الشائعة</a></li><li><a href="#">لوحة التحكم</a></li></ul></div>
+      <div><h6>الاستخدامات</h6><ul><li><a href="ar/weddings.html">الأعراس</a></li><li><a href="ar/events.html">المناسبات</a></li><li><a href="ar/graduations.html">حفلات التخرج</a></li><li><a href="ar/corporate-events.html">فعاليات الشركات</a></li></ul></div>
+      <div><h6>الشركة</h6><ul><li><a href="ar/about.html">من نحن</a></li><li><a href="ar/privacy.html">سياسة الخصوصية</a></li><li><a href="ar/terms.html">الشروط والأحكام</a></li><li><a href="ar/cookies.html">سياسة ملفات تعريف الارتباط</a></li><li><a href="ar/contact.html">تواصل معنا وطلبات حذف الصور</a></li></ul></div>
+      <div><h6>تواصل معنا</h6>
+        <div class="ct"><span class="ico"><svg width="18" height="18"><use href="#i-wa"/></svg></span><div><small>واتساب</small><a href="https://wa.me/970597309144" target="_blank" rel="noopener"><b class="ltr">+970 597 309 144</b></a></div></div>
+        <div class="ct"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><small>البريد الإلكتروني</small><a href="mailto:support@facemory.com"><b class="ltr">support@facemory.com</b></a></div></div>
+      </div>
+    </div>
+    <p class="copy">© 2026 Facemory. جميع الحقوق محفوظة</p>
+  </div>
+  <div class="big" aria-hidden="true">كل ضيف يجد نفسه</div>
+</footer>
+
+<dialog class="sales" id="sales" aria-labelledby="salesT"><form class="sales-f" id="salesForm" data-subj="طلب باقة قاعات ووكالات" data-ok="تم تجهيز رسالتك ✓" novalidate><button type="button" class="x" data-close aria-label="إغلاق"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3 id="salesT">تواصل مع المبيعات</h3><p class="lead2">اترك بياناتك وفريقنا يتواصل معك مباشرة.</p><div class="int"><span class="il">مهتم بـ:</span><b>باقة قاعات ووكالات</b></div><label><span class="l">الاسم</span><input name="name" required autocomplete="name"></label><label><span class="l">البريد الإلكتروني</span><input type="email" name="email" required autocomplete="email" dir="ltr"></label><label><span class="l">الهاتف / واتساب</span><input type="tel" name="phone" required autocomplete="tel" dir="ltr"></label><label><span class="l">الدولة</span><input name="country" required autocomplete="country-name"></label><label><span class="l">نوع العمل</span><select name="type" required><option value="">اختر...</option><option>استوديو تصوير</option><option>قاعة مناسبات</option><option>وكالة تنظيم مناسبات</option><option>شركة أو مؤسسة</option><option>غير ذلك</option></select></label><label><span class="l">عدد المناسبات شهريًا</span><select name="events" required><option value="">اختر...</option><option>1 - 5</option><option>6 - 15</option><option>16 - 30</option><option>30+</option></select></label><label><span class="l">عدد الصور التقريبي لكل مناسبة</span><select name="photos" required><option value="">اختر...</option><option>< 1,000</option><option>1,000 - 3,000</option><option>3,000 - 6,000</option><option>6,000+</option></select></label><label><span class="lrow"><span class="l">أخبرنا شو بتدور عليه</span><em>اختياري</em></span><textarea name="msg" rows="3" placeholder="أي شيء يساعدنا نجهّز للمكالمة."></textarea></label><p class="fine"><a href="ar/privacy.html">سياسة الخصوصية</a> · نستخدم هذه البيانات للرد على طلبك فقط. سيُفتح برنامج البريد لإرسالها إلى <span class="ltr">support@facemory.com</span>.</p><button class="btn btn-blue send" type="submit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg><span>إرسال</span></button></form></dialog>
+<a class="fab float-wa" href="https://wa.me/970597309144" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب"><svg width="26" height="26"><use href="#i-wa"/></svg></a>
+
+<script>
+// تبويبات "تقنية ذكية"
+const tabBtns=[...document.querySelectorAll('.tabs button')],panels=[...document.querySelectorAll('.panel')],bar=document.getElementById('bar');
+function tab(i){tabBtns.forEach((b,j)=>b.classList.toggle('on',i===j));panels.forEach((p,j)=>p.classList.toggle('on',i===j));bar.style.width=((i+1)/tabBtns.length*100)+'%'}
+tab(0);
+(()=>{const sec=document.getElementById('features'),n=tabBtns.length,mq=matchMedia('(min-width:901px) and (min-height:720px), (max-width:900px) and (min-height:560px)');let cur=0,tick=false;
+const on=()=>mq.matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const size=()=>{sec.style.height=on()?(innerHeight+(n-1)*innerHeight*.6+62)+'px':''};
+const upd=()=>{tick=false;if(!on())return;const r=sec.getBoundingClientRect(),run=r.height-innerHeight;const p=Math.min(1,Math.max(0,(-r.top+62)/Math.max(1,run)));
+const i=Math.min(n-1,Math.floor(p*n*0.999));if(i!==cur){cur=i;tabBtns.forEach((b,j)=>b.classList.toggle('on',i===j));panels.forEach((q,j)=>q.classList.toggle('on',i===j));const tb=tabBtns[i],tw=tb.parentElement;if(tw.scrollWidth>tw.clientWidth)tw.scrollTo({left:tb.offsetLeft-(tw.clientWidth-tb.offsetWidth)/2})}
+bar.style.width=((p*(n-1)+1)/n*100)+'%'};
+tabBtns.forEach((b,i)=>b.addEventListener('click',()=>{if(on()){const run=sec.offsetHeight-innerHeight;scrollTo({top:sec.getBoundingClientRect().top+scrollY-62+((i+.5)/n)*run,behavior:'smooth'})}else{cur=i;tab(i)}}));
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+addEventListener('resize',()=>{size();upd()});mq.addEventListener('change',()=>{size();if(!on())tab(cur);upd()});size();upd();})();
+
+// خطوات "كيف يعمل"
+(()=>{const sec=document.getElementById('how'),st=[...sec.querySelectorAll('.step')],hs=[...document.querySelectorAll('#howph .hs')],n=st.length;
+const mq=matchMedia('(min-width:901px) and (min-height:720px), (max-width:900px) and (min-height:560px)');let cur=0,tick=false;
+const set=i=>{if(i===cur)return;cur=i;st.forEach((x,j)=>x.classList.toggle('on',i===j));hs.forEach((h,j)=>h.classList.toggle('on',i===j))};
+const on=()=>mq.matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const size=()=>{sec.style.height=on()?(innerHeight+(n-1)*innerHeight*.5+62)+'px':''};
+const upd=()=>{tick=false;if(!on())return;const r=sec.getBoundingClientRect(),run=r.height-innerHeight;const p=Math.min(1,Math.max(0,(-r.top+62)/Math.max(1,run)));set(Math.min(n-1,Math.floor(p*n*0.999)))};
+st.forEach((b,i)=>b.addEventListener('click',()=>{if(on()){const run=sec.offsetHeight-innerHeight;scrollTo({top:sec.getBoundingClientRect().top+scrollY-62+((i+.5)/n)*run,behavior:'smooth'})}else set(i)}));
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+addEventListener('resize',()=>{size();upd()});mq.addEventListener('change',()=>{size();upd()});size();upd();})();
+
+// تبديل التخصيص
+const bb=[...document.querySelectorAll('.toggle button')],bento=[...document.querySelectorAll('.bento')];
+bb.forEach((b,i)=>b.addEventListener('click',()=>{bb.forEach(x=>x.classList.toggle('on',x===b));bento.forEach((g,j)=>g.classList.toggle('on',i===j))}));
+
+// أكورديون المناسبات
+const its=[...document.querySelectorAll('.it')];
+its.forEach(it=>{it.addEventListener('click',()=>its.forEach(x=>x.classList.toggle('on',x===it)));it.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)its.forEach(x=>x.classList.toggle('on',x===it))})});
+
+// شريط الآراء المتحرك (تكرار للحلقة)
+const tr=document.getElementById('track');tr.innerHTML+=tr.innerHTML;
+
+// فقاعة "امسح الرمز"
+(()=>{const b=document.getElementById('bubble');if(!b)return;const t=[...b.querySelectorAll('.bt b')];let i=0;const go=()=>{t[i].classList.remove('on');i=(i+1)%t.length;t[i].classList.add('on')};let iv=setInterval(go,2400);b.addEventListener('click',()=>{clearInterval(iv);go();iv=setInterval(go,2400)})})();
+
+// القائمة العلوية: ثابتة مع السكرول + شريط تقدم + القسم الحالي
+(()=>{const tb=document.getElementById('topbar'),pr=document.getElementById('prog');
+const links=[...document.querySelectorAll('.menu > a[href^="#"]')],secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean).sort((x,y)=>x.compareDocumentPosition(y)&4?-1:1);
+let tick=false;const upd=()=>{tick=false;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;tb.classList.toggle('scrolled',y>10);pr.style.setProperty('--p',h>0?Math.min(1,y/h):0);
+let cur=null;secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.35)cur=s});links.forEach(a=>a.classList.toggle('act',cur&&a.getAttribute('href')==='#'+cur.id))};
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
+const bg=document.getElementById('burger');bg.addEventListener('click',()=>{const o=tb.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>tb.classList.remove('open')));
+const dd=document.getElementById('langdd'),lb=dd.querySelector('.lang');lb.addEventListener('click',e=>{e.stopPropagation();const o=dd.classList.toggle('open');lb.setAttribute('aria-expanded',o)});
+document.addEventListener('click',e=>{if(!dd.contains(e.target)){dd.classList.remove('open');lb.setAttribute('aria-expanded',false)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){dd.classList.remove('open');tb.classList.remove('open')}});
+})();
+// ظهور ناعم عند السكرول
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+const els=[...document.querySelectorAll('.sec .h2,.sec .sub,.tech .h2,.tech .sub,.cust .h2,.cust .sub,.pg .h2,.pg .sub,.cards3 > .card,.cards5 > .card,.cards6 > .card,.price,.perk,.strip,.faq-col,.acc,.how .grid,.news,.dark .txt,.ready,.combo')];
+els.forEach(e=>{e.classList.add('rv');const i=[...e.parentNode.children].indexOf(e);e.style.transitionDelay=(i%4)*70+'ms'});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -6% 0px'});
+els.forEach(e=>io.observe(e));})();
+// النشرة البريدية
+(()=>{const f=document.getElementById('news');if(!f)return;const i=f.querySelector('input'),b=f.querySelector('button');
+f.addEventListener('submit',e=>{e.preventDefault();if(!i.value.trim()||!i.checkValidity()){i.reportValidity();return}
+location.href='mailto:support@facemory.com?subject='+encodeURIComponent(f.dataset.subj)+'&body='+encodeURIComponent(f.dataset.body+' '+i.value.trim());b.textContent=f.dataset.ok;b.classList.add('ok')})})();
+
+// نافذة "تواصل مع المبيعات"
+(()=>{const d=document.getElementById('sales'),f=document.getElementById('salesForm');if(!d||!f)return;
+const open=()=>{if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');setTimeout(()=>f.querySelector('input').focus(),60)};
+const close=()=>d.close?d.close():d.removeAttribute('open');
+document.querySelectorAll('[data-open-sales]').forEach(b=>b.addEventListener('click',open));
+f.querySelector('[data-close]').addEventListener('click',close);
+d.addEventListener('click',e=>{if(e.target===d)close()});
+f.addEventListener('submit',e=>{e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}
+const lines=[f.querySelector('.int').innerText.replace(/\s+/g,' ').trim()].concat([...f.querySelectorAll('label')].map(l=>l.querySelector('.l').textContent.trim()+': '+(l.querySelector('input,select,textarea').value.trim()||'-')));
+location.href='mailto:support@facemory.com?subject='+encodeURIComponent(f.dataset.subj+' - '+f.elements.name.value.trim())+'&body='+encodeURIComponent(lines.join('\n'));
+const b=f.querySelector('.send span');b.textContent=f.dataset.ok;f.querySelector('.send').classList.add('ok');setTimeout(close,2200)});})();
+
+/* scale fixed-size diagrams on narrow cards */
+const fitDg=()=>document.querySelectorAll('.dg').forEach(d=>{d.style.zoom='';d.style.width='';const w=d.getBoundingClientRect().width;if(w<336||w>380){d.style.width='336px';d.style.zoom=Math.min(w/336,1.45).toFixed(3)}});
+fitDg();addEventListener('resize',fitDg,{passive:true});
+
+/* swipe dots for mobile carousels */
+(()=>{const mq=matchMedia('(max-width:900px)');document.querySelectorAll('.cards3,.cards6,.bento,.prices.p4').forEach(c=>{const n=c.children.length;if(n<2)return;
+const d=document.createElement('div');d.className='swipe-dots';d.setAttribute('aria-hidden','true');for(let k=0;k<n;k++)d.appendChild(document.createElement('i'));c.after(d);
+if(c.classList.contains('bento')){const sync=()=>{d.style.display=c.classList.contains('on')?'':'none'};sync();new MutationObserver(sync).observe(c,{attributes:true,attributeFilter:['class']})}
+const upd=()=>{const items=[...c.children],w=c.getBoundingClientRect();let best=0,bd=1e9;items.forEach((it,k)=>{const r=it.getBoundingClientRect(),dd=Math.abs((document.dir==='rtl'?w.right-r.right:r.left-w.left));if(dd<bd){bd=dd;best=k}});[...d.children].forEach((x,k)=>x.classList.toggle('on',k===best))};
+c.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});upd();});})();
+</script>
+</body>
+</html>
