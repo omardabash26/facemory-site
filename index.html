@@ -1068,6 +1068,22 @@ html[dir=rtl] .mk-swring{--hd:-1}
   .faq-short .faq-more{display:none}
   .faq-all{display:block;margin:16px auto 0;background:none;border:1px solid var(--line);border-radius:99px;padding:10px 20px;font:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;touch-action:manipulation}
 }
+/* occasion accordion on wide screens / tablets: photos on every panel, cheap animation
+   (children have fixed sizes, so only the clip changes while the panel widens: no text reflow, no image resampling) */
+@media (min-width:901px){
+  .acc{container-type:inline-size;background:#1b1b1f}
+  .it{contain:paint;transition:flex .55s cubic-bezier(.25,.8,.25,1);-webkit-tap-highlight-color:transparent}
+  .it .phbg img{left:50%;right:auto;width:100cqw;max-width:none;transform:translateX(-50%)!important;transition:none}
+  .it .cl{inset:0;height:auto;justify-content:flex-end;gap:14px;padding:22px 10px 30px;background:linear-gradient(180deg,rgba(12,12,16,0) 35%,rgba(12,12,16,.78));transition:opacity .3s}
+  .it .cl h5{text-shadow:0 1px 8px rgba(0,0,0,.4)}
+  .it:hover .cl{background:linear-gradient(180deg,rgba(12,12,16,.05) 25%,rgba(12,12,16,.85))}
+  .it.on .cl{display:flex;opacity:0;pointer-events:none}
+  .it .op{display:flex;opacity:0;visibility:hidden;inset:24px auto 44px;inset-inline-start:24px;width:calc(100cqw * 4.4 / 8.4 - 48px);transition:opacity .2s,visibility 0s .2s}
+  .it.on .op{opacity:1;visibility:visible;transition:opacity .35s .28s,visibility 0s}
+}
+@media (max-width:900px){
+  .it{contain:paint}
+}
 </style>
 </head>
 <body id="top">
