@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="يمسح الضيف رمز QR للمناسبة ويُجري تحققًا سريعًا من وجهه، فيجد Facemory صوره من المناسبة كلها، حتى الصور الجماعية.">
 <meta name="theme-color" content="#2B50EC">
 <link rel="alternate" hreflang="ar" href="index.html">
@@ -385,7 +385,7 @@ footer{background:#F5F5F3;padding:70px 0 0;overflow:hidden}
 .hero-dash{display:block;position:relative;z-index:1;width:100%;height:auto;border-radius:14px;background:#fff;box-shadow:0 0 0 1px rgba(15,23,42,.06),0 1px 2px rgba(15,23,42,.04),0 6px 14px -4px rgba(15,23,42,.08),0 24px 48px -12px rgba(15,23,42,.14),0 50px 90px -30px rgba(15,23,42,.2)}
 @media (max-width:900px){.hero-dash{border-radius:10px}}
 .fab{background:#25D366!important;color:#fff;box-shadow:0 8px 22px rgba(37,211,102,.45)!important;transition:box-shadow .2s}
-.fab:hover{animation:waJump .7s cubic-bezier(.3,1.6,.5,1)}
+@media (hover:hover){.fab:hover{animation:waJump .7s cubic-bezier(.3,1.6,.5,1)}}
 @keyframes waJump{0%{transform:translateY(0)}35%{transform:translateY(-14px) scale(1.06)}60%{transform:translateY(0) scale(.97)}80%{transform:translateY(-5px)}100%{transform:translateY(0)}}
 .bx .vis{height:230px;flex:none;min-height:0;overflow:hidden}
 .bx .vis .card{width:100%;height:100%;border-radius:12px 12px 0 0;overflow:hidden;background:#fff;box-shadow:0 -6px 24px rgba(20,30,80,.10);transition:transform .35s ease}
@@ -693,7 +693,7 @@ img,video,svg{max-width:100%}
 .qrc::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(0,0,0,.18));z-index:2;pointer-events:none}
 html[dir=ltr] .qrc{direction:ltr}
 html[dir=ltr] .qrhero{order:-1}
-html[dir=ltr] .dark .wrap{grid-template-columns:1.45fr 1fr}
+@media (min-width:901px){html[dir=ltr] .dark .wrap{grid-template-columns:1.45fr 1fr}}
 .qrc-h{width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--blue);color:#fff;padding:13px 12px 10px;direction:ltr}
 .qrc-b{display:flex;align-items:center;gap:6px;font-weight:800;font-size:12px;letter-spacing:.5px}
 .qrc-s{font-size:10.5px;opacity:.85;font-weight:600}
@@ -1003,6 +1003,58 @@ html[dir=rtl] .mk-swring{--hd:-1}
 .mk-ifr{flex:1;border:0;width:100%;display:block;background:#fff;pointer-events:none}
 .mk-brand{direction:ltr}
 
+
+/* ===== round 4: hero glow + tilt, mobile occasion cards ===== */
+/* hero: soft brand glow behind the dashboard (gradient only, no blur filter: light on iOS) */
+.frame{isolation:isolate}
+.frame::before{content:"";position:absolute;z-index:0;inset:-14% -12% -16%;pointer-events:none;
+  background:radial-gradient(48% 46% at 34% 42%,rgba(43,80,236,.20),rgba(43,80,236,0) 70%),radial-gradient(44% 44% at 70% 62%,rgba(139,92,246,.18),rgba(139,92,246,0) 70%),radial-gradient(40% 36% at 55% 22%,rgba(56,189,248,.12),rgba(56,189,248,0) 70%)}
+/* subtle static 3D tilt on large screens only (phones stay flat and sharp) */
+@media (min-width:901px){
+  .frame{perspective:2200px}
+  .hero-dash{transform:rotateX(5deg) rotateY(7deg) rotateZ(-.6deg);transform-origin:center;backface-visibility:hidden;
+    box-shadow:0 0 0 1px rgba(15,23,42,.06),0 1px 2px rgba(15,23,42,.04),0 8px 18px -6px rgba(15,23,42,.10),0 30px 60px -18px rgba(30,40,120,.22),0 70px 120px -40px rgba(60,50,170,.28)}
+  [dir=ltr] .hero-dash{transform:rotateX(5deg) rotateY(-7deg) rotateZ(.6deg)}
+}
+@media (max-width:900px){.frame::before{inset:-10% -6% -12%}}
+
+/* occasion cards on phones: photo always visible, clear tap target, smooth open */
+@media (max-width:900px){
+  .acc{background:#1b1b1f;border-radius:16px;gap:0}
+  .it{height:92px;transition:height .45s cubic-bezier(.2,.7,.2,1);-webkit-tap-highlight-color:transparent;border-bottom:1px solid rgba(255,255,255,.14);overflow-anchor:none}
+  .it:last-child{border-bottom:0}
+  .it.on{height:430px;flex:none}
+  .it .phbg img{transform:none!important;transition:none}
+  .it .cl{height:100%;background:linear-gradient(90deg,rgba(12,12,16,.30),rgba(12,12,16,.68));padding:0 20px;align-items:center;justify-content:flex-start;gap:14px;transition:opacity .25s}
+  [dir=rtl] .it .cl{background:linear-gradient(270deg,rgba(12,12,16,.68),rgba(12,12,16,.30))}
+  .it .cl h5{font-size:19px;line-height:1.3;order:2;flex:1;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+  .it .cl h5 br.dk{display:none}
+  .it .cl>svg{order:1;flex:none;width:40px;height:40px;padding:9px;border-radius:12px;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .it .cl::after{content:"";order:3;flex:none;width:30px;height:30px;border-radius:99px;background:rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/14px no-repeat}
+  .it:active .cl{background:linear-gradient(90deg,rgba(12,12,16,.45),rgba(12,12,16,.78))}
+  .it.on .cl{display:flex;opacity:0;pointer-events:none}
+  .it .op{display:flex;opacity:0;visibility:hidden;inset:auto 12px 12px;padding:20px 20px 18px;border-radius:12px;background:linear-gradient(180deg,rgba(14,14,18,.55),rgba(14,14,18,.88) 45%);transition:opacity .35s .1s,visibility 0s .45s}
+  .it.on .op{opacity:1;visibility:visible;transition:opacity .35s .12s,visibility 0s}
+  .it .op h5{font-size:24px}
+  .it .op h6{font-size:15px;margin:8px 0 14px}
+  .it .op ul{gap:9px;font-size:14px}
+  .it .op li{gap:10px;align-items:flex-start;line-height:1.5}
+  .it .op .ck{flex:none}
+  .it .op .ic-end{display:none}
+  .it .op .more{margin-top:16px;padding:10px 18px;font-size:14px}
+}
+@media (max-width:360px){.it .op li{font-size:13px}}
+/* phones: floating WhatsApp smaller, in the corner, out of the way of content; bigger footer tap targets */
+.float-wa{transition:opacity .3s,transform .3s,box-shadow .2s}
+.float-wa.away{opacity:0;transform:scale(.6);pointer-events:none}
+@media (max-width:900px){
+  .float-wa{width:50px;height:50px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+  .float-wa svg{width:23px;height:23px}
+  .soc{gap:6px}
+  .soc a{display:grid;place-items:center;width:40px;height:40px;margin:-4px 0}
+  footer .fcols a{display:inline-block;padding:5px 0}
+  .tabs button,.toggle button{touch-action:manipulation}
+}
 </style>
 </head>
 <body id="top">
@@ -1287,35 +1339,35 @@ html[dir=rtl] .mk-swring{--hd:-1}
     <div class="acc">
       <div class="it on">
         <div class="phbg has-img"><img src="img/uc-wedding.webp" alt="" loading="lazy" decoding="async"></div>
-        <div class="cl"><h5>الأعراس<br>والخطوبات</h5><svg width="26" height="26"><use href="#i-ring"/></svg></div>
+        <div class="cl"><h5>الأعراس <br class="dk">والخطوبات</h5><svg width="26" height="26"><use href="#i-ring"/></svg></div>
         <div class="op"><h5>الأعراس والخطوبات</h5><h6>آلاف الصور، وكل ضيف يجد صوره في نفس الليلة.</h6>
           <ul><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>رمز QR على كل طاولة</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>الضيوف يجدون صورهم قبل انتهاء الحفل</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>العروسان يملكان الألبوم كاملًا</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>شعار الاستوديو على كل صورة تُنشر</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>بدون مجموعات واتساب مزدحمة</li></ul>
           <a class="more" href="ar/weddings.html">اعرف أكثر <i class="arr">←</i></a><svg class="ic-end" width="40" height="40"><use href="#i-ring"/></svg></div>
       </div>
       <div class="it">
         <div class="phbg has-img"><img src="img/uc-grad.webp" alt="" loading="lazy" decoding="async"></div>
-        <div class="cl"><h5>حفلات<br>التخرج</h5><svg width="26" height="26"><use href="#i-cap"/></svg></div>
+        <div class="cl"><h5>حفلات <br class="dk">التخرج</h5><svg width="26" height="26"><use href="#i-cap"/></svg></div>
         <div class="op"><h5>حفلات التخرج</h5><h6>كل خريج وأهله يأخذون صورهم وحدهم.</h6>
           <ul><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>مئات الخريجين في مناسبة واحدة</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>الأهل يجدون صور أبنائهم بسرعة</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>رمز QR على شاشة القاعة</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>اسم الاستوديو مع كل صورة</li></ul>
           <a class="more" href="ar/graduations.html">اعرف أكثر <i class="arr">←</i></a><svg class="ic-end" width="40" height="40"><use href="#i-cap"/></svg></div>
       </div>
       <div class="it">
         <div class="phbg has-img"><img src="img/event-conf.webp" alt="" loading="lazy" decoding="async"></div>
-        <div class="cl"><h5>المؤتمرات<br>والفعاليات</h5><svg width="26" height="26"><use href="#i-mic"/></svg></div>
+        <div class="cl"><h5>المؤتمرات <br class="dk">والفعاليات</h5><svg width="26" height="26"><use href="#i-mic"/></svg></div>
         <div class="op"><h5>المؤتمرات والفعاليات</h5><h6>الحضور ينشرون صورهم، واسم فعاليتك معها.</h6>
           <ul><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>صور الحضور خلال الفعالية نفسها</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>انتشار أوسع على مواقع التواصل</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>إحصائيات بعدد الباحثين والتنزيلات</li></ul>
           <a class="more" href="ar/corporate-events.html">اعرف أكثر <i class="arr">←</i></a><svg class="ic-end" width="40" height="40"><use href="#i-mic"/></svg></div>
       </div>
       <div class="it">
         <div class="phbg has-img"><img src="img/uc-school.webp" alt="" loading="lazy" decoding="async"></div>
-        <div class="cl"><h5>المدارس<br>والجامعات</h5><svg width="26" height="26"><use href="#i-school"/></svg></div>
+        <div class="cl"><h5>المدارس <br class="dk">والجامعات</h5><svg width="26" height="26"><use href="#i-school"/></svg></div>
         <div class="op"><h5>المدارس والجامعات</h5><h6>كل طالب يجد صوره من الحفل أو الرحلة.</h6>
           <ul><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>صور كل طالب له ولأهله فقط</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>موافقة قبل أي فحص للوجه</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>حذف تلقائي في نهاية المدة</li></ul>
           <a class="more" href="ar/events.html">اعرف أكثر <i class="arr">←</i></a><svg class="ic-end" width="40" height="40"><use href="#i-school"/></svg></div>
       </div>
       <div class="it">
         <div class="phbg has-img"><img src="img/uc-party.webp" alt="" loading="lazy" decoding="async"></div>
-        <div class="cl"><h5>الحفلات<br>الخاصة</h5><svg width="26" height="26"><use href="#i-party"/></svg></div>
+        <div class="cl"><h5>الحفلات <br class="dk">الخاصة</h5><svg width="26" height="26"><use href="#i-party"/></svg></div>
         <div class="op"><h5>الحفلات الخاصة</h5><h6>أعياد الميلاد والحفلات الصغيرة، بالباقة الأساسية.</h6>
           <ul><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>حتى 2,350 صورة</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>500 عملية بحث بالوجه</li><li><span class="ck"><svg width="12" height="12"><use href="#i-check"/></svg></span>تصاميم QR للطباعة</li></ul>
           <a class="more" href="ar/events.html">اعرف أكثر <i class="arr">←</i></a><svg class="ic-end" width="40" height="40"><use href="#i-party"/></svg></div>
@@ -1541,8 +1593,18 @@ const bb=[...document.querySelectorAll('.toggle button')],bento=[...document.que
 bb.forEach((b,i)=>b.addEventListener('click',()=>{bb.forEach(x=>x.classList.toggle('on',x===b));bento.forEach((g,j)=>g.classList.toggle('on',i===j))}));
 
 // أكورديون المناسبات
-const its=[...document.querySelectorAll('.it')];
-its.forEach(it=>{it.addEventListener('click',()=>its.forEach(x=>x.classList.toggle('on',x===it)));it.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)its.forEach(x=>x.classList.toggle('on',x===it))})});
+const its=[...document.querySelectorAll('.it')],accMob=matchMedia('(max-width:900px)'),canHover=matchMedia('(hover:hover) and (pointer:fine)');
+const accSet=it=>{if(it.classList.contains('on'))return;
+  // keep the tapped card under the finger while the one above collapses (phones)
+  if(accMob.matches){const t0=it.getBoundingClientRect().top,end=performance.now()+520;const hold=()=>{const d=it.getBoundingClientRect().top-t0;if(Math.abs(d)>.5)scrollBy(0,d);if(performance.now()<end)requestAnimationFrame(hold)};requestAnimationFrame(hold)}
+  its.forEach(x=>{const on=x===it;x.classList.toggle('on',on);x.setAttribute('aria-expanded',on)});accFit()};
+// phones: open card = photo strip on top + text panel, sized to its content
+const accFit=()=>its.forEach(x=>{x.style.height=accMob.matches&&x.classList.contains('on')?(x.querySelector('.op').offsetHeight+170)+'px':''});
+accFit();addEventListener('resize',accFit);document.fonts&&document.fonts.ready.then(accFit);
+its.forEach(it=>{it.setAttribute('role','button');it.tabIndex=0;it.setAttribute('aria-expanded',it.classList.contains('on'));
+  it.addEventListener('click',e=>{if(e.target.closest('a'))return;accSet(it)});
+  it.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();accSet(it)}});
+  it.addEventListener('mouseenter',()=>{if(canHover.matches&&!accMob.matches)accSet(it)})});
 
 // شريط الآراء المتحرك (تكرار للحلقة)
 const tr=document.getElementById('track');tr.innerHTML+=tr.innerHTML;
@@ -1606,6 +1668,9 @@ img.complete?place():img.addEventListener('load',place);new ResizeObserver(place
 /* scale the HTML UI mockups to fit their boxes */
 (()=>{const bs=[...document.querySelectorAll('.mkfit')];const fit=b=>{const st=b.firstElementChild,p=+(b.dataset.pad||0),W=b.clientWidth-2*p,H=b.clientHeight-2*p;if(W<=0||H<=0)return;st.style.setProperty('--k',Math.min(W/st.offsetWidth,H/st.offsetHeight))};
 const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));bs.forEach(b=>{fit(b);ro.observe(b)});addEventListener('load',()=>bs.forEach(fit));})();
+
+// phones: hide the floating WhatsApp button over the footer (it has its own WhatsApp link)
+(()=>{const f=document.querySelector('.float-wa'),ft=document.querySelector('footer');if(!f||!ft||!('IntersectionObserver' in window))return;new IntersectionObserver(([e])=>f.classList.toggle('away',e.isIntersecting),{rootMargin:'0px 0px -40px 0px'}).observe(ft)})();
 </script>
 </body>
 </html>
