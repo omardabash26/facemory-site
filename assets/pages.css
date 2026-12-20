@@ -106,7 +106,8 @@ html[dir=ltr] .chips a:hover i{transform:translateX(4px)}
 .cc .ico{width:44px;height:44px;border-radius:12px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;margin-bottom:10px}
 .cc.wa .ico{background:#e7f8ee;color:#25D366}
 .cc b{font-size:17px}
-.cc span.ltr{color:var(--ink);font-weight:600}
+.cc span.ltr{color:var(--ink);font-weight:600;text-align:start}
+html[dir=rtl] .cc span.ltr{text-align:right}
 .cc small{color:var(--ink-3);font-size:13px;line-height:1.6}
 .cform{margin-top:34px;padding-top:30px;border-top:1px solid var(--line);display:grid;gap:14px}
 .cform h2{margin-bottom:4px}
