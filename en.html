@@ -603,9 +603,9 @@ img,video,svg{max-width:100%}
   .cards3,.cards6,.prices{margin-top:30px}
   .it.on{height:400px}
   /* swipe carousels instead of long stacks */
-  .cards3,.cards6,.bento.on,.prices.p4{display:grid;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:80%;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin-inline:-20px;padding:4px 20px 18px;scroll-padding-inline:20px;scrollbar-width:none}
-  .cards3::-webkit-scrollbar,.cards6::-webkit-scrollbar,.bento::-webkit-scrollbar,.prices.p4::-webkit-scrollbar{display:none}
-  .cards3>*,.cards6>*,.bento>*,.prices.p4>*{scroll-snap-align:start;opacity:1!important;transform:none!important}
+  .cards3,.cards5,.cards6,.bento.on,.prices.p4{display:grid;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:80%;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin-inline:-20px;padding:4px 20px 18px;scroll-padding-inline:20px;scrollbar-width:none}
+  .cards3::-webkit-scrollbar,.cards5::-webkit-scrollbar,.cards6::-webkit-scrollbar,.bento::-webkit-scrollbar,.prices.p4::-webkit-scrollbar{display:none}
+  .cards3>*,.cards5>*,.cards6>*,.bento>*,.prices.p4>*{scroll-snap-align:start;opacity:1!important;transform:none!important}
   .bx.w2{grid-column:auto!important}
   .prices.p4{grid-auto-columns:84%;padding-top:22px;row-gap:0}
   .swipe-dots{display:flex;justify-content:center;gap:6px;margin-top:2px}
@@ -614,11 +614,11 @@ img,video,svg{max-width:100%}
   .dark .swipe-dots i{background:#555}
 }
 @media (min-width:600px) and (max-width:900px){
-  .cards3,.cards6,.bento.on{grid-auto-columns:46%}
+  .cards3,.cards5,.cards6,.bento.on{grid-auto-columns:46%}
   .prices.p4{grid-auto-columns:48%}
 }
 @media (min-width:901px){.swipe-dots{display:none}}
-@media (max-width:360px){.cards3,.cards6,.bento.on,.prices.p4,.tech .tabs{margin-inline:-14px;padding-inline:14px;scroll-padding-inline:14px}}
+@media (max-width:360px){.cards3,.cards5,.cards6,.bento.on,.prices.p4,.tech .tabs{margin-inline:-14px;padding-inline:14px;scroll-padding-inline:14px}}
 .dg{margin-inline:auto}
 @media (max-width:560px){
   .sec{padding:60px 0}
@@ -1066,6 +1066,12 @@ html[lang=en] .menu{gap:40px}
   .soc a{display:grid;place-items:center;width:40px;height:40px;margin:-4px 0}
   footer .fcols a{display:inline-block;padding:5px 0}
   .tabs button,.toggle button{touch-action:manipulation}
+}
+/* phones: shorter page, essentials only (desktop unchanged) */
+@media (max-width:900px){
+  .cust{display:none}
+  .big{display:none}
+  .cards5 .card,.cards5 .card.wide{grid-column:auto!important}
 }
 </style>
 </head>
@@ -1664,7 +1670,7 @@ const fitDg=()=>document.querySelectorAll('.dg').forEach(d=>{d.style.zoom='';d.s
 fitDg();addEventListener('resize',fitDg,{passive:true});
 
 /* swipe dots for mobile carousels */
-(()=>{const mq=matchMedia('(max-width:900px)');document.querySelectorAll('.cards3,.cards6,.bento,.prices.p4').forEach(c=>{const n=c.children.length;if(n<2)return;
+(()=>{const mq=matchMedia('(max-width:900px)');document.querySelectorAll('.cards3,.cards5,.cards6,.bento,.prices.p4').forEach(c=>{const n=c.children.length;if(n<2)return;
 const d=document.createElement('div');d.className='swipe-dots';d.setAttribute('aria-hidden','true');for(let k=0;k<n;k++)d.appendChild(document.createElement('i'));c.after(d);
 if(c.classList.contains('bento')){const sync=()=>{d.style.display=c.classList.contains('on')?'':'none'};sync();new MutationObserver(sync).observe(c,{attributes:true,attributeFilter:['class']})}
 const upd=()=>{const items=[...c.children],w=c.getBoundingClientRect();let best=0,bd=1e9;items.forEach((it,k)=>{const r=it.getBoundingClientRect(),dd=Math.abs((document.dir==='rtl'?w.right-r.right:r.left-w.left));if(dd<bd){bd=dd;best=k}});[...d.children].forEach((x,k)=>x.classList.toggle('on',k===best))};
