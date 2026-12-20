@@ -1062,6 +1062,12 @@ html[dir=rtl] .mk-swring{--hd:-1}
   .big{display:none}
   .cards5 .card,.cards5 .card.wide{grid-column:auto!important}
 }
+@media (max-width:900px){
+  .news{display:none}
+  .faq-grid{gap:12px}
+  .faq-short .faq-more{display:none}
+  .faq-all{display:block;margin:16px auto 0;background:none;border:1px solid var(--line);border-radius:99px;padding:10px 20px;font:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;touch-action:manipulation}
+}
 </style>
 </head>
 <body id="top">
@@ -1601,12 +1607,13 @@ bb.forEach((b,i)=>b.addEventListener('click',()=>{bb.forEach(x=>x.classList.togg
 
 // أكورديون المناسبات
 const its=[...document.querySelectorAll('.it')],accMob=matchMedia('(max-width:900px)'),canHover=matchMedia('(hover:hover) and (pointer:fine)');
-const accSet=it=>{if(it.classList.contains('on'))return;
+const accSet=it=>{if(it.classList.contains('on')){if(accMob.matches){it.classList.remove('on');it.setAttribute('aria-expanded',false);accFit()}return}
   // keep the tapped card under the finger while the one above collapses (phones)
   if(accMob.matches){const t0=it.getBoundingClientRect().top,end=performance.now()+520;const hold=()=>{const d=it.getBoundingClientRect().top-t0;if(Math.abs(d)>.5)scrollBy(0,d);if(performance.now()<end)requestAnimationFrame(hold)};requestAnimationFrame(hold)}
   its.forEach(x=>{const on=x===it;x.classList.toggle('on',on);x.setAttribute('aria-expanded',on)});accFit()};
 // phones: open card = photo strip on top + text panel, sized to its content
 const accFit=()=>its.forEach(x=>{x.style.height=accMob.matches&&x.classList.contains('on')?(x.querySelector('.op').offsetHeight+170)+'px':''});
+if(accMob.matches)its.forEach(x=>{x.classList.remove('on');x.setAttribute('aria-expanded',false)});
 accFit();addEventListener('resize',accFit);document.fonts&&document.fonts.ready.then(accFit);
 its.forEach(it=>{it.setAttribute('role','button');it.tabIndex=0;it.setAttribute('aria-expanded',it.classList.contains('on'));
   it.addEventListener('click',e=>{if(e.target.closest('a'))return;accSet(it)});
@@ -1678,6 +1685,11 @@ const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));bs.forEach(b=>{fit
 
 // phones: hide the floating WhatsApp button over the footer (it has its own WhatsApp link)
 (()=>{const f=document.querySelector('.float-wa'),ft=document.querySelector('footer');if(!f||!ft||!('IntersectionObserver' in window))return;new IntersectionObserver(([e])=>f.classList.toggle('away',e.isIntersecting),{rootMargin:'0px 0px -40px 0px'}).observe(ft)})();
+
+// phones: FAQ shows the first 5 questions, the rest behind one button
+(()=>{if(!matchMedia('(max-width:900px)').matches)return;const g=document.querySelector('#faq .faq-grid');if(!g)return;const ds=[...g.querySelectorAll('details')];if(ds.length<=5)return;
+ds.slice(5).forEach(d=>d.classList.add('faq-more'));g.classList.add('faq-short');const b=document.createElement('button');b.type='button';b.className='faq-all';b.textContent='عرض باقي الأسئلة ('+(ds.length-5)+')';g.after(b);
+b.addEventListener('click',()=>{g.classList.remove('faq-short');b.remove()})})();
 </script>
 </body>
 </html>
